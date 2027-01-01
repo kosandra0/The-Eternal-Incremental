@@ -1,25 +1,34 @@
 {
  "version": 1,
  "latest": {
-  "version": "2.3.1",
+  "version": "2.4.0",
   "date": "2027-01-01",
-  "summary": "Updates from the website arrive reliably.",
+  "summary": "A tidier interface, buildings you arrange like an army, living forests, and a battle that goes on beside the clock.",
   "items": [
-   "An update could stop near the end with “The download did not arrive”, because the website sent a part in a form that was a little larger than announced."
+   "Keep playing in the system tray: close the window and the battle goes on beside the clock. A click on the icon opens a small card with the live battle, the wave, the gate, your Coins and what you earn a minute.",
+   "Forests grow in every realm, with undergrowth, ferns, thickets and tall grass, and 23 kinds of animals live there. They run from monsters. Settings, Graphics turns them off.",
+   "Buildings stand on a board like your fighters. Drag a building to another plot or lane, swap two, or press Arrange. Moving is free.",
+   "Twelve neighbour bonds: two buildings that suit each other help their lane when they stand side by side. Up to three layouts can be saved.",
+   "Guide: ask a question in your own words, and a hand points at the buttons one after another. Spelling mistakes are forgiven.",
+   "Enemies and bosses visibly strike, shoot and cast at your fighters and at the gate."
   ],
   "windows": {
-   "size": 150481952,
-   "sha256": "7bda9196ccbf880ec480082a329123ee88d6650970b827fe96195510ea131095",
-   "exe_size": 225394928,
-   "exe_sha256": "8bac863a42725c3468ee4a65ec61551328a53558ba470844a74814eeeba73987",
+   "size": 182217677,
+   "sha256": "79dca48911b6126922d660befa15f3846a31dfa6372569b9653fa31a5313abbc",
+   "exe_size": 257778640,
+   "exe_sha256": "53ad8ada270594904e01649f5274992508a4cc8bb9cc7f00e65cf4ebf80b2f30",
    "parts": [
     {
-     "url": "downloads/2.3.1/TheEternalIncremental-2.3.1-windows.part1.zip",
+     "url": "downloads/2.4.0/TheEternalIncremental-2.4.0-windows.part1.zip",
      "size": 90000000
     },
     {
-     "url": "downloads/2.3.1/TheEternalIncremental-2.3.1-windows.part2.zip",
-     "size": 60481952
+     "url": "downloads/2.4.0/TheEternalIncremental-2.4.0-windows.part2.zip",
+     "size": 90000000
+    },
+    {
+     "url": "downloads/2.4.0/TheEternalIncremental-2.4.0-windows.part3.zip",
+     "size": 2217677
     }
    ]
   }
