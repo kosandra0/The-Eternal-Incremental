@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "latest": {
+  "version": "2.3.0",
+  "date": "2027-01-01",
+  "summary": "Wind: trees, bushes, grass and flags move with the breeze.",
+  "items": [
+   "A soft wind blows over the title page and every road. Flags ripple, treetops and bushes sway, and waves of light run through the grass. It rests when Reduced motion is on.",
+   "Updates can arrive in several parts, which the game joins and checks.",
+   "Flags never moved, and at the graphics setting Low the wind did not blow at all."
+  ],
+  "windows": {
+   "size": 150481826,
+   "sha256": "4a9fd36a3f3cd0b5fd1423ccf3bdd1b2e2214646272507a78f5688237fae9731",
+   "exe_size": 225394512,
+   "exe_sha256": "462d7cda5a0df6482f393805564e7fc60207f97f8fa90c9ccf040d3b81cf7584",
+   "parts": [
+    {
+     "url": "downloads/2.3.0/TheEternalIncremental-2.3.0-windows.zip.001",
+     "size": 90000000
+    },
+    {
+     "url": "downloads/2.3.0/TheEternalIncremental-2.3.0-windows.zip.002",
+     "size": 60481826
+    }
+   ]
+  }
+ }
+}
