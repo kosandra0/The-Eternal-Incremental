@@ -106,7 +106,7 @@ img,video{display:block;max-width:100%;height:auto}
 .company .head{padding:0 var(--side);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 4rem;align-items:end}
 .card{min-height:7.6rem;padding:1.6rem var(--side) 0}
 .card h3{color:var(--coin)}
-.line{display:flex;overflow-x:auto;padding:1.2rem var(--side) 0;background:linear-gradient(transparent 62%,var(--edge) 62%,var(--edge) 64%,var(--path) 64%);scrollbar-color:var(--edge) var(--path)}
+.line{display:flex;overflow-x:auto;padding:1.2rem var(--side) 0;background:linear-gradient(transparent 62%,var(--edge) 62%,var(--edge) 64%,var(--path) 64%)}
 .line button{flex:0 0 118px;height:158px;background:none;border:0;padding:0;cursor:pointer;margin-right:-10px;transition:transform .18s}
 .line img{width:118px;height:118px;filter:drop-shadow(0 6px 3px rgba(20,37,31,.35))}
 .line button:hover,.line button[aria-pressed=true]{transform:translateY(-12px)}
@@ -320,9 +320,21 @@ dialog form{display:flex;justify-content:space-between;align-items:center;paddin
 .main-dl{margin-top:0}.main-dl img{border:5px solid var(--wood);border-radius:12px}
 /* choice about movement */
 .move{font:inherit;color:inherit;background:none;border:2px solid currentColor;border-radius:10px;padding:.55rem .9rem;cursor:pointer}
-.wake{position:fixed;left:1rem;bottom:1rem;z-index:9;border:0;border-bottom:4px solid #b67a00;border-radius:10px;background:var(--coin);color:var(--ink);font:700 1.05rem/1.2 "Alegreya Sans",sans-serif;padding:.7rem 1rem;cursor:pointer}
+.wake{justify-self:start}.scene .wake{margin-top:1.2rem}
 @media(max-width:62rem){.two,.three,.try{grid-template-columns:minmax(0,1fr)}.three{gap:2.8rem}.scene{min-height:34rem;padding-bottom:6rem}.scene::before{background:linear-gradient(to top,rgba(15,38,30,.78),rgba(15,38,30,.3) 60%,transparent)}.pack .film{min-height:0;aspect-ratio:16/9}.gate::before{background:rgba(15,38,30,.72)}.ver .in p.row>a:not(.btn){padding:.5rem 0}}
 @media(max-width:48rem){.stallbox{grid-template-columns:1fr}.street .far2{display:none}.mock img{width:84px;height:84px}.bits i:nth-child(n+7){display:none}.land::before{animation-duration:60s}}
 html.calm{scroll-behavior:auto}
 html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important}
 html.calm .bits{display:none}html.calm .cloud{transform:translateX(var(--x,20vw))}html.calm .street .walk{left:var(--x0,30%)}
+/* scroll bar: a wooden plank that is pushed along the dirt road */
+::-webkit-scrollbar{width:18px;height:16px}
+::-webkit-scrollbar-button{display:none;width:0;height:0}
+::-webkit-scrollbar-track{background:linear-gradient(90deg,#4f7d34 0 3px,#a5824f 3px 5px,#d9b47c 5px 13px,#a5824f 13px 15px,#4f7d34 15px)}
+::-webkit-scrollbar-track:horizontal{background:linear-gradient(#4f7d34 0 2px,#a5824f 2px 4px,#d9b47c 4px 12px,#a5824f 12px 14px,#4f7d34 14px)}
+::-webkit-scrollbar-thumb{min-height:64px;min-width:64px;border-radius:7px;border:2px solid #3c2618;background:linear-gradient(90deg,#8a5a34,#b97b48 45%,#9a653a 46% 54%,#b97b48 55%,#8a5a34)}
+::-webkit-scrollbar-thumb:horizontal{background:linear-gradient(#8a5a34,#b97b48 45%,#9a653a 46% 54%,#b97b48 55%,#8a5a34)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(90deg,#b67a00,#ffca3d 45%,#dba31d 46% 54%,#ffca3d 55%,#b67a00)}
+::-webkit-scrollbar-thumb:horizontal:hover{background:linear-gradient(#b67a00,#ffca3d 45%,#dba31d 46% 54%,#ffca3d 55%,#b67a00)}
+::-webkit-scrollbar-thumb:active{background:#b04e2a}
+::-webkit-scrollbar-corner{background:#4f7d34}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-color:#9a653a #d9b47c}}

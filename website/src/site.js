@@ -6,7 +6,7 @@ const less=matchMedia("(prefers-reduced-motion:reduce)").matches;let said=null;t
 const calm=said?said==="off":less;document.documentElement.classList.toggle("calm",calm);
 const choose=v=>{try{localStorage.setItem("movement",v)}catch{}location.reload()};
 $$(".move").forEach(b=>{b.textContent=calm?"Turn animations on":"Turn animations off";b.onclick=()=>choose(calm?"on":"off")});
-if(calm&&!said){const b=document.createElement("button");b.className="wake";b.textContent="Turn animations on";b.onclick=()=>choose("on");document.body.append(b)}
+if(calm&&!said){const b=document.createElement("button");b.className="btn wake";b.textContent="Turn animations on";b.onclick=()=>choose("on");const row=$(".hero .row"),lead=$(".scene .lead");row?row.append(b):lead?lead.after(b):0}
 
 /* petals over the meadow, sparks in the evening; whatever is out of sight rests */
 const KIND={land:["#fff3e2","#f6bfcb","#ffd9a0","#d6ea9a"],air:["#fff","#f6bfcb","#fbe3a6"],dusk:[""],night:[""],grove:["#d6ea9a","#ffd9a0","#9cc95c"],pack:[""]};
