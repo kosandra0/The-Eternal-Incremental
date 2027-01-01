@@ -1,0 +1,870 @@
+{
+ "id": "frostlight",
+ "format": 1,
+ "mods": {
+  "x:hp:all": 0.2,
+  "x:dmg:all": 0.1,
+  "chill_power": 0.15
+ },
+ "theme": {
+  "name": "Aurora",
+  "text": "Blue dusk with green light above the ridge.",
+  "dark": true,
+  "colours": {
+   "paper": "#1e2640",
+   "card": "#283250",
+   "deep": "#161c32",
+   "ink": "#eef4ff",
+   "soft": "#b0bfdc",
+   "line": "#4f628e",
+   "brown": "#a0c0f0",
+   "green": "#86e0b8",
+   "terra": "#f0a890",
+   "gold": "#f0d88a",
+   "blue": "#90c0ff",
+   "red": "#f490a0",
+   "green_b": "#2f7a62",
+   "terra_b": "#8a4a6a",
+   "good": "#234a4c",
+   "warm": "#444058"
+  },
+  "field": {
+   "sun": "#c4d4f4",
+   "sun_e": 0.74,
+   "amb": "#94a6cc",
+   "amb_e": 0.92,
+   "fog": "#5a78b0"
+  },
+  "id": "pack_frostlight",
+  "unlock": {
+   "pack": "frostlight"
+  }
+ },
+ "button": {
+  "name": "Shard",
+  "text": "Leans forward, like someone walking into the wind.",
+  "radius": [
+   3,
+   3,
+   3,
+   3
+  ],
+  "border": 2,
+  "bottom": 3,
+  "skew": 0.14,
+  "id": "pack_frostlight"
+ },
+ "scenery": {
+  "name": "The Long Evening",
+  "text": "Snow lanterns, ice arches and pines that hum.",
+  "kit": "aurora",
+  "weather": "snow",
+  "ambience": "frost",
+  "ground": "#9fb4d0",
+  "ground2": "#c0d2e4",
+  "path": "#98948c",
+  "edge": "#747480",
+  "rock": "#7f8cab",
+  "foliage": [
+   "#3f6a80",
+   "#4f8088",
+   "#355a78"
+  ],
+  "accent": [
+   "#8fe0c8",
+   "#a8b8ff",
+   "#f0a8d0"
+  ],
+  "sun": "#d4e0fa",
+  "sun_e": 0.86,
+  "amb": "#9cacd0",
+  "amb_e": 0.78,
+  "fog": "#8ea6d4",
+  "life": "highlands",
+  "id": "pack_frostlight"
+ },
+ "track": {
+  "name": "Eleven Years of Evening",
+  "bpm": 66,
+  "prog": [
+   "Em",
+   "C",
+   "G",
+   "D",
+   "Am",
+   "Em",
+   "C",
+   "B"
+  ],
+  "scale": [
+   0,
+   2,
+   3,
+   7,
+   10
+  ],
+  "seed": 307,
+  "style": "calm",
+  "id": "pack_frostlight"
+ },
+ "faction": {
+  "id": "pack_frostlight",
+  "name": "Vale Wardens",
+  "text": "They keep the lamps lit so that the evening has something to look at.",
+  "emblem": "star",
+  "pack": "frostlight"
+ },
+ "fighters": [
+  {
+   "id": "FTR-9301",
+   "name": "Ingrid Lamplight",
+   "role": "Priest",
+   "families": [
+    "healer",
+    "priest"
+   ],
+   "faction": "pack_frostlight",
+   "element": "Light",
+   "rarity": "Common",
+   "row": "back",
+   "wave": 150,
+   "pack": "frostlight",
+   "catalogue": true,
+   "hp": 1.19,
+   "interval": 1.27,
+   "range": 10.8,
+   "armour": 3,
+   "crit": 0.06,
+   "shot": "orb",
+   "splash": 2.8,
+   "policy": "boss",
+   "heal": 1.3,
+   "passive": {
+    "text": "Attacks burst over 2.8 metres. The lane takes 4% less damage.",
+    "aura_guard": 0.04
+   },
+   "abilities": [
+    {
+     "name": "Candle Balm",
+     "cd": 7,
+     "text": "Heals the most wounded fighter for 750% of healing power.",
+     "fx": [
+      {
+       "type": "heal",
+       "coef": 7.5,
+       "scope": "lowest"
+      }
+     ]
+    },
+    {
+     "name": "Halo Brace",
+     "cd": 15,
+     "text": "The front row takes 35% less damage for 6 seconds.",
+     "fx": [
+      {
+       "type": "guard",
+       "amount": 0.35,
+       "dur": 6,
+       "scope": "front"
+      }
+     ]
+    }
+   ],
+   "atk": 0.781,
+   "lore": "Lights four hundred lamps before supper. Does not believe in luck but knocks on wood.",
+   "evolution": "A cleaner line, a brighter bell staff, the same stubborn look.",
+   "look": {
+    "build": "tall",
+    "pal": [
+     "#8c6cc3",
+     "#f4abcc",
+     "#e1e8f7",
+     "#a8b0d0",
+     "#3a3a5a",
+     "#d8d0ff"
+    ],
+    "skin": 2,
+    "outfit": "coat",
+    "legs": "baggy",
+    "leg_col": "#f4abcc",
+    "boots": "sandals",
+    "hat": "hood",
+    "hat_col": "#f4abcc",
+    "hair_front": "straight",
+    "hair_back": "afro",
+    "hair_col": "#c98a44",
+    "hair_tip": "#e1e8f7",
+    "beard": "full",
+    "eye_col": "#8a5ab0",
+    "mood": "fierce",
+    "mouth": "smile",
+    "sleeve": "rolled",
+    "gloves": "on",
+    "shoulders": "crystal",
+    "back": "lantern_pole",
+    "back_col": "#8c6cc3",
+    "weapon": "bell_staff",
+    "off": "lantern",
+    "pet": "owl",
+    "pet_col": "#d98a4a",
+    "pet_col2": "#f6ead4",
+    "belt": "pouches",
+    "emblem": "star",
+    "aura": "shards",
+    "extra": [
+     "freckles"
+    ]
+   }
+  },
+  {
+   "id": "FTR-9302",
+   "name": "Halvard Coldhand",
+   "role": "Warden",
+   "families": [
+    "warden",
+    "guardian"
+   ],
+   "faction": "pack_frostlight",
+   "element": "Arcane",
+   "rarity": "Uncommon",
+   "row": "front",
+   "wave": 200,
+   "pack": "frostlight",
+   "catalogue": true,
+   "hp": 2.97,
+   "interval": 1.04,
+   "range": 2.9,
+   "armour": 26,
+   "crit": 0.06,
+   "shot": "melee",
+   "attack": {
+    "kind": "heavy",
+    "every": 4,
+    "coef": 2.6,
+    "id": "vulnerability",
+    "power": 0.2,
+    "dur": 3.6
+   },
+   "policy": "armoured",
+   "passive": {
+    "text": "Every fourth attack hits for 260% and applies Vulnerability. Deals 45% more damage to enemies below 35% health.",
+    "when": [
+     [
+      "wounded",
+      0.45,
+      0
+     ]
+    ]
+   },
+   "abilities": [
+    {
+     "name": "Sigil Promise",
+     "cd": 17,
+     "text": "The next 2 blows against the front row do nothing.",
+     "fx": [
+      {
+       "type": "ward",
+       "scope": "front",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "name": "Star Gust",
+     "cd": 16,
+     "text": "Hits a group and throws it back 4 metres. Bosses barely move.",
+     "fx": [
+      {
+       "type": "aoe",
+       "coef": 1.0,
+       "radius": 3.2,
+       "max": 6
+      },
+      {
+       "type": "knock",
+       "radius": 3.2,
+       "max": 6,
+       "metres": 4.0
+      }
+     ]
+    }
+   ],
+   "atk": 0.733,
+   "lore": "Knows which ice will hold. Trades stories for onion soup and gets the better deal.",
+   "evolution": "The axe starts to glow along its edge.",
+   "look": {
+    "build": "broad",
+    "race": "moonfolk",
+    "pal": [
+     "#41708b",
+     "#ecddae",
+     "#e7eef1",
+     "#a0b8c8",
+     "#384860",
+     "#b0ffe8"
+    ],
+    "skin": "#c0c8e0",
+    "outfit": "gi_open",
+    "legs": "fitted",
+    "leg_col": "#ecddae",
+    "boots": "boots",
+    "hat": "helm",
+    "hat_col": "#41708b",
+    "hair_front": "peak",
+    "hair_back": "mohawk",
+    "hair_col": "#d7e2e1",
+    "hair_tip": "#e7eef1",
+    "eye_col": "#3f8f6a",
+    "mood": "calm",
+    "mouth": "open",
+    "sleeve": "fitted",
+    "shoulders": "crystal",
+    "back": "cape",
+    "back_col": "#e7eef1",
+    "weapon": "axe",
+    "off": "leaf_shield",
+    "shield_col": "#ecddae",
+    "pet": "hare",
+    "pet_col": "#8a7a6a",
+    "pet_col2": "#f6ead4",
+    "belt": "pouches",
+    "emblem": "star",
+    "aura": "shards"
+   }
+  },
+  {
+   "id": "FTR-9303",
+   "name": "Siv of the Ridge",
+   "role": "Marksman",
+   "families": [
+    "archer",
+    "crossbow",
+    "marksman",
+    "ranged"
+   ],
+   "faction": "pack_frostlight",
+   "element": "Ice",
+   "rarity": "Rare",
+   "row": "back",
+   "wave": 280,
+   "pack": "frostlight",
+   "catalogue": true,
+   "hp": 1.03,
+   "interval": 2.07,
+   "range": 15.6,
+   "armour": 2,
+   "crit": 0.22,
+   "shot": "arrow",
+   "attack": {
+    "kind": "ramp",
+    "step": 0.1,
+    "max": 1.05
+   },
+   "policy": "strongest",
+   "passive": {
+    "text": "Every hit on the same enemy adds 10% damage, up to 105%. Deals 59% more damage to enemies above 80% health.",
+    "when": [
+     [
+      "fresh",
+      0.59,
+      0
+     ]
+    ]
+   },
+   "abilities": [
+    {
+     "name": "Icicle Focus",
+     "cd": 12,
+     "text": "A long shot at the weakest enemy for 370% damage.",
+     "fx": [
+      {
+       "type": "snipe",
+       "pick": "weakest",
+       "coef": 3.7
+      }
+     ]
+    },
+    {
+     "name": "Snow Hearth",
+     "cd": 10,
+     "text": "Marks the ground for 6 seconds: 60% damage every second to all inside.",
+     "fx": [
+      {
+       "type": "field",
+       "radius": 2.6,
+       "dur": 6,
+       "coef": 0.6
+      }
+     ]
+    }
+   ],
+   "atk": 1.271,
+   "lore": "Has not seen a morning since childhood. Walked forty days for a rumour about berry jam.",
+   "evolution": "Finer cloth, a richer crossbow and a longer shadow.",
+   "look": {
+    "build": "tall",
+    "race": "harekin",
+    "pal": [
+     "#8b70c4",
+     "#f5aed0",
+     "#e2e9f7",
+     "#a8b0d0",
+     "#3a3a5a",
+     "#d8d0ff"
+    ],
+    "skin": "#c8b090",
+    "outfit": "coat",
+    "legs": "fitted",
+    "leg_col": "#f5aed0",
+    "boots": "boots",
+    "hair_front": "none",
+    "hair_back": "none",
+    "hair_col": "#c8b090",
+    "fur2": "#f4e4c8",
+    "eye_col": "#3f8f6a",
+    "mood": "fierce",
+    "mouth": "grin",
+    "sleeve": "puff",
+    "back": "quiver",
+    "back_col": "#e2e9f7",
+    "weapon": "crossbow",
+    "pet": "hare",
+    "pet_col": "#8b70c4",
+    "pet_col2": "#f6ead4",
+    "belt": "pouches",
+    "emblem": "star",
+    "aura": "shards"
+   }
+  },
+  {
+   "id": "FTR-9304",
+   "name": "Snowe Hollis",
+   "role": "Duelist",
+   "families": [
+    "duelist"
+   ],
+   "faction": "pack_frostlight",
+   "element": "Ice",
+   "rarity": "Epic",
+   "row": "front",
+   "wave": 420,
+   "pack": "frostlight",
+   "catalogue": true,
+   "hp": 1.92,
+   "interval": 0.77,
+   "range": 2.8,
+   "armour": 10,
+   "crit": 0.2,
+   "shot": "melee",
+   "attack": {
+    "kind": "burst",
+    "n": 2,
+    "coef": 0.56
+   },
+   "policy": "weakest",
+   "passive": {
+    "text": "Strikes 2 times in quick succession. 6% more damage for every other Ice fighter on the field, up to 40%.",
+    "when": [
+     [
+      "kin",
+      0.06,
+      0.4
+     ]
+    ]
+   },
+   "abilities": [
+    {
+     "name": "Cold Orbit",
+     "cd": 12,
+     "text": "Flies through the whole line and back, for 150% damage each way.",
+     "fx": [
+      {
+       "type": "boomerang",
+       "coef": 1.5
+      }
+     ]
+    },
+    {
+     "name": "Winter Circle",
+     "cd": 11,
+     "text": "Marks the ground for 7 seconds: 70% damage every second to all inside.",
+     "fx": [
+      {
+       "type": "field",
+       "radius": 3.2,
+       "dur": 7,
+       "coef": 0.7
+      }
+     ]
+    }
+   ],
+   "atk": 1.17,
+   "lore": "Lights four hundred lamps before supper. Has nine rules and breaks the second one daily.",
+   "evolution": "Finer cloth, a richer katana and a longer shadow.",
+   "look": {
+    "build": "tall",
+    "race": "moonfolk",
+    "pal": [
+     "#50759d",
+     "#f7eebb",
+     "#edf3f7",
+     "#a0b8c8",
+     "#384860",
+     "#b0ffe8"
+    ],
+    "skin": "#c0c8e0",
+    "outfit": "gi_open",
+    "legs": "fitted",
+    "leg_col": "#f7eebb",
+    "boots": "sandals",
+    "hat": "nightcap",
+    "hat_col": "#edf3f7",
+    "hair_front": "straight",
+    "hair_back": "buns",
+    "hair_col": "#f6eab3",
+    "eye_col": "#6b8f3a",
+    "mood": "fierce",
+    "mouth": "firm",
+    "sleeve": "fitted",
+    "gloves": "on",
+    "shoulders": "crystal",
+    "back": "cape",
+    "back_col": "#50759d",
+    "weapon": "katana",
+    "off": "hip",
+    "pet": "owl",
+    "pet_col": "#c8b090",
+    "pet_col2": "#f6ead4",
+    "emblem": "star",
+    "aura": "shards"
+   }
+  },
+  {
+   "id": "FTR-9305",
+   "name": "Aurora Vantage",
+   "role": "Mage",
+   "families": [
+    "mage",
+    "ranged"
+   ],
+   "faction": "pack_frostlight",
+   "element": "Ice",
+   "rarity": "Epic",
+   "row": "back",
+   "wave": 680,
+   "pack": "frostlight",
+   "catalogue": true,
+   "hp": 0.91,
+   "interval": 1.41,
+   "range": 11.1,
+   "armour": 0,
+   "crit": 0.05,
+   "shot": "shard",
+   "attack": {
+    "kind": "field",
+    "every": 4,
+    "radius": 2.4,
+    "dur": 4,
+    "coef": 0.35
+   },
+   "policy": "strongest",
+   "passive": {
+    "text": "Every fourth attack leaves a sheet of ice for 4 seconds. Defeated enemies burst for 80% damage around them.",
+    "on_kill": {
+     "type": "burst",
+     "amount": 0.8,
+     "radius": 1.8
+    }
+   },
+   "abilities": [
+    {
+     "name": "Frost Edge",
+     "cd": 17,
+     "text": "Deals 50% more damage for 6 seconds.",
+     "fx": [
+      {
+       "type": "dmgbuff",
+       "amount": 0.5,
+       "dur": 6,
+       "scope": "self"
+      }
+     ]
+    },
+    {
+     "name": "Glacial Lance",
+     "cd": 10,
+     "text": "Pierces up to 6 enemies in a line for 230% damage.",
+     "fx": [
+      {
+       "type": "line",
+       "coef": 2.3,
+       "max": 6
+      }
+     ]
+    }
+   ],
+   "atk": 1.465,
+   "lore": "Knows which ice will hold. Would like it known that small talk started it.",
+   "evolution": "A cleaner line, a brighter scroll, the same stubborn look.",
+   "look": {
+    "build": "small",
+    "race": "moonfolk",
+    "pal": [
+     "#498485",
+     "#e1cbaf",
+     "#dee4e7",
+     "#a0b8c8",
+     "#384860",
+     "#b0ffe8"
+    ],
+    "skin": "#e8dcec",
+    "outfit": "coat",
+    "legs": "fitted",
+    "leg_col": "#2d3557",
+    "boots": "shoes",
+    "hair_front": "swept",
+    "hair_back": "mohawk",
+    "hair_col": "#eef4f6",
+    "eye_col": "#8a5a2c",
+    "mood": "calm",
+    "mouth": "firm",
+    "sleeve": "fitted",
+    "shoulders": "fur",
+    "fur_col": "#ffffff",
+    "back": "cape",
+    "back_col": "#dee4e7",
+    "weapon": "scroll",
+    "off": "orb_off",
+    "emblem": "star",
+    "aura": "shards"
+   }
+  },
+  {
+   "id": "FTR-9306",
+   "name": "The Eleventh Winter",
+   "role": "Celestial Knight",
+   "families": [
+    "celestial",
+    "guardian"
+   ],
+   "faction": "pack_frostlight",
+   "element": "Ice",
+   "rarity": "Legendary",
+   "row": "front",
+   "wave": 1200,
+   "pack": "frostlight",
+   "catalogue": true,
+   "hp": 3.53,
+   "interval": 1.07,
+   "range": 3.0,
+   "armour": 26,
+   "crit": 0.09,
+   "shot": "melee",
+   "attack": {
+    "kind": "heavy",
+    "every": 4,
+    "coef": 2.8,
+    "id": "freeze",
+    "power": 1,
+    "dur": 1.0
+   },
+   "policy": "strongest",
+   "passive": {
+    "text": "Every fourth attack hits for 280% and applies Freeze. Attacks apply Chill for 2 seconds.",
+    "on_hit": {
+     "id": "chill",
+     "power": 0.17,
+     "dur": 2
+    }
+   },
+   "abilities": [
+    {
+     "name": "Snow Thirst",
+     "cd": 10,
+     "text": "220% damage and restores 13% of own health.",
+     "fx": [
+      {
+       "type": "lifestrike",
+       "coef": 2.2,
+       "share": 0.13
+      }
+     ]
+    },
+    {
+     "name": "Crystal Bastion",
+     "cd": 18,
+     "text": "The lane takes 25% less damage for 6 seconds.",
+     "fx": [
+      {
+       "type": "guard",
+       "amount": 0.25,
+       "dur": 6,
+       "scope": "lane"
+      }
+     ]
+    }
+   ],
+   "atk": 1.231,
+   "lore": "Has not seen a morning since childhood. Has read one book forty times. It is about plum cake.",
+   "evolution": "The outfit is recut for speed; the glaive is balanced anew.",
+   "look": {
+    "build": "tall",
+    "race": "moonfolk",
+    "pal": [
+     "#40658e",
+     "#f1e8b0",
+     "#ecf3f7",
+     "#a0b8c8",
+     "#384860",
+     "#b0ffe8"
+    ],
+    "skin": "#e8dcec",
+    "outfit": "coat",
+    "legs": "bare",
+    "leg_col": "#f1e8b0",
+    "boots": "shoes",
+    "hat": "beast_hood",
+    "hat_col": "#40658e",
+    "hair_front": "swept",
+    "hair_back": "bob",
+    "hair_col": "#417396",
+    "eye_col": "#8a5a2c",
+    "mood": "calm",
+    "mouth": "firm",
+    "sleeve": "rolled",
+    "gloves": "on",
+    "shoulders": "fur",
+    "fur_col": "#e8dcc8",
+    "back": "mantle",
+    "back_col": "#40658e",
+    "weapon": "glaive",
+    "off": "sun_shield",
+    "shield_col": "#40658e",
+    "pet": "wolf",
+    "pet_col": "#c8b090",
+    "pet_col2": "#f6ead4",
+    "emblem": "star",
+    "aura": "shards"
+   }
+  }
+ ],
+ "synergy": {
+  "id": "SYN-P3",
+  "name": "Lamps in the Snow",
+  "text": "3 fighters from the same origin: Vale Wardens",
+  "cond": {
+   "faction": "pack_frostlight",
+   "n": 3
+  },
+  "mods": {
+   "hp:all": 0.1
+  }
+ },
+ "relic": {
+  "name": "Evening Lamp",
+  "text": "Burning or poisoned enemies are 14% slower. Critical damage −10%.",
+  "mods": {
+   "critdmg:all": -0.1,
+   "chill_power": 0.3
+  },
+  "rule": {
+   "type": "moth",
+   "amount": 0.14,
+   "cap": 0.4
+  },
+  "id": "REL-P3",
+  "wave": 150,
+  "pack": "frostlight"
+ },
+ "plan": {
+  "name": "First Frost",
+  "icon": "g_shield",
+  "text": "The road is slippery. We put a sign up. They cannot read.",
+  "who": "Fighter",
+  "dmg": 1.3,
+  "others": 1.0,
+  "mods": {
+   "chill_power": 0.2
+  },
+  "price": {
+   "x:coin_gain": -0.1
+  },
+  "rule": {
+   "type": "frost_in",
+   "power": 0.35,
+   "dur": 7.0,
+   "hold": 1.2
+  },
+  "rule_text": "Every enemy steps onto the road frozen for 1.2 seconds and stays chilled for 7. Bosses are only chilled.",
+  "id": "pack_frostlight",
+  "wave": 150,
+  "pack": "frostlight",
+  "for": {}
+ },
+ "tale": {
+  "name": "The Night Post",
+  "text": "A letter has to cross the vale. It is addressed to the sun.",
+  "bonus": {
+   "x:hp:all": 0.08
+  },
+  "chapters": [
+   {
+    "id": "frostlight1",
+    "name": "Black ice",
+    "text": "Enemies arrive close together.",
+    "rules": {
+     "window": 0.5
+    },
+    "waves": 5,
+    "pay": 0,
+    "ease": 1.0
+   },
+   {
+    "id": "frostlight2",
+    "name": "Thin blood",
+    "text": "Healing works at half strength and enemies hit harder.",
+    "rules": {
+     "healing": 0.5,
+     "enemy_dmg": 1.2
+    },
+    "waves": 5,
+    "pay": 0,
+    "ease": 0.9
+   },
+   {
+    "id": "frostlight3",
+    "name": "The hollow pines",
+    "text": "Abilities do not recharge.",
+    "rules": {
+     "silence": 1
+    },
+    "waves": 5,
+    "pay": 0,
+    "ease": 1.105
+   },
+   {
+    "id": "frostlight4",
+    "name": "Whiteout",
+    "text": "Enemies carry 60 more armour.",
+    "rules": {
+     "enemy_armour": 60
+    },
+    "waves": 5,
+    "pay": 0,
+    "ease": 0.8
+   },
+   {
+    "id": "frostlight5",
+    "name": "To the sun",
+    "text": "Fallen fighters stay down.",
+    "rules": {
+     "no_revive": 1,
+     "enemy_hp": 1.2
+    },
+    "waves": 6,
+    "pay": 0,
+    "ease": 0.75
+   }
+  ]
+ }
+}

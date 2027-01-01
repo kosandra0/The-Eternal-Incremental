@@ -1,0 +1,389 @@
+{
+ "version": 1,
+ "entries": [
+  {
+   "version": "2.3.0",
+   "date": "2027-01-01",
+   "summary": "Wind: trees, bushes, grass and flags move with the breeze.",
+   "sections": [
+    {
+     "title": "Added",
+     "items": [
+      "A soft wind blows over the title page and every road. Flags ripple, treetops and bushes sway, and waves of light run through the grass. It rests when Reduced motion is on."
+     ]
+    },
+    {
+     "title": "Changed",
+     "items": [
+      "Updates can arrive in several parts, which the game joins and checks."
+     ]
+    },
+    {
+     "title": "Fixed",
+     "items": [
+      "Flags never moved, and at the graphics setting Low the wind did not blow at all."
+     ]
+    }
+   ]
+  },
+  {
+   "version": "2.2.0",
+   "date": "2027-01-01",
+   "summary": "The game can update itself, and practice games with a test book let you try everything without touching your save.",
+   "sections": [
+    {
+     "title": "Added",
+     "items": [
+      "Updates: Settings has a new page with the button Check for updates. The game also looks by itself and tells you when a new version is here.",
+      "Update by itself: switch it on, and a new version is loaded while you play and starts with the next start of the game. Every download is checked before it replaces anything, and your save is never touched.",
+      "Practice: six ready-made games, from the first evening to wave 2,716, on a new page under System and on the title page. Each has a save of its own; your real game rests meanwhile.",
+      "Test book: thirty things to try, each with steps and with what should happen. Say whether it works, add a note, and copy or save the report.",
+      "The Expeditions page has a button to the Outpost while the Expedition Gate is missing."
+     ]
+    },
+    {
+     "title": "Fixed",
+     "items": [
+      "Far along the road, wide numbers pushed the menu button off the right edge of the screen."
+     ]
+    }
+   ]
+  },
+  {
+   "version": "2.1.0",
+   "date": "2027-01-01",
+   "summary": "The game is ready for mods.",
+   "sections": [
+    {
+     "title": "Added",
+     "items": [
+      "Mods: a new page under System. Drop a mod file on the window or choose it, switch it on or off, and set the order.",
+      "Mods can change names, texts and numbers, add themes, button styles and music, and replace pictures. They hold only data, never a program, and the game checks every value.",
+      "Without mods everything is exactly as before. A save that was played with changed numbers remembers it, so that a later leaderboard stays fair.",
+      "The list of mods on the website will show up on the same page once the website is online. Mods are coming."
+     ]
+    },
+    {
+     "title": "Fixed",
+     "items": [
+      "The heading picture of the Expansions page could hardly be seen on light themes."
+     ]
+    }
+   ]
+  },
+  {
+   "version": "2.0.0",
+   "date": "2027-01-01",
+   "summary": "Six expansions, unlocked with what you earn by playing.",
+   "sections": [
+    {
+     "title": "Added",
+     "items": [
+      "Six expansions: Tides of the Deep, Clockwork Carnival, Frostlight Vale, The Ashen Crown, Moonlit Masquerade and Dunes of the Lost Sun. You unlock them with gems or event ribbons. Real money is never asked for.",
+      "Each one brings a lasting bonus, a people of six new fighters with a bond of their own, a battle plan, a relic, a tale of five battles, new scenery for the road, a theme, a button style and music.",
+      "Each expansion is one file between 9 and 19 MB. Drop it on the window or put it into the packs folder. The game checks every file and opens only the original ones.",
+      "Themes has four tabs now: themes, buttons, scenery and music. Two new button styles come without any expansion.",
+      "If a file is missing, your fighters and relics from it wait safely in your save and come back together with the file.",
+      "Four achievements and two titles."
+     ]
+    },
+    {
+     "title": "Changed",
+     "items": [
+      "Event battles are as hard as your current run now, so they can be won soon after a Renewal too."
+     ]
+    }
+   ]
+  },
+  {
+   "version": "1.9.0",
+   "date": "2027-01-01",
+   "summary": "Events every week, and statistics that you can shape yourself.",
+   "sections": [
+    {
+     "title": "Added",
+     "items": [
+      "Events: a calendar that never ends. Every week one of eight events runs for six days, with an effect on the main road, four goals and a battle of its own. After the last one the round begins again, so nothing is gone for good.",
+      "Festival Ribbons and the Ribbon Stall, six lasting bonuses, and a keepsake from every event that grows each time you earn it.",
+      "The calendar shows what comes next, with a reminder if you want one, and four larger events that are still in preparation.",
+      "Statistics in four groups: Now, History, Totals and Tools.",
+      "An overview with the figures you choose, for this session, today, a week, a month, this run or all time.",
+      "Totals per day as a chart, sources and uses of every resource, your run beside your best run, and what stopped you.",
+      "Sources: every bonus of the game and where it comes from.",
+      "You decide what is recorded, how long it is kept, can delete any part and export everything as a table. All of it stays on your computer."
+     ]
+    }
+   ]
+  },
+  {
+   "version": "1.8.0",
+   "date": "2027-01-01",
+   "summary": "New faces on the road: fourteen enemies, six bosses, titled elites, and notes about all of them.",
+   "sections": [
+    {
+     "title": "Added",
+     "items": [
+      "Fourteen new enemies from wave 205 on. Some hurry the others, some throw over your front row, some get up again, and one learns the element that hit it.",
+      "Six new bosses, from The Tidewarden at wave 210 to The Lantern Leviathan past wave 5,000. They change lanes, eat their own helpers and speak oaths that you can break.",
+      "Elites carry titles from wave 220 on: twelve kinds, shown before the wave begins. Titled elites leave materials for two.",
+      "Field notes in the Codex: every kind you defeat often teaches up to five notes, and each makes your fighters stronger against it for good.",
+      "Four achievements for notes and titled elites."
+     ]
+    },
+    {
+     "title": "Changed",
+     "items": [
+      "The Codex lists enemies in the order you meet them and tells where they live.",
+      "Trials and hunts bring only bosses that you can have met on the road.",
+      "Nothing changes up to wave 200."
+     ]
+    }
+   ]
+  },
+  {
+   "version": "1.7.0",
+   "date": "2027-01-01",
+   "summary": "Expeditions become journeys: choose a pace, decide on the way, bring home odd things.",
+   "sections": [
+    {
+     "title": "Added",
+     "items": [
+      "Teams meet things on the way and ask you what to do. The right fighter halves the danger. A team without an answer decides for itself, so nothing waits for you.",
+      "Three paces: careful, steady and bold.",
+      "A cabinet for 36 finds, two from every region. Three and six finds of a land help the whole outpost.",
+      "Regions are charted: each journey makes the next ones richer and safer.",
+      "Five new regions, from wave 170 to wave 10,001, three new studies and six achievements.",
+      "The Expedition Gate adds a traveller to every team at levels 20 and 35."
+     ]
+    },
+    {
+     "title": "Changed",
+     "items": [
+      "Newcomers travel with some of the experience of your squad, and the dangers of all regions fit the strength of real teams.",
+      "Materials from journeys follow your material bonuses, so long journeys keep up with the mines."
+     ]
+    },
+    {
+     "title": "Fixed",
+     "items": [
+      "Far along the road one expedition could pay billions of times more Relic Fragments and other rare things than it should.",
+      "Teams on the road disappeared from the page after an Ascension."
+     ]
+    }
+   ]
+  },
+  {
+   "version": "1.6.0",
+   "date": "2026-12-31",
+   "summary": "Standing orders: say once what shall happen, and it happens.",
+   "sections": [
+    {
+     "title": "Added",
+     "items": [
+      "Standing orders, from wave 45 on: a condition and an action. Use an ability on boss waves, change plan, formation or speed, fall back after defeats, or begin a Rebirth when the road stands still. Up to eight orders, read from the top, and your own choice comes back afterwards.",
+      "Automation can raise the village buildings too.",
+      "An achievement and a help page for orders."
+     ]
+    },
+    {
+     "title": "Changed",
+     "items": [
+      "When a new lane opens, a part of your squad walks over at once. Before, it stood empty and the next wave was often lost.",
+      "The two crafts of a structure are closer in strength. Volleys hit the same enemy again when no other is in reach, and the Longbow Nest is weaker than before.",
+      "Trap Workshops lay their traps further up the road, where enemies really walk.",
+      "The road past wave 2,300 grows harder more slowly."
+     ]
+    },
+    {
+     "title": "Fixed",
+     "items": [
+      "The Spiked Portcullis never wounded anyone.",
+      "Far along the road bosses are more than ten waves apart, but the better chance for gear stayed with every tenth wave. It belongs to the bosses again."
+     ]
+    }
+   ]
+  },
+  {
+   "version": "1.5.0",
+   "date": "2026-12-31",
+   "summary": "Master crafts for your structures, and no more standstill near wave 80.",
+   "sections": [
+    {
+     "title": "Added",
+     "items": [
+      "Master crafts: from level 10 every structure can learn one of two crafts, and at level 30 it masters it. 38 crafts in all, from the Volley Crew to the Ghost Lord.",
+      "A standard beside a structure shows its craft: blue or amber, with a crown once it is mastered.",
+      "You choose whom an attacking structure shoots at first."
+     ]
+    },
+    {
+     "title": "Fixed",
+     "items": [
+      "Some games came to a halt near wave 80 because the Research Lodge had never been built. The village now builds the first level for you when you clear wave 24 without one. This helps games that are already stuck.",
+      "The goal card reminds you of the Research Lodge and of a first study."
+     ]
+    }
+   ]
+  },
+  {
+   "version": "1.4.0",
+   "date": "2026-12-31",
+   "summary": "Weather over the road, and relics that change the fight.",
+   "sections": [
+    {
+     "title": "Added",
+     "items": [
+      "Ten skies from wave 51 on, from Warm Rain to Falling Stars. Each lies over ten waves, makes some elements stronger, and most change the fight. Battle shows the next one ahead of time.",
+      "Twelve new relics with rules of their own. The first waits at wave 120, the last at wave 3,000.",
+      "Relic bonds: twelve pairs of relics that wake a further effect when you wear both.",
+      "More relic slots at waves 500, 2,000 and 10,000.",
+      "Four achievements, and two help pages."
+     ]
+    },
+    {
+     "title": "Changed",
+     "items": [
+      "The relic page now says correctly that a level strengthens only the good side of a relic. The price never grew.",
+      "The plan built on relics counts the first three you wear."
+     ]
+    }
+   ]
+  },
+  {
+   "version": "1.3.0",
+   "date": "2026-12-31",
+   "summary": "Battle plans, and people along the road.",
+   "sections": [
+    {
+     "title": "Added",
+     "items": [
+      "Ten battle plans from wave 40 on: for the back row, helpers, towers, Coins, lanes, burning, healing, bosses, critical hits and relics. Every plan has a rule of its own and gives something up.",
+      "Plans rise in rank with the waves they hold. From wave 60 on boss waves may follow a plan of their own.",
+      "Saved formations remember their plan.",
+      "Twelve visitors stop at the gate from wave 25 on. Each offers three choices, and the battle goes on while you think.",
+      "Automation can take a visitor's careful choice for you.",
+      "Four achievements, and two help pages."
+     ]
+    },
+    {
+     "title": "Changed",
+     "items": [
+      "Attacking structures no longer fall silent far along the road, where most damage comes from burning, helpers and abilities."
+     ]
+    }
+   ]
+  },
+  {
+   "version": "1.2.0",
+   "date": "2026-12-31",
+   "summary": "Tactics on the road, and a Rebirth that is worth it.",
+   "sections": [
+    {
+     "title": "Added",
+     "items": [
+      "Seven tactics for ordinary waves from wave 130 on: Warded, Attuned, Menders, Frenzy, Spearhead, Led and Regrowth. Each has an answer other than more damage and is explained the first time you meet it.",
+      "Battle shows what really comes in the next waves, rules included.",
+      "The Renewal page says how much stronger a Rebirth would make everyone right now.",
+      "Known road: after a Rebirth, waves you cleared before go by several at a time, up to the next boss."
+     ]
+    },
+    {
+     "title": "Changed",
+     "items": [
+      "Renewal Seeds, Ancient Sigils and Eternal Essence keep strengthening everyone after you spend them.",
+      "Waves 80 to 200 grow evenly. Before, every wave was steeper than the last and the road nearly stopped near wave 190.",
+      "Training spreads: fighters whose family has no damage upgrade of its own no longer fall far behind, and belonging to two families gives ten times the damage at most.",
+      "Attacking structures support the squad and no longer replace it: levels and upgrades count in full up to three times their strength, then a little less each time.",
+      "Arrange every lane looks at what a fighter can become with your Coins, not only at their strength right now."
+     ]
+    },
+    {
+     "title": "Fixed",
+     "items": [
+      "While you hold a wave, one clear no longer carries you past it."
+     ]
+    }
+   ]
+  },
+  {
+   "version": "1.1.0",
+   "date": "2026-12-31",
+   "summary": "The long road: from wave 200 to wave 100,000 and beyond, with a thousand new faces on the way.",
+   "sections": [
+    {
+     "title": "Added",
+     "items": [
+      "The road goes on after wave 200: nine more stretches of changed realms, thirteen wave rules, nine boss traits and sixteen turning points.",
+      "1,008 new fighters, each with a name, a look and abilities, built from a shared set of parts. The first 24 were remodelled.",
+      "Seven activities on the long road, from Veteran Contracts to Threefold Rifts, with their own rewards and shops.",
+      "Eight new structures and a village that is restored as you progress.",
+      "Ten new upgrade families, eight gear sets, six mastery paths and five new helpers for automation.",
+      "A profile with a rank, a portrait and your best runs, and statistics with live rates, charts and where your Coins come from and go.",
+      "Eleven themes, earned on the road.",
+      "A soft title bar in the colours of your theme when the game runs in a window.",
+      "A button (or H) that hides the whole interface, and a small eye that brings it back."
+     ]
+    },
+    {
+     "title": "Changed",
+     "items": [
+      "Battle speeds up to 12× are bought once with Coins. Speeds used in an earlier save stay yours.",
+      "Menus are grouped, the resource bar has a drawer, and the lesson card can be folded away.",
+      "All three lanes can be selected, built on and defended.",
+      "Low shadows are much faster, and an option can keep the frame rate steady."
+     ]
+    },
+    {
+     "title": "Fixed",
+     "items": [
+      "Rewards for time away are kept when you close the game while their report is open.",
+      "Hair no longer pokes through helmets, hoods and veils."
+     ]
+    },
+    {
+     "title": "Known limits",
+     "items": [
+      "English only.",
+      "Saves stay on this computer: there is no cloud sync and no online leaderboard yet.",
+      "Windows 64-bit only."
+     ]
+    }
+   ]
+  },
+  {
+   "version": "1.0.0",
+   "date": "2026-12-31",
+   "summary": "The first complete version. Hold the road, ring the bell, begin again.",
+   "sections": [
+    {
+     "title": "Added",
+     "items": [
+      "The road from wave 1 to the Quiet Beyond: ten realms, twenty kinds of enemy and twelve bosses with several phases.",
+      "Twenty-four fighters to recruit, level, evolve and ascend, each with abilities of their own.",
+      "Eleven battlefield structures and twelve outpost buildings.",
+      "Fifty upgrade families with up to eight branches, ten branches of research, gear, workshop and relics.",
+      "Side activities: Training Arena, Endless, Survival, Boss Rush, Challenges, expeditions and mining.",
+      "Rebirth, Ascension and Transcendence, each with permanent perks and an exact preview.",
+      "Rewards for time away, automatic saving with backups, and export and import of saves.",
+      "Goals, a codex, statistics, help pages and a short set of lessons you can skip."
+     ]
+    },
+    {
+     "title": "Accessibility",
+     "items": [
+      "Text size, large text, high contrast, colour assistance, reduced motion and reduced flashes.",
+      "Every key can be changed."
+     ]
+    },
+    {
+     "title": "Known limits",
+     "items": [
+      "English only.",
+      "Saves stay on this computer: there is no cloud sync yet.",
+      "Windows 64-bit only."
+     ]
+    }
+   ]
+  }
+ ]
+}

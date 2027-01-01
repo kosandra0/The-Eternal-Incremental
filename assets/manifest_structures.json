@@ -1,0 +1,621 @@
+{
+	"assets": [
+		{
+			"id": "archer_tower",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3558
+		},
+		{
+			"id": "archer_tower_t1",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 7132
+		},
+		{
+			"id": "archer_tower_t2",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 7670
+		},
+		{
+			"id": "cannon_tower",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 5407
+		},
+		{
+			"id": "cannon_tower_t1",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8630
+		},
+		{
+			"id": "cannon_tower_t2",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9168
+		},
+		{
+			"id": "arcane_tower",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3614
+		},
+		{
+			"id": "arcane_tower_t1",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 6861
+		},
+		{
+			"id": "arcane_tower_t2",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 7599
+		},
+		{
+			"id": "frost_tower",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 1840
+		},
+		{
+			"id": "frost_tower_t1",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 5073
+		},
+		{
+			"id": "frost_tower_t2",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 5621
+		},
+		{
+			"id": "ballista",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3350
+		},
+		{
+			"id": "ballista_t1",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 6573
+		},
+		{
+			"id": "ballista_t2",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 7111
+		},
+		{
+			"id": "healing_station",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 5523
+		},
+		{
+			"id": "healing_station_t1",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8746
+		},
+		{
+			"id": "healing_station_t2",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9284
+		},
+		{
+			"id": "banner_post",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 2103
+		},
+		{
+			"id": "banner_post_t1",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 5326
+		},
+		{
+			"id": "banner_post_t2",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 5864
+		},
+		{
+			"id": "trap_workshop",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3672
+		},
+		{
+			"id": "trap_workshop_t1",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 6895
+		},
+		{
+			"id": "trap_workshop_t2",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 7433
+		},
+		{
+			"id": "resource_outpost",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3470
+		},
+		{
+			"id": "resource_outpost_t1",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 6693
+		},
+		{
+			"id": "resource_outpost_t2",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 7231
+		},
+		{
+			"id": "relay_structure",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3446
+		},
+		{
+			"id": "relay_structure_t1",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 6669
+		},
+		{
+			"id": "relay_structure_t2",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 7447
+		},
+		{
+			"id": "observatory",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3594
+		},
+		{
+			"id": "observatory_t1",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 6817
+		},
+		{
+			"id": "observatory_t2",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 7355
+		},
+		{
+			"id": "watchtower",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3689
+		},
+		{
+			"id": "watchtower_t1",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 6912
+		},
+		{
+			"id": "watchtower_t2",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 7450
+		},
+		{
+			"id": "scout_post",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 1685
+		},
+		{
+			"id": "scout_post_t1",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 4908
+		},
+		{
+			"id": "scout_post_t2",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 5446
+		},
+		{
+			"id": "barricade_gate",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 2011
+		},
+		{
+			"id": "barricade_gate_t1",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 5234
+		},
+		{
+			"id": "barricade_gate_t2",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 5772
+		},
+		{
+			"id": "resource_silo",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3519
+		},
+		{
+			"id": "resource_silo_t1",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 6742
+		},
+		{
+			"id": "resource_silo_t2",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 7280
+		},
+		{
+			"id": "summoning_circle",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 2067
+		},
+		{
+			"id": "summoning_circle_t1",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 5300
+		},
+		{
+			"id": "summoning_circle_t2",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 5848
+		},
+		{
+			"id": "relic_beacon",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 1987
+		},
+		{
+			"id": "relic_beacon_t1",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 5222
+		},
+		{
+			"id": "relic_beacon_t2",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 5772
+		},
+		{
+			"id": "rift_anchor",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 2237
+		},
+		{
+			"id": "rift_anchor_t1",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 5490
+		},
+		{
+			"id": "rift_anchor_t2",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 6058
+		},
+		{
+			"id": "star_spire",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3632
+		},
+		{
+			"id": "star_spire_t1",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 6855
+		},
+		{
+			"id": "star_spire_t2",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 7393
+		},
+		{
+			"id": "sprout",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 2115
+		},
+		{
+			"id": "turret",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 762
+		},
+		{
+			"id": "gate",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 17341
+		},
+		{
+			"id": "plot",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 538
+		},
+		{
+			"id": "barricade",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 1916
+		},
+		{
+			"id": "craft_a",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 536
+		},
+		{
+			"id": "craft_a_t1",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 853
+		},
+		{
+			"id": "craft_b",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 496
+		},
+		{
+			"id": "craft_b_t1",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 813
+		},
+		{
+			"id": "hq_training_grounds",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 2353
+		},
+		{
+			"id": "hq_recruitment_hall",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 4193
+		},
+		{
+			"id": "hq_research_lodge",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 4568
+		},
+		{
+			"id": "hq_smithy",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3126
+		},
+		{
+			"id": "hq_mining_workshop",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3548
+		},
+		{
+			"id": "hq_formation_hall",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3033
+		},
+		{
+			"id": "hq_resource_garden",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 5889
+		},
+		{
+			"id": "hq_expedition_gate",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 2578
+		},
+		{
+			"id": "hq_relic_archive",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 2562
+		},
+		{
+			"id": "hq_observatory",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3916
+		},
+		{
+			"id": "hq_trophy_gallery",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 4254
+		},
+		{
+			"id": "hq_prestige_monument",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 6215
+		},
+		{
+			"id": "wld_bridges",
+			"kind": "landmark",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 1716
+		},
+		{
+			"id": "wld_windmill",
+			"kind": "landmark",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3905
+		},
+		{
+			"id": "wld_wells",
+			"kind": "landmark",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 4385
+		},
+		{
+			"id": "wld_lamps",
+			"kind": "landmark",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 5145
+		},
+		{
+			"id": "wld_market",
+			"kind": "landmark",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3795
+		},
+		{
+			"id": "wld_orchard",
+			"kind": "landmark",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 4846
+		},
+		{
+			"id": "wld_shrine",
+			"kind": "landmark",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 2367
+		},
+		{
+			"id": "wld_clock",
+			"kind": "landmark",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3860
+		},
+		{
+			"id": "wld_observatory",
+			"kind": "landmark",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3150
+		},
+		{
+			"id": "wld_monument",
+			"kind": "landmark",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 4467
+		}
+	],
+	"generated_by": "tools/bake/bake.gd"
+}

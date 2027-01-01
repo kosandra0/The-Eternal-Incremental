@@ -1,0 +1,435 @@
+{
+ "version": 1,
+ "cost": 12,
+ "cost_growth": 1.5,
+ "max": 20,
+ "per_level": 0.12,
+ "slots": 2,
+ "relics": [
+  {
+   "id": "REL-01",
+   "name": "Bent Bell Clapper",
+   "text": "Abilities recharge 15% faster, but attacks are 5% slower.",
+   "mods": {
+    "cdr:all": 0.15,
+    "aspd:all": -0.05
+   }
+  },
+  {
+   "id": "REL-02",
+   "name": "Colossus Pebble",
+   "text": "Front-row health +40%, but range −8%.",
+   "mods": {
+    "hp:front": 0.4,
+    "range:all": -0.08
+   }
+  },
+  {
+   "id": "REL-03",
+   "name": "Emberglass Lens",
+   "text": "Burn and Poison +50%, but critical damage −25%.",
+   "mods": {
+    "burn_power": 0.5,
+    "critdmg:all": -0.25
+   }
+  },
+  {
+   "id": "REL-04",
+   "name": "First Feather",
+   "text": "Attack speed +15%, but health −10%.",
+   "mods": {
+    "aspd:all": 0.15,
+    "hp:all": -0.1
+   }
+  },
+  {
+   "id": "REL-05",
+   "name": "Hunter's Knot",
+   "text": "Damage to bosses +40%, but coins −10%.",
+   "mods": {
+    "dmg_boss": 0.4,
+    "coin_gain": -0.1
+   }
+  },
+  {
+   "id": "REL-06",
+   "name": "Toll Purse",
+   "text": "Coins +35%, but damage −10%.",
+   "mods": {
+    "coin_gain": 0.35,
+    "dmg:all": -0.1
+   }
+  },
+  {
+   "id": "REL-07",
+   "name": "Surveyor's Chain",
+   "text": "Structures deal 50% more, but fighters deal 10% less.",
+   "mods": {
+    "sdmg:all": 0.5,
+    "dmg:all": -0.1
+   }
+  },
+  {
+   "id": "REL-08",
+   "name": "Twin Compass",
+   "text": "Summons and devices +60%, but structures −15%.",
+   "mods": {
+    "summon_power": 0.6,
+    "device_power": 0.6,
+    "companion_power": 0.6,
+    "sdmg:all": -0.15
+   }
+  },
+  {
+   "id": "REL-09",
+   "name": "Patient Hourglass",
+   "text": "Status effects last 40% longer, but attacks are 6% slower.",
+   "mods": {
+    "status_dur": 0.4,
+    "aspd:all": -0.06
+   }
+  },
+  {
+   "id": "REL-10",
+   "name": "Sevenfold Leaf",
+   "text": "Formation bonuses +50%, but costs one deployment slot.",
+   "mods": {
+    "synergy_power": 0.5,
+    "deploy": -1
+   }
+  },
+  {
+   "id": "REL-11",
+   "name": "Archivist's Ribbon",
+   "text": "Research speed +30% and Fighter XP +30%, but coins −15%.",
+   "mods": {
+    "research_speed": 0.3,
+    "xp_gain": 0.3,
+    "coin_gain": -0.15
+   }
+  },
+  {
+   "id": "REL-12",
+   "name": "Eternal Ember",
+   "text": "All damage +60%, but healing −40%.",
+   "mods": {
+    "dmg:all": 0.6,
+    "heal_power": -0.4
+   }
+  },
+  {
+   "id": "REL-13",
+   "name": "Cracked Mirror",
+   "wave": 120,
+   "text": "12% of hits land twice, but critical hits are 5% rarer.",
+   "mods": {
+    "crit:all": -0.05
+   },
+   "rule": {
+    "type": "twin",
+    "amount": 0.12,
+    "cap": 0.4
+   }
+  },
+  {
+   "id": "REL-14",
+   "name": "Drummer's Thumb",
+   "wave": 160,
+   "text": "Every tenth enemy defeated in a lane makes that lane 25% faster for 3 seconds. Health −10%.",
+   "mods": {
+    "hp:all": -0.1
+   },
+   "rule": {
+    "type": "drum",
+    "amount": 0.25,
+    "cap": 0.8
+   }
+  },
+  {
+   "id": "REL-15",
+   "name": "Early Bird",
+   "wave": 220,
+   "text": "Every wave begins with abilities 50% nearer to ready. Later they recharge 5% more slowly.",
+   "mods": {
+    "cdr:all": -0.05
+   },
+   "rule": {
+    "type": "early",
+    "amount": 0.5,
+    "cap": 1.0
+   }
+  },
+  {
+   "id": "REL-16",
+   "name": "Stray Bell",
+   "wave": 300,
+   "text": "Calling a helper or a device makes the caller 30% stronger for 4 seconds. Range −5%.",
+   "mods": {
+    "range:all": -0.05
+   },
+   "rule": {
+    "type": "calling",
+    "amount": 0.3,
+    "cap": 1.2
+   }
+  },
+  {
+   "id": "REL-17",
+   "name": "Hollow Crown",
+   "wave": 400,
+   "text": "Bosses arrive with 10% less health. Coins −10%.",
+   "mods": {
+    "coin_gain": -0.1
+   },
+   "rule": {
+    "type": "crown",
+    "amount": 0.1,
+    "cap": 0.35
+   }
+  },
+  {
+   "id": "REL-18",
+   "name": "Storm Kettle",
+   "wave": 550,
+   "text": "Every 6 seconds lightning strikes the toughest enemy, for 0.3 seconds of the squad's damage. Attacks are 5% slower.",
+   "mods": {
+    "aspd:all": -0.05
+   },
+   "rule": {
+    "type": "kettle",
+    "amount": 0.3,
+    "cap": 1.2
+   }
+  },
+  {
+   "id": "REL-19",
+   "name": "Widow's Thread",
+   "wave": 700,
+   "text": "When a fighter falls, the others in the lane deal 40% more damage for 10 seconds. Health −10%.",
+   "mods": {
+    "hp:all": -0.1
+   },
+   "rule": {
+    "type": "thread",
+    "amount": 0.4,
+    "cap": 1.6
+   }
+  },
+  {
+   "id": "REL-20",
+   "name": "Salt Anchor",
+   "wave": 900,
+   "text": "Enemies held up by your front row take 20% more damage. Range −5%.",
+   "mods": {
+    "range:all": -0.05
+   },
+   "rule": {
+    "type": "anchor",
+    "amount": 0.2,
+    "cap": 0.8
+   }
+  },
+  {
+   "id": "REL-21",
+   "name": "Moth Lantern",
+   "wave": 1200,
+   "text": "Burning or poisoned enemies are 12% slower. Damage −5%.",
+   "mods": {
+    "dmg:all": -0.05
+   },
+   "rule": {
+    "type": "moth",
+    "amount": 0.12,
+    "cap": 0.4
+   }
+  },
+  {
+   "id": "REL-22",
+   "name": "Second Bell",
+   "wave": 1600,
+   "text": "Once per wave, when the gate is half broken, every enemy is thrown back 4 metres. Gate health −20%.",
+   "mods": {
+    "gate_hp": -0.2
+   },
+   "rule": {
+    "type": "bell",
+    "amount": 4.0,
+    "cap": 12.0
+   }
+  },
+  {
+   "id": "REL-23",
+   "name": "Weather Vane",
+   "wave": 2200,
+   "text": "What a sky gives your fighters is 40% stronger. Damage −5%.",
+   "mods": {
+    "dmg:all": -0.05
+   },
+   "rule": {
+    "type": "vane",
+    "amount": 0.4,
+    "cap": 1.5
+   }
+  },
+  {
+   "id": "REL-24",
+   "name": "Empty Chair",
+   "wave": 3000,
+   "text": "Every free deployment slot makes all fighters 12% stronger, up to five slots. Healing −20%.",
+   "mods": {
+    "heal_power": -0.2
+   },
+   "rule": {
+    "type": "chair",
+    "amount": 0.12,
+    "cap": 0.4
+   }
+  }
+ ],
+ "slot_waves": [
+  500,
+  2000,
+  10000
+ ],
+ "bonds": [
+  {
+   "id": "BND-01",
+   "name": "Two Voices",
+   "relics": [
+    "REL-01",
+    "REL-22"
+   ],
+   "mods": {
+    "cdr:all": 0.1
+   }
+  },
+  {
+   "id": "BND-02",
+   "name": "What the Moth Saw",
+   "relics": [
+    "REL-03",
+    "REL-21"
+   ],
+   "mods": {
+    "burn_power": 0.6
+   }
+  },
+  {
+   "id": "BND-03",
+   "name": "Heavy Things",
+   "relics": [
+    "REL-02",
+    "REL-20"
+   ],
+   "mods": {
+    "hp:front": 0.5,
+    "guard:all": 0.05
+   }
+  },
+  {
+   "id": "BND-04",
+   "name": "Quick Hands",
+   "relics": [
+    "REL-04",
+    "REL-14"
+   ],
+   "mods": {
+    "aspd:all": 0.15
+   }
+  },
+  {
+   "id": "BND-05",
+   "name": "The King's Hunt",
+   "relics": [
+    "REL-05",
+    "REL-17"
+   ],
+   "mods": {
+    "dmg_boss": 0.6
+   }
+  },
+  {
+   "id": "BND-06",
+   "name": "Good Books",
+   "relics": [
+    "REL-06",
+    "REL-11"
+   ],
+   "mods": {
+    "coin_gain": 0.3,
+    "xp_gain": 0.3
+   }
+  },
+  {
+   "id": "BND-07",
+   "name": "Wire and Weather",
+   "relics": [
+    "REL-07",
+    "REL-18"
+   ],
+   "mods": {
+    "sdmg:all": 0.6,
+    "srate:all": 0.1
+   }
+  },
+  {
+   "id": "BND-08",
+   "name": "Come Home",
+   "relics": [
+    "REL-08",
+    "REL-16"
+   ],
+   "mods": {
+    "summon_power": 0.5,
+    "device_power": 0.5,
+    "summon_life": 0.3
+   }
+  },
+  {
+   "id": "BND-09",
+   "name": "All the Time",
+   "relics": [
+    "REL-09",
+    "REL-15"
+   ],
+   "mods": {
+    "status_dur": 0.3,
+    "ability:all": 0.25
+   }
+  },
+  {
+   "id": "BND-10",
+   "name": "Room for One",
+   "relics": [
+    "REL-10",
+    "REL-24"
+   ],
+   "mods": {
+    "synergy_power": 0.6
+   }
+  },
+  {
+   "id": "BND-11",
+   "name": "What Remains",
+   "relics": [
+    "REL-12",
+    "REL-19"
+   ],
+   "mods": {
+    "dmg:all": 0.5
+   }
+  },
+  {
+   "id": "BND-12",
+   "name": "Both Sides of the Sky",
+   "relics": [
+    "REL-13",
+    "REL-23"
+   ],
+   "mods": {
+    "crit:all": 0.1,
+    "critdmg:all": 0.4
+   }
+  }
+ ]
+}

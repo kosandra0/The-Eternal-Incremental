@@ -1,0 +1,124 @@
+{
+ "note": "Programs of the game, newest first. Made by release.py. Those with parts can be downloaded on the website.",
+ "url": "https://kosandra0.github.io/The-Eternal-Incremental/",
+ "versions": [
+  {
+   "version": "2.3.0",
+   "file": "TheEternalIncremental-2.3.0-windows.zip",
+   "size": 150481826,
+   "sha256": "4a9fd36a3f3cd0b5fd1423ccf3bdd1b2e2214646272507a78f5688237fae9731",
+   "exe_size": 225394512,
+   "exe_sha256": "462d7cda5a0df6482f393805564e7fc60207f97f8fa90c9ccf040d3b81cf7584",
+   "parts": [
+    {
+     "url": "downloads/2.3.0/TheEternalIncremental-2.3.0-windows.zip.001",
+     "size": 90000000
+    },
+    {
+     "url": "downloads/2.3.0/TheEternalIncremental-2.3.0-windows.zip.002",
+     "size": 60481826
+    }
+   ]
+  },
+  {
+   "version": "2.2.0",
+   "file": "TheEternalIncremental-2.2.0-windows.zip",
+   "size": 150355922,
+   "sha256": "0148bc50c2489efdd77bd4dd365e60a9e43c2e4ae4f5199a7c6547d140cf1509",
+   "exe_size": 225251104,
+   "exe_sha256": "f0f00c22a062934189a56da52af6c21b728d82e58682184254f4632d60103ebf",
+   "parts": [
+    {
+     "url": "downloads/2.2.0/TheEternalIncremental-2.2.0-windows.zip.001",
+     "size": 90000000
+    },
+    {
+     "url": "downloads/2.2.0/TheEternalIncremental-2.2.0-windows.zip.002",
+     "size": 60355922
+    }
+   ]
+  },
+  {
+   "version": "2.1.0",
+   "file": "TheEternalIncremental-2.1.0-windows.zip",
+   "size": 152307650,
+   "sha256": "6b9d72f9b4f7b2c97d9798d4ce8f8b8601cdc2036cb84f391e705585159540e3",
+   "parts": [
+    {
+     "url": "downloads/2.1.0/TheEternalIncremental-2.1.0-windows.zip.001",
+     "size": 90000000
+    },
+    {
+     "url": "downloads/2.1.0/TheEternalIncremental-2.1.0-windows.zip.002",
+     "size": 62307650
+    }
+   ]
+  },
+  {
+   "version": "2.0.0",
+   "file": "TheEternalIncremental-2.0.0-windows.zip",
+   "size": 152284686,
+   "sha256": "69d92b577deb0de36652071a92192db88a28d876c9fd02cc497d0a626dfe4f9d"
+  },
+  {
+   "version": "1.9.0",
+   "file": "TheEternalIncremental-1.9.0-windows.zip",
+   "size": 150516831,
+   "sha256": "8f27ef79524624a226d03a67a0a328a1696ebcee9b6577e5ff5eb62b27a3f137"
+  },
+  {
+   "version": "1.8.0",
+   "file": "TheEternalIncremental-1.8.0-windows.zip",
+   "size": 150464890,
+   "sha256": "0b60fe9f91a6ae47535c34d22624534e2c369ae17824d2bf97e5bd6d633fd1f7"
+  },
+  {
+   "version": "1.7.0",
+   "file": "TheEternalIncremental-1.7.0-windows.zip",
+   "size": 146972578,
+   "sha256": "bd9c06a875bf6568615fbdc7265164c0010c1a9c15242a07a51352d47832bd37"
+  },
+  {
+   "version": "1.6.0",
+   "file": "TheEternalIncremental-1.6.0-windows.zip",
+   "size": 146605346,
+   "sha256": "bcf753de16fb0b79be8fe8f88cbf2fb6a77d0bb9d4c20f7e87f0a8ae019990a7"
+  },
+  {
+   "version": "1.5.0",
+   "file": "TheEternalIncremental-1.5.0-windows.zip",
+   "size": 146589332,
+   "sha256": "f196a9e3bb82ef49d825d180640104d540a6561b8e3e8929571a474211d70b1c"
+  },
+  {
+   "version": "1.4.0",
+   "file": "TheEternalIncremental-1.4.0-windows.zip",
+   "size": 146540003,
+   "sha256": "0e8904bf8293638d4dc72295311f6a6474814bd08b533138fdc80e227825ca4d"
+  },
+  {
+   "version": "1.3.0",
+   "file": "TheEternalIncremental-1.3.0-windows.zip",
+   "size": 146436231,
+   "sha256": "aeafd55872128723e0045f2e878815df4bdbeeefc94f1620515810e3b272a26f"
+  },
+  {
+   "version": "1.2.0",
+   "file": "TheEternalIncremental-1.2.0-windows.zip",
+   "size": 146087972,
+   "sha256": "8a0a33009aeb7985e1b7f782ce2aedaa4799579fd3b85451190f2b159c44540b"
+  },
+  {
+   "version": "1.1.0",
+   "file": "TheEternalIncremental-1.1.0-windows.zip",
+   "size": 146080422,
+   "sha256": "af6a1594a0ab8964b4bd01bc832f12aff7359c6aa95f1fe25f6d6ffee1c20e27"
+  },
+  {
+   "version": "1.0.0",
+   "file": "TheEternalIncremental-1.0.0-windows.zip",
+   "size": 80170643,
+   "sha256": "924e782a2224c207f79a15b7e2d14d2303c082fe5c11a11e065e186d6bee572a"
+  }
+ ]
+}

@@ -1,0 +1,495 @@
+{
+	"assets": [
+		{
+			"id": "env_meadow_ground",
+			"kind": "terrain",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 34568
+		},
+		{
+			"id": "env_meadow_props0",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 72128
+		},
+		{
+			"id": "env_meadow_props1",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 20674
+		},
+		{
+			"id": "env_meadow_props2",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 21971
+		},
+		{
+			"id": "env_meadow_life0",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8075
+		},
+		{
+			"id": "env_meadow_life1",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 14266
+		},
+		{
+			"id": "env_meadow_life2",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9841
+		},
+		{
+			"id": "env_wood_ground",
+			"kind": "terrain",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 34568
+		},
+		{
+			"id": "env_wood_props0",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 57717
+		},
+		{
+			"id": "env_wood_props1",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 20672
+		},
+		{
+			"id": "env_wood_props2",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 19520
+		},
+		{
+			"id": "env_wood_life0",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3807
+		},
+		{
+			"id": "env_wood_life1",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 6811
+		},
+		{
+			"id": "env_wood_life2",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 7207
+		},
+		{
+			"id": "env_coast_ground",
+			"kind": "terrain",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 34568
+		},
+		{
+			"id": "env_coast_props0",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 64976
+		},
+		{
+			"id": "env_coast_props1",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 32335
+		},
+		{
+			"id": "env_coast_props2",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 31344
+		},
+		{
+			"id": "env_coast_life0",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 6133
+		},
+		{
+			"id": "env_coast_life1",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9741
+		},
+		{
+			"id": "env_coast_life2",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 6020
+		},
+		{
+			"id": "env_highlands_ground",
+			"kind": "terrain",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 34568
+		},
+		{
+			"id": "env_highlands_props0",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 36792
+		},
+		{
+			"id": "env_highlands_props1",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 14346
+		},
+		{
+			"id": "env_highlands_props2",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 15390
+		},
+		{
+			"id": "env_highlands_life0",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 4705
+		},
+		{
+			"id": "env_highlands_life1",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8573
+		},
+		{
+			"id": "env_highlands_life2",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 4628
+		},
+		{
+			"id": "env_emberfen_ground",
+			"kind": "terrain",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 34568
+		},
+		{
+			"id": "env_emberfen_props0",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 63308
+		},
+		{
+			"id": "env_emberfen_props1",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 33774
+		},
+		{
+			"id": "env_emberfen_props2",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 32325
+		},
+		{
+			"id": "env_emberfen_life0",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 5632
+		},
+		{
+			"id": "env_emberfen_life1",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8807
+		},
+		{
+			"id": "env_emberfen_life2",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 7479
+		},
+		{
+			"id": "env_cloudstep_ground",
+			"kind": "terrain",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 34568
+		},
+		{
+			"id": "env_cloudstep_props0",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 79624
+		},
+		{
+			"id": "env_cloudstep_props1",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 29388
+		},
+		{
+			"id": "env_cloudstep_props2",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 28646
+		},
+		{
+			"id": "env_cloudstep_life0",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 7490
+		},
+		{
+			"id": "env_cloudstep_life1",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 13043
+		},
+		{
+			"id": "env_cloudstep_life2",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 13567
+		},
+		{
+			"id": "env_rootworks_ground",
+			"kind": "terrain",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 34568
+		},
+		{
+			"id": "env_rootworks_props0",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 79522
+		},
+		{
+			"id": "env_rootworks_props1",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 27092
+		},
+		{
+			"id": "env_rootworks_props2",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 25644
+		},
+		{
+			"id": "env_rootworks_life0",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 6694
+		},
+		{
+			"id": "env_rootworks_life1",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8561
+		},
+		{
+			"id": "env_rootworks_life2",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8476
+		},
+		{
+			"id": "env_starfall_ground",
+			"kind": "terrain",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 34568
+		},
+		{
+			"id": "env_starfall_props0",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 46269
+		},
+		{
+			"id": "env_starfall_props1",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 17875
+		},
+		{
+			"id": "env_starfall_props2",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 17195
+		},
+		{
+			"id": "env_starfall_life0",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 4377
+		},
+		{
+			"id": "env_starfall_life1",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9974
+		},
+		{
+			"id": "env_starfall_life2",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 7623
+		},
+		{
+			"id": "env_archive_ground",
+			"kind": "terrain",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 34568
+		},
+		{
+			"id": "env_archive_props0",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 56545
+		},
+		{
+			"id": "env_archive_props1",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 13485
+		},
+		{
+			"id": "env_archive_props2",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 13038
+		},
+		{
+			"id": "env_archive_life0",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 4689
+		},
+		{
+			"id": "env_archive_life1",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 7956
+		},
+		{
+			"id": "env_archive_life2",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 5576
+		},
+		{
+			"id": "env_quiet_ground",
+			"kind": "terrain",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 34568
+		},
+		{
+			"id": "env_quiet_props0",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 58926
+		},
+		{
+			"id": "env_quiet_props1",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 18980
+		},
+		{
+			"id": "env_quiet_props2",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 18758
+		},
+		{
+			"id": "env_quiet_life0",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 7478
+		},
+		{
+			"id": "env_quiet_life1",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 11304
+		},
+		{
+			"id": "env_quiet_life2",
+			"kind": "scenery",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 16394
+		}
+	],
+	"generated_by": "tools/bake/bake.gd"
+}

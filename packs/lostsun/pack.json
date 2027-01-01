@@ -1,0 +1,864 @@
+{
+ "id": "lostsun",
+ "format": 1,
+ "mods": {
+  "x:dmg:all": 0.3,
+  "x:xp_gain": 0.3,
+  "x:material_gain": 0.3
+ },
+ "theme": {
+  "name": "Sunstone",
+  "text": "Sand, turquoise and old gold.",
+  "dark": false,
+  "colours": {
+   "paper": "#f6e8c8",
+   "card": "#fef7e2",
+   "deep": "#e6d2a0",
+   "ink": "#3a2a14",
+   "soft": "#705a36",
+   "line": "#c8a050",
+   "brown": "#8a5a14",
+   "green": "#2a7a70",
+   "terra": "#b0501e",
+   "gold": "#8c6008",
+   "blue": "#2a6a9a",
+   "red": "#a83420",
+   "green_b": "#2a7a70",
+   "terra_b": "#b0501e",
+   "good": "#d4e6d0",
+   "warm": "#fae0a0"
+  },
+  "field": {
+   "sun": "#fff0b0",
+   "sun_e": 0.96,
+   "amb": "#d8c8b0",
+   "amb_e": 0.92,
+   "fog": "#f4dca0"
+  },
+  "id": "pack_lostsun",
+  "unlock": {
+   "pack": "lostsun"
+  }
+ },
+ "button": {
+  "name": "Tablet",
+  "text": "Carved, not printed.",
+  "radius": [
+   2,
+   2,
+   2,
+   2
+  ],
+  "border": 3,
+  "bottom": 6,
+  "step": true,
+  "id": "pack_lostsun"
+ },
+ "scenery": {
+  "name": "The Buried Sun",
+  "text": "Dunes, broken pyramids and a door in the sand.",
+  "kit": "dune",
+  "weather": "petals",
+  "ambience": "highlands",
+  "ground": "#c4a672",
+  "ground2": "#d0b684",
+  "path": "#b08a62",
+  "edge": "#8f6a44",
+  "rock": "#c09058",
+  "foliage": [
+   "#6a8a4a",
+   "#86a052",
+   "#507848"
+  ],
+  "accent": [
+   "#2f9f94",
+   "#f0c040",
+   "#c8563a"
+  ],
+  "sun": "#fff0d0",
+  "sun_e": 0.98,
+  "amb": "#d0c4b0",
+  "amb_e": 0.6,
+  "fog": "#f0d8a0",
+  "life": "coast",
+  "id": "pack_lostsun"
+ },
+ "track": {
+  "name": "A Door in the Sand",
+  "bpm": 88,
+  "prog": [
+   "Em",
+   "F",
+   "Em",
+   "Dm",
+   "Em",
+   "F",
+   "G",
+   "Em"
+  ],
+  "scale": [
+   0,
+   1,
+   4,
+   5,
+   7,
+   8,
+   10
+  ],
+  "seed": 631,
+  "style": "field",
+  "id": "pack_lostsun"
+ },
+ "faction": {
+  "id": "pack_lostsun",
+  "name": "Keepers of Noon",
+  "text": "They dig, they measure, and they apologise to the sun every morning.",
+  "emblem": "sun",
+  "pack": "lostsun"
+ },
+ "fighters": [
+  {
+   "id": "FTR-9601",
+   "name": "Amun-Set the Early",
+   "role": "Swordsman",
+   "families": [
+    "swordsman"
+   ],
+   "faction": "pack_lostsun",
+   "element": "Earth",
+   "rarity": "Common",
+   "row": "front",
+   "wave": 2500,
+   "pack": "lostsun",
+   "catalogue": true,
+   "hp": 1.8,
+   "interval": 0.84,
+   "range": 2.8,
+   "armour": 9,
+   "crit": 0.1,
+   "shot": "melee",
+   "attack": {
+    "kind": "cleave",
+    "n": 2,
+    "coef": 0.6
+   },
+   "policy": "weakest",
+   "passive": {
+    "text": "Each blow also hits up to 2 enemies beside the target for 60%. The gate has 8% more health.",
+    "gate_hp": 0.08
+   },
+   "abilities": [
+    {
+     "name": "Stone Bloom",
+     "cd": 10,
+     "text": "Bursts for 120% damage and applies Armour Break to everyone hit.",
+     "fx": [
+      {
+       "type": "aoe",
+       "coef": 1.2,
+       "radius": 3.4,
+       "max": 8
+      },
+      {
+       "type": "status",
+       "id": "armour_break",
+       "power": 0.3,
+       "dur": 5.0,
+       "radius": 3.4,
+       "max": 8
+      }
+     ]
+    },
+    {
+     "name": "Granite Bargain",
+     "cd": 10,
+     "text": "Gives 12% of own health to hit everyone near for 240% damage.",
+     "fx": [
+      {
+       "type": "sacrifice",
+       "coef": 2.4,
+       "share": 0.12,
+       "radius": 3.2,
+       "max": 8
+      }
+     ]
+    }
+   ],
+   "atk": 1.175,
+   "lore": "Dug for eleven summers and found the door. Won a medal for riddles and wears it on the wrong side.",
+   "evolution": "The greatsword starts to glow along its edge.",
+   "look": {
+    "build": "tall",
+    "race": "golem",
+    "pal": [
+     "#c1652a",
+     "#288f79",
+     "#f7e7c4",
+     "#d0b888",
+     "#6a4a28",
+     "#ffe890"
+    ],
+    "skin": "#a8785a",
+    "outfit": "mantle",
+    "legs": "bare",
+    "leg_col": "#288f79",
+    "boots": "shoes",
+    "hat": "crest_helm",
+    "hat_col": "#f7e7c4",
+    "hair_front": "none",
+    "hair_back": "none",
+    "hair_col": "#a8785a",
+    "eye_col": "#5a7ab8",
+    "mood": "fierce",
+    "mouth": "firm",
+    "sleeve": "bell",
+    "shoulders": "one",
+    "back": "scrolls",
+    "back_col": "#f7e7c4",
+    "weapon": "greatsword",
+    "emblem": "sun",
+    "aura": "motes"
+   }
+  },
+  {
+   "id": "FTR-9602",
+   "name": "Nefri Sandglass",
+   "role": "Alchemist",
+   "families": [
+    "alchemist",
+    "ranged"
+   ],
+   "faction": "pack_lostsun",
+   "element": "Earth",
+   "rarity": "Uncommon",
+   "row": "mid",
+   "wave": 3400,
+   "pack": "lostsun",
+   "catalogue": true,
+   "hp": 1.11,
+   "interval": 1.2,
+   "range": 8.9,
+   "armour": 3,
+   "crit": 0.07,
+   "shot": "vial",
+   "chain": 2,
+   "policy": "strongest",
+   "passive": {
+    "text": "Attacks leap to 2 more enemies. Deals 40% more damage to an enemy that stands alone.",
+    "when": [
+     [
+      "lonely",
+      0.4,
+      0
+     ]
+    ]
+   },
+   "abilities": [
+    {
+     "name": "Stone Swarm",
+     "cd": 9,
+     "text": "7 shots at random enemies for 60% damage each.",
+     "fx": [
+      {
+       "type": "volley",
+       "coef": 0.6,
+       "count": 7
+      }
+     ]
+    },
+    {
+     "name": "Clay Lance",
+     "cd": 10,
+     "text": "Pierces up to 3 enemies in a line for 180% damage.",
+     "fx": [
+      {
+       "type": "line",
+       "coef": 1.8,
+       "max": 3
+      }
+     ]
+    }
+   ],
+   "atk": 0.917,
+   "lore": "Sets the hour by a shadow. Counts chess pieces before every battle.",
+   "evolution": "The outfit is recut for speed; the vials is balanced anew.",
+   "look": {
+    "build": "round",
+    "pal": [
+     "#af393d",
+     "#f7b568",
+     "#f7e5c7",
+     "#c0a070",
+     "#583820",
+     "#ffd878"
+    ],
+    "skin": 3,
+    "outfit": "leather",
+    "legs": "baggy",
+    "leg_col": "#f7b568",
+    "boots": "tall",
+    "hair_front": "swept",
+    "hair_back": "undercut",
+    "hair_col": "#c98a44",
+    "eye_col": "#5a9ac0",
+    "mouth": "firm",
+    "sleeve": "fitted",
+    "gloves": "on",
+    "shoulders": "one",
+    "back": "sun_disc",
+    "back_col": "#f7b568",
+    "weapon": "vials",
+    "pet": "hawk",
+    "pet_col": "#8a7a6a",
+    "pet_col2": "#f6ead4",
+    "belt": "pouches",
+    "emblem": "sun",
+    "aura": "motes"
+   }
+  },
+  {
+   "id": "FTR-9603",
+   "name": "Scarab Ten",
+   "role": "Beast Keeper",
+   "families": [
+    "beast_keeper"
+   ],
+   "faction": "pack_lostsun",
+   "element": "Fire",
+   "rarity": "Rare",
+   "row": "mid",
+   "wave": 4750,
+   "pack": "lostsun",
+   "catalogue": true,
+   "hp": 1.37,
+   "interval": 1.28,
+   "range": 8.3,
+   "armour": 6,
+   "crit": 0.09,
+   "shot": "arrow",
+   "policy": "first",
+   "companion": {
+    "coef": 0.7,
+    "interval": 0.8
+   },
+   "passive": {
+    "text": "Above 90% health, deals 18% more damage.",
+    "when": [
+     [
+      "healthy",
+      0.18,
+      0
+     ]
+    ]
+   },
+   "abilities": [
+    {
+     "name": "Spark Fetch",
+     "cd": 7,
+     "text": "The companion leaps at the target for 270% damage.",
+     "fx": [
+      {
+       "type": "pounce",
+       "coef": 2.7
+      }
+     ]
+    },
+    {
+     "name": "Red Nest",
+     "cd": 13,
+     "text": "Calls a giant bee for 11 seconds. Up to 4 at once.",
+     "fx": [
+      {
+       "type": "summon",
+       "kind": "bee",
+       "coef": 0.97,
+       "interval": 1.3,
+       "life": 11,
+       "cap": 4,
+       "range": 10
+      }
+     ]
+    }
+   ],
+   "atk": 0.626,
+   "lore": "Keeps a pocket of sand from every tomb. Bows to every opponent. Some have bowed back.",
+   "evolution": "Small lights gather around the sling.",
+   "look": {
+    "build": "standard",
+    "race": "crowkin",
+    "pal": [
+     "#256588",
+     "#e0c031",
+     "#f7eecd",
+     "#c8a878",
+     "#5a4030",
+     "#fff0a0"
+    ],
+    "skin": "#e0dcd8",
+    "outfit": "robe",
+    "legs": "bare",
+    "leg_col": "#533c2a",
+    "boots": "fur",
+    "hair_front": "none",
+    "hair_back": "none",
+    "hair_col": "#e0dcd8",
+    "fur2": "#e8e4e0",
+    "eye_col": "#5a7ab8",
+    "mouth": "firm",
+    "sleeve": "bell",
+    "shoulders": "feather",
+    "back": "quiver",
+    "back_col": "#e0c031",
+    "weapon": "sling",
+    "pet": "beetle",
+    "pet_col": "#c8b090",
+    "pet_col2": "#f6ead4",
+    "emblem": "sun",
+    "aura": "motes"
+   }
+  },
+  {
+   "id": "FTR-9604",
+   "name": "The Long Shadow",
+   "role": "Archer",
+   "families": [
+    "archer",
+    "ranged"
+   ],
+   "faction": "pack_lostsun",
+   "element": "Fire",
+   "rarity": "Epic",
+   "row": "back",
+   "wave": 7000,
+   "pack": "lostsun",
+   "catalogue": true,
+   "hp": 1.11,
+   "interval": 1.09,
+   "range": 13.4,
+   "armour": 2,
+   "crit": 0.12,
+   "shot": "arrow",
+   "attack": {
+    "kind": "multi",
+    "n": 3,
+    "coef": 0.6
+   },
+   "policy": "first",
+   "passive": {
+    "text": "Attacks 3 more enemies in range at once for 60%. Deals 77% more damage to enemies below 35% health.",
+    "when": [
+     [
+      "wounded",
+      0.77,
+      0
+     ]
+    ]
+   },
+   "abilities": [
+    {
+     "name": "Smoulder Relay",
+     "cd": 11,
+     "text": "Leaps between up to 5 enemies, starting at 200% damage.",
+     "fx": [
+      {
+       "type": "chain",
+       "coef": 2.0,
+       "jumps": 4,
+       "falloff": 0.85
+      }
+     ]
+    },
+    {
+     "name": "Cinder Mark",
+     "cd": 7,
+     "text": "A strike for 260% damage that applies Burn for 4 seconds.",
+     "fx": [
+      {
+       "type": "hit",
+       "coef": 2.6,
+       "count": 1
+      },
+      {
+       "type": "status",
+       "id": "burn",
+       "power": 0.6,
+       "dur": 4.0
+      }
+     ]
+    }
+   ],
+   "atk": 0.839,
+   "lore": "Dug for eleven summers and found the door. Does not believe in luck but knocks on wood.",
+   "evolution": "The outfit is recut for speed; the harp bow is balanced anew.",
+   "look": {
+    "build": "slim",
+    "pal": [
+     "#b58928",
+     "#268783",
+     "#eadeb9",
+     "#d0b888",
+     "#6a4a28",
+     "#ffe890"
+    ],
+    "skin": 5,
+    "outfit": "robe",
+    "legs": "bare",
+    "leg_col": "#268783",
+    "boots": "boots",
+    "hat": "crown",
+    "hat_col": "#b58928",
+    "hair_front": "spiky",
+    "hair_back": "buns",
+    "hair_col": "#8a3a3a",
+    "eye_col": "#6b8f3a",
+    "mouth": "smile",
+    "sleeve": "bell",
+    "gloves": "on",
+    "shoulders": "one",
+    "back": "scarf",
+    "back_col": "#b58928",
+    "weapon": "harp_bow",
+    "off": "hip",
+    "pet": "cat",
+    "pet_col": "#c8b090",
+    "pet_col2": "#f6ead4",
+    "belt": "pouches",
+    "emblem": "sun",
+    "aura": "motes"
+   }
+  },
+  {
+   "id": "FTR-9605",
+   "name": "High Noon",
+   "role": "Monk",
+   "families": [
+    "duelist",
+    "monk"
+   ],
+   "faction": "pack_lostsun",
+   "element": "Light",
+   "rarity": "Epic",
+   "row": "front",
+   "wave": 11250,
+   "pack": "lostsun",
+   "catalogue": true,
+   "hp": 2.09,
+   "interval": 0.67,
+   "range": 2.4,
+   "armour": 7,
+   "crit": 0.1,
+   "shot": "melee",
+   "attack": {
+    "kind": "burst",
+    "n": 2,
+    "coef": 0.56
+   },
+   "policy": "strongest",
+   "passive": {
+    "text": "Strikes 2 times in quick succession. Deals 64% more damage to flying enemies.",
+    "when": [
+     [
+      "air",
+      0.64,
+      0
+     ]
+    ]
+   },
+   "abilities": [
+    {
+     "name": "Bright Aegis",
+     "cd": 18,
+     "text": "Shields the lane for 26% of own health.",
+     "fx": [
+      {
+       "type": "shield",
+       "coef": 0.26,
+       "dur": 7,
+       "scope": "lane"
+      }
+     ]
+    },
+    {
+     "name": "Dawn Haze",
+     "cd": 10,
+     "text": "Bursts for 90% damage and applies Mark to everyone hit.",
+     "fx": [
+      {
+       "type": "aoe",
+       "coef": 0.9,
+       "radius": 3.4,
+       "max": 8
+      },
+      {
+       "type": "status",
+       "id": "mark",
+       "power": 0.15,
+       "dur": 5.0,
+       "radius": 3.4,
+       "max": 8
+      }
+     ]
+    }
+   ],
+   "atk": 1.298,
+   "lore": "Sets the hour by a shadow. Thinks small talk would make a fine opponent.",
+   "evolution": "Finer cloth, a richer staff and a longer shadow.",
+   "look": {
+    "build": "standard",
+    "race": "crowkin",
+    "pal": [
+     "#ac342b",
+     "#f6b757",
+     "#f7e4c2",
+     "#c0a070",
+     "#583820",
+     "#ffd878"
+    ],
+    "skin": "#e0dcd8",
+    "outfit": "leather",
+    "legs": "fitted",
+    "leg_col": "#532f19",
+    "boots": "sandals",
+    "hat": "veil",
+    "hat_col": "#f7e4c2",
+    "hair_front": "none",
+    "hair_back": "none",
+    "hair_col": "#e0dcd8",
+    "fur2": "#c8c0b8",
+    "eye_col": "#5a7ab8",
+    "mood": "fierce",
+    "mouth": "grin",
+    "sleeve": "rolled",
+    "shoulders": "plates",
+    "back": "cape",
+    "back_col": "#f7e4c2",
+    "weapon": "staff",
+    "belt": "pouches",
+    "emblem": "sun",
+    "aura": "motes"
+   }
+  },
+  {
+   "id": "FTR-9606",
+   "name": "She Who Counts the Days",
+   "role": "Shaman",
+   "families": [
+    "stormcaller",
+    "healer",
+    "shaman"
+   ],
+   "faction": "pack_lostsun",
+   "element": "Earth",
+   "rarity": "Legendary",
+   "row": "back",
+   "wave": 20000,
+   "pack": "lostsun",
+   "catalogue": true,
+   "hp": 1.65,
+   "interval": 1.14,
+   "range": 9.7,
+   "armour": 4,
+   "crit": 0.05,
+   "shot": "stone",
+   "chain": 3,
+   "policy": "nearest",
+   "heal": 1.7,
+   "passive": {
+    "text": "Attacks leap to 3 more enemies. Deals 28% more damage to slowed, rooted or frozen enemies.",
+    "when": [
+     [
+      "slowed",
+      0.28,
+      0
+     ]
+    ]
+   },
+   "abilities": [
+    {
+     "name": "Deep Absolution",
+     "cd": 12,
+     "text": "Frees the squad from slows, roots and weakness and heals 9%.",
+     "fx": [
+      {
+       "type": "cleanse",
+       "scope": "team",
+       "share": 0.09
+      }
+     ]
+    },
+    {
+     "name": "Clay Rush",
+     "cd": 10,
+     "text": "4 quick strikes for 310% damage in all.",
+     "fx": [
+      {
+       "type": "hit",
+       "coef": 0.78,
+       "count": 4
+      }
+     ]
+    }
+   ],
+   "atk": 1.042,
+   "lore": "Keeps a pocket of sand from every tomb. Left a note for a grandmother: back by new moon.",
+   "evolution": "Trim and emblem gain a second colour; the bell staff grows heavier.",
+   "look": {
+    "build": "stout",
+    "pal": [
+     "#b7823d",
+     "#f7e969",
+     "#f7ecc8",
+     "#c0a070",
+     "#583820",
+     "#ffd878"
+    ],
+    "skin": 4,
+    "outfit": "robe",
+    "legs": "bare",
+    "leg_col": "#f7e969",
+    "boots": "tall",
+    "hat": "veil",
+    "hat_col": "#f7e969",
+    "hair_front": "spiky",
+    "hair_back": "mohawk",
+    "hair_col": "#e4e0da",
+    "beard": "full",
+    "eye_col": "#8a5ab0",
+    "mood": "calm",
+    "mouth": "smile",
+    "sleeve": "bell",
+    "gloves": "on",
+    "shoulders": "plates",
+    "back": "scrolls",
+    "back_col": "#f7e969",
+    "weapon": "bell_staff",
+    "off": "skull",
+    "pet": "beetle",
+    "pet_col": "#8a7a6a",
+    "pet_col2": "#f6ead4",
+    "emblem": "sun",
+    "aura": "motes"
+   }
+  }
+ ],
+ "synergy": {
+  "id": "SYN-P6",
+  "name": "Under One Sun",
+  "text": "3 fighters from the same origin: Keepers of Noon",
+  "cond": {
+   "faction": "pack_lostsun",
+   "n": 3
+  },
+  "mods": {
+   "dmg:all": 0.08,
+   "xp_gain": 0.1
+  }
+ },
+ "relic": {
+  "name": "Shadowless Dial",
+  "text": "Every wave begins with abilities 60% nearer to ready. Attack speed −5%.",
+  "mods": {
+   "aspd:all": -0.05,
+   "cdr:all": 0.08
+  },
+  "rule": {
+   "type": "early",
+   "amount": 0.6,
+   "cap": 1.0
+  },
+  "id": "REL-P6",
+  "wave": 2500,
+  "pack": "lostsun"
+ },
+ "plan": {
+  "name": "The Sandglass",
+  "icon": "g_clock",
+  "text": "Turn it over. Everybody holds still. Everybody else does not.",
+  "who": "Fighter",
+  "dmg": 1.3,
+  "others": 1.0,
+  "mods": {
+   "aspd:all": 0.08
+  },
+  "price": {
+   "x:coin_gain": -0.15
+  },
+  "rule": {
+   "type": "sandglass",
+   "every": 14.0,
+   "hold": 1.8
+  },
+  "rule_text": "Every 14 seconds time stops for the enemies for 1.8 seconds. Bosses are only slowed.",
+  "id": "pack_lostsun",
+  "wave": 2500,
+  "pack": "lostsun",
+  "for": {}
+ },
+ "tale": {
+  "name": "The Door in the Sand",
+  "text": "It is not locked. It was never locked. That is what worries them.",
+  "bonus": {
+   "x:xp_gain": 0.1
+  },
+  "chapters": [
+   {
+    "id": "lostsun1",
+    "name": "Shifting ground",
+    "text": "Enemies arrive close together and fast.",
+    "rules": {
+     "enemy_speed": 1.4,
+     "window": 0.6
+    },
+    "waves": 5,
+    "pay": 0,
+    "ease": 1.0
+   },
+   {
+    "id": "lostsun2",
+    "name": "The water line",
+    "text": "Healing works at half strength.",
+    "rules": {
+     "healing": 0.5,
+     "enemy_dmg": 1.3
+    },
+    "waves": 5,
+    "pay": 0,
+    "ease": 0.9
+   },
+   {
+    "id": "lostsun3",
+    "name": "Sealed hands",
+    "text": "Enemies carry 80 more armour.",
+    "rules": {
+     "enemy_armour": 80
+    },
+    "waves": 5,
+    "pay": 0,
+    "ease": 0.85
+   },
+   {
+    "id": "lostsun4",
+    "name": "The weighing",
+    "text": "Only fighters who share the first fighter's element.",
+    "rules": {
+     "one_element": 1
+    },
+    "waves": 5,
+    "pay": 0,
+    "ease": 1.7600000000000002
+   },
+   {
+    "id": "lostsun5",
+    "name": "Noon below",
+    "text": "Few enemies, colossal ones.",
+    "rules": {
+     "budget": 0.5,
+     "enemy_hp": 3.0
+    },
+    "waves": 6,
+    "pay": 0,
+    "ease": 0.75
+   }
+  ]
+ }
+}

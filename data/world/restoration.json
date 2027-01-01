@@ -1,0 +1,162 @@
+{
+ "version": 1,
+ "unlock": 4000,
+ "projects": [
+  {
+   "id": "bridges",
+   "name": "The Stone Bridges",
+   "text": "Carts cross again, and so do Coins.",
+   "mods": {
+    "x:coin_gain": 0.12
+   },
+   "cost": {
+    "timber": 9000,
+    "stone": 12000
+   },
+   "growth": 1.55,
+   "prop": "bridge",
+   "max": 10
+  },
+  {
+   "id": "windmill",
+   "name": "The Hill Windmill",
+   "text": "Flour, planks and a landmark to steer by.",
+   "mods": {
+    "material_gain": 0.1
+   },
+   "cost": {
+    "timber": 14000,
+    "stone": 6000
+   },
+   "growth": 1.55,
+   "prop": "windmill",
+   "max": 10
+  },
+  {
+   "id": "wells",
+   "name": "The Village Wells",
+   "text": "Clean water. Fighters recover on it.",
+   "mods": {
+    "x:hp:all": 0.12,
+    "heal_power": 0.05
+   },
+   "cost": {
+    "stone": 16000,
+    "iron": 2500
+   },
+   "growth": 1.55,
+   "prop": "well",
+   "max": 10
+  },
+  {
+   "id": "lamps",
+   "name": "The Road Lamps",
+   "text": "Nobody has to hold the road in the dark.",
+   "mods": {
+    "x:dmg:all": 0.12
+   },
+   "cost": {
+    "iron": 7000,
+    "essence": 900
+   },
+   "growth": 1.55,
+   "prop": "lamp",
+   "max": 10
+  },
+  {
+   "id": "market",
+   "name": "The Market Square",
+   "text": "More trade, cheaper training.",
+   "mods": {
+    "cost:level": 0.01,
+    "x:coin_gain": 0.06
+   },
+   "cost": {
+    "timber": 12000,
+    "arcane_dust": 2500
+   },
+   "growth": 1.6,
+   "prop": "stall",
+   "max": 10
+  },
+  {
+   "id": "orchard",
+   "name": "The Remembering Orchard",
+   "text": "Trees that grew from Renewal Seeds.",
+   "mods": {
+    "seed_gain": 0.08
+   },
+   "cost": {
+    "timber": 10000,
+    "essence": 1500
+   },
+   "growth": 1.6,
+   "prop": "orchard",
+   "max": 10
+  },
+  {
+   "id": "shrine",
+   "name": "The Bell Shrine",
+   "text": "A bell that answers the old ones.",
+   "mods": {
+    "ability:all": 0.08
+   },
+   "cost": {
+    "stone": 20000,
+    "rift_shards": 60
+   },
+   "growth": 1.55,
+   "prop": "bellshrine",
+   "max": 10
+  },
+  {
+   "id": "clock",
+   "name": "The Broken Clock",
+   "text": "It runs again. Mostly forwards.",
+   "mods": {
+    "cdr:all": 0.01,
+    "offline_eff": 0.02
+   },
+   "cost": {
+    "iron": 15000,
+    "chronal_marks": 30
+   },
+   "growth": 1.7,
+   "prop": "clock",
+   "max": 10
+  },
+  {
+   "id": "observatory",
+   "name": "The Star Terrace",
+   "text": "From here the road looks short.",
+   "mods": {
+    "x:dmg:elemental": 0.1,
+    "xp_gain": 0.08
+   },
+   "cost": {
+    "arcane_dust": 15000,
+    "star_charts": 25
+   },
+   "growth": 1.6,
+   "prop": "terrace",
+   "max": 10
+  },
+  {
+   "id": "monument",
+   "name": "The Commander's Monument",
+   "text": "Not for you. For everyone who held.",
+   "mods": {
+    "x:dmg:all": 0.1,
+    "x:hp:all": 0.1,
+    "x:gate_hp": 0.1
+   },
+   "cost": {
+    "stone": 60000,
+    "boss_sigils": 900
+   },
+   "growth": 1.6,
+   "prop": "monument",
+   "max": 10
+  }
+ ]
+}

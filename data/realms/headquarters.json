@@ -1,0 +1,14 @@
+{"version":1,"visual_levels":[1,5,12],"buildings":[
+{"id":"training_grounds","name":"Training Grounds","unlock":4,"cost":{"timber":10},"growth":1.32,"max":60,"mods":{"dmg:all":0.05,"xp_gain":0.04},"text":"Every fighter hits harder and learns faster.","unlocks":"Training Curriculum upgrades"},
+{"id":"recruitment_hall","name":"Recruitment Hall","unlock":8,"cost":{"timber":18,"stone":6},"growth":1.35,"max":40,"mods":{"cost:recruit":0.015,"echo_gain":0.05},"text":"Cheaper recruits, and more echoes from bosses.","unlocks":"Echo recruitment"},
+{"id":"research_lodge","name":"Research Lodge","unlock":10,"gift":24,"cost":{"timber":20,"stone":12},"growth":1.36,"max":50,"mods":{"research_speed":0.06},"text":"Opens research and speeds it up.","unlocks":"Research tree"},
+{"id":"smithy","name":"Smithy","unlock":15,"cost":{"stone":22,"iron":8},"growth":1.36,"max":50,"mods":{"item_power":0.03},"text":"Forges equipment. Higher levels allow finer rarities.","unlocks":"Equipment and crafting"},
+{"id":"mining_workshop","name":"Mining Workshop","unlock":7,"cost":{"timber":14},"growth":1.33,"max":60,"mods":{"mining_output":0.06},"text":"Workers bring in materials day and night.","unlocks":"Mining"},
+{"id":"formation_hall","name":"Formation Hall","unlock":12,"cost":{"timber":24,"stone":14},"growth":1.6,"max":12,"mods":{"synergy_power":0.05},"text":"Stronger formation bonuses. Levels 2, 5 and 9 each add a deployment slot.","unlocks":"Formation Doctrine and presets"},
+{"id":"resource_garden","name":"Resource Garden","unlock":18,"cost":{"timber":30,"stone":20},"growth":1.36,"max":50,"mods":{"coin_gain":0.04,"offline_eff":0.004},"text":"More coins, and better offline work.","unlocks":""},
+{"id":"expedition_gate","name":"Expedition Gate","unlock":22,"cost":{"timber":36,"iron":12},"growth":1.38,"max":40,"mods":{"expedition_reward":0.05},"text":"Send idle fighters on journeys. Levels 5 and 12 each add a team, levels 20 and 35 a traveller to every team.","unlocks":"Expeditions"},
+{"id":"relic_archive","name":"Relic Archive","unlock":30,"cost":{"stone":40,"arcane_dust":15},"growth":1.42,"max":30,"mods":{"relic_power":0.03},"text":"Stores and strengthens relics. Level 6 opens one more relic slot.","unlocks":"Relics"},
+{"id":"observatory","name":"Star Observatory","unlock":45,"cost":{"stone":60,"arcane_dust":30},"growth":1.42,"max":30,"mods":{"research_cost":0.01,"dmg:elemental":0.04},"text":"Cheaper research and stronger elements. Level 5 opens a second research desk.","unlocks":""},
+{"id":"trophy_gallery","name":"Trophy Gallery","unlock":20,"cost":{"timber":30,"stone":30},"growth":1.4,"max":40,"mods":{"boss_reward":0.05,"dmg_boss":0.02},"text":"Boss trophies. Better boss rewards.","unlocks":""},
+{"id":"prestige_monument","name":"Prestige Monument","unlock":40,"cost":{"stone":80,"iron":30},"growth":1.45,"max":30,"mods":{"seed_gain":0.03},"text":"More Renewal Seeds from every Rebirth.","unlocks":"Rebirth"}
+]}

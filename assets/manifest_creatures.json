@@ -1,0 +1,733 @@
+{
+	"assets": [
+		{
+			"id": "ENM-001",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 2965
+		},
+		{
+			"id": "ENM-002",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3865
+		},
+		{
+			"id": "ENM-003",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 4686
+		},
+		{
+			"id": "ENM-004",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3681
+		},
+		{
+			"id": "ENM-005",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 1991
+		},
+		{
+			"id": "ENM-006",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3816
+		},
+		{
+			"id": "ENM-007",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3561
+		},
+		{
+			"id": "ENM-008",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 4028
+		},
+		{
+			"id": "ENM-009",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 2372
+		},
+		{
+			"id": "ENM-010",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 5035
+		},
+		{
+			"id": "ENM-011",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 5604
+		},
+		{
+			"id": "ENM-012",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 4458
+		},
+		{
+			"id": "ENM-013",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3920
+		},
+		{
+			"id": "ENM-014",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3784
+		},
+		{
+			"id": "ENM-015",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3982
+		},
+		{
+			"id": "ENM-016",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 4475
+		},
+		{
+			"id": "ENM-017",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 2594
+		},
+		{
+			"id": "ENM-018",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 4975
+		},
+		{
+			"id": "ENM-019",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3701
+		},
+		{
+			"id": "ENM-020",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 5005
+		},
+		{
+			"id": "BOS-001",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 7110
+		},
+		{
+			"id": "BOS-002",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9133
+		},
+		{
+			"id": "BOS-003",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 5947
+		},
+		{
+			"id": "BOS-004",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 5950
+		},
+		{
+			"id": "BOS-005",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9471
+		},
+		{
+			"id": "BOS-006",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3160
+		},
+		{
+			"id": "BOS-007",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 11298
+		},
+		{
+			"id": "BOS-008",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8273
+		},
+		{
+			"id": "BOS-009",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8712
+		},
+		{
+			"id": "BOS-010",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8819
+		},
+		{
+			"id": "BOS-011",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 10352
+		},
+		{
+			"id": "BOS-012",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8521
+		},
+		{
+			"id": "ENM-001_lo",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 1501
+		},
+		{
+			"id": "ENM-002_lo",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 1908
+		},
+		{
+			"id": "ENM-003_lo",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 2324
+		},
+		{
+			"id": "ENM-004_lo",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 2022
+		},
+		{
+			"id": "ENM-005_lo",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 1107
+		},
+		{
+			"id": "ENM-006_lo",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 2241
+		},
+		{
+			"id": "ENM-007_lo",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 2328
+		},
+		{
+			"id": "ENM-008_lo",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 1995
+		},
+		{
+			"id": "ENM-009_lo",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 1434
+		},
+		{
+			"id": "ENM-010_lo",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 2049
+		},
+		{
+			"id": "ENM-011_lo",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 2620
+		},
+		{
+			"id": "ENM-012_lo",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 1936
+		},
+		{
+			"id": "ENM-013_lo",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 2352
+		},
+		{
+			"id": "ENM-014_lo",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 2254
+		},
+		{
+			"id": "ENM-015_lo",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 1988
+		},
+		{
+			"id": "ENM-016_lo",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 2958
+		},
+		{
+			"id": "ENM-017_lo",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 1256
+		},
+		{
+			"id": "ENM-018_lo",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 2576
+		},
+		{
+			"id": "ENM-019_lo",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 2416
+		},
+		{
+			"id": "ENM-020_lo",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 2581
+		},
+		{
+			"id": "BOS-001_lo",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 4150
+		},
+		{
+			"id": "BOS-002_lo",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 5310
+		},
+		{
+			"id": "BOS-003_lo",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 4314
+		},
+		{
+			"id": "BOS-004_lo",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 2872
+		},
+		{
+			"id": "BOS-005_lo",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 5004
+		},
+		{
+			"id": "BOS-006_lo",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 1988
+		},
+		{
+			"id": "BOS-007_lo",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 6574
+		},
+		{
+			"id": "BOS-008_lo",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 5498
+		},
+		{
+			"id": "BOS-009_lo",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 4719
+		},
+		{
+			"id": "BOS-010_lo",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 4531
+		},
+		{
+			"id": "BOS-011_lo",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 7034
+		},
+		{
+			"id": "BOS-012_lo",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 5298
+		},
+		{
+			"id": "ENM-021",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3204
+		},
+		{
+			"id": "ENM-022",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 2792
+		},
+		{
+			"id": "ENM-023",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 5195
+		},
+		{
+			"id": "ENM-024",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3904
+		},
+		{
+			"id": "ENM-025",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3648
+		},
+		{
+			"id": "ENM-026",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3743
+		},
+		{
+			"id": "ENM-027",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 2205
+		},
+		{
+			"id": "ENM-028",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 4135
+		},
+		{
+			"id": "ENM-029",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 4020
+		},
+		{
+			"id": "ENM-030",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3640
+		},
+		{
+			"id": "ENM-031",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 4274
+		},
+		{
+			"id": "ENM-032",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 6125
+		},
+		{
+			"id": "ENM-033",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 6117
+		},
+		{
+			"id": "ENM-034",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 4821
+		},
+		{
+			"id": "BOS-013",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 7333
+		},
+		{
+			"id": "BOS-014",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8435
+		},
+		{
+			"id": "BOS-015",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 4959
+		},
+		{
+			"id": "BOS-016",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8259
+		},
+		{
+			"id": "BOS-017",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 1715
+		},
+		{
+			"id": "BOS-018",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 6653
+		},
+		{
+			"id": "ENM-021_lo",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 1802
+		},
+		{
+			"id": "ENM-022_lo",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 1395
+		},
+		{
+			"id": "ENM-023_lo",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 2792
+		},
+		{
+			"id": "ENM-024_lo",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 1817
+		},
+		{
+			"id": "ENM-025_lo",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 2040
+		},
+		{
+			"id": "ENM-026_lo",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 2059
+		},
+		{
+			"id": "ENM-027_lo",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 1312
+		},
+		{
+			"id": "ENM-028_lo",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 2927
+		},
+		{
+			"id": "ENM-029_lo",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 2684
+		},
+		{
+			"id": "ENM-030_lo",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 1518
+		},
+		{
+			"id": "ENM-031_lo",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 2350
+		},
+		{
+			"id": "ENM-032_lo",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3173
+		},
+		{
+			"id": "ENM-033_lo",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3204
+		},
+		{
+			"id": "ENM-034_lo",
+			"kind": "enemy",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 2467
+		},
+		{
+			"id": "BOS-013_lo",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3442
+		},
+		{
+			"id": "BOS-014_lo",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 4535
+		},
+		{
+			"id": "BOS-015_lo",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3041
+		},
+		{
+			"id": "BOS-016_lo",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 6315
+		},
+		{
+			"id": "BOS-017_lo",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 1117
+		},
+		{
+			"id": "BOS-018_lo",
+			"kind": "boss",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3480
+		}
+	],
+	"generated_by": "tools/bake/bake.gd"
+}

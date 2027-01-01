@@ -1,0 +1,881 @@
+{
+ "id": "ashen",
+ "format": 1,
+ "mods": {
+  "x:dmg:all": 0.2,
+  "x:burn_power": 0.25,
+  "x:boss_reward": 0.2
+ },
+ "theme": {
+  "name": "Obsidian",
+  "text": "Black glass with fire behind it.",
+  "dark": true,
+  "colours": {
+   "paper": "#241c1e",
+   "card": "#30262a",
+   "deep": "#191214",
+   "ink": "#fbeade",
+   "soft": "#cfb2a4",
+   "line": "#74504a",
+   "brown": "#e0a070",
+   "green": "#b0cc78",
+   "terra": "#ff9058",
+   "gold": "#f6c054",
+   "blue": "#98b8e8",
+   "red": "#ff7a68",
+   "green_b": "#566f30",
+   "terra_b": "#a83a24",
+   "good": "#3c4430",
+   "warm": "#56332a"
+  },
+  "field": {
+   "sun": "#ffb080",
+   "sun_e": 0.8,
+   "amb": "#c08078",
+   "amb_e": 0.8,
+   "fog": "#6a3a34"
+  },
+  "id": "pack_ashen",
+  "unlock": {
+   "pack": "ashen"
+  }
+ },
+ "button": {
+  "name": "Brand",
+  "text": "Two corners burnt off, on purpose.",
+  "radius": [
+   16,
+   2,
+   16,
+   2
+  ],
+  "border": 2,
+  "bottom": 5,
+  "id": "pack_ashen"
+ },
+ "scenery": {
+  "name": "Under the Mountain",
+  "text": "Black rock, slow lava and the ribs of something old.",
+  "kit": "ash",
+  "weather": "embers",
+  "ambience": "emberfen",
+  "ground": "#5a4a4a",
+  "ground2": "#6e5850",
+  "path": "#94786a",
+  "edge": "#4a3432",
+  "rock": "#4c4044",
+  "foliage": [
+   "#6a4a40",
+   "#80563c",
+   "#544044"
+  ],
+  "accent": [
+   "#ff8a3c",
+   "#ffc054",
+   "#d8483c"
+  ],
+  "sun": "#ffc090",
+  "sun_e": 0.96,
+  "amb": "#a87870",
+  "amb_e": 0.68,
+  "fog": "#8a5248",
+  "life": "emberfen",
+  "id": "pack_ashen"
+ },
+ "track": {
+  "name": "The Mountain Turns Over",
+  "bpm": 96,
+  "prog": [
+   "Dm",
+   "Dm",
+   "A#",
+   "C",
+   "Dm",
+   "Gm",
+   "A",
+   "A"
+  ],
+  "scale": [
+   0,
+   2,
+   3,
+   7,
+   8
+  ],
+  "seed": 419,
+  "style": "field",
+  "id": "pack_ashen"
+ },
+ "faction": {
+  "id": "pack_ashen",
+  "name": "Crown of Ash",
+  "text": "Heirs of a kingdom nobody else wanted. They have excellent posture.",
+  "emblem": "flame",
+  "pack": "ashen"
+ },
+ "fighters": [
+  {
+   "id": "FTR-9401",
+   "name": "Queen Cinder Vael",
+   "role": "Pyromancer",
+   "families": [
+    "pyromancer",
+    "ranged"
+   ],
+   "faction": "pack_ashen",
+   "element": "Fire",
+   "rarity": "Common",
+   "row": "back",
+   "wave": 400,
+   "pack": "ashen",
+   "catalogue": true,
+   "hp": 0.84,
+   "interval": 1.33,
+   "range": 10.1,
+   "armour": 0,
+   "crit": 0.06,
+   "shot": "ember",
+   "attack": {
+    "kind": "multi",
+    "n": 2,
+    "coef": 0.6
+   },
+   "policy": "strongest",
+   "passive": {
+    "text": "Attacks 2 more enemies in range at once for 60%. 6% more damage for every comrade in the lane, up to 30%.",
+    "when": [
+     [
+      "company",
+      0.06,
+      0.3
+     ]
+    ]
+   },
+   "abilities": [
+    {
+     "name": "Flame Wave",
+     "cd": 12,
+     "text": "Bursts for 130% damage and applies Burn to everyone hit.",
+     "fx": [
+      {
+       "type": "aoe",
+       "coef": 1.3,
+       "radius": 2.4,
+       "max": 8
+      },
+      {
+       "type": "status",
+       "id": "burn",
+       "power": 0.4,
+       "dur": 7.0,
+       "radius": 2.4,
+       "max": 8
+      }
+     ]
+    },
+    {
+     "name": "Smoulder Storm",
+     "cd": 11,
+     "text": "3 impacts fall around the target for 85% damage each.",
+     "fx": [
+      {
+       "type": "rain",
+       "coef": 0.85,
+       "count": 3,
+       "radius": 1.6,
+       "spread": 2.6
+      }
+     ]
+    }
+   ],
+   "atk": 1.082,
+   "lore": "Was crowned at noon and evacuated at one. Sleeps beside the forge, by choice.",
+   "evolution": "The outfit is recut for speed; the lantern staff is balanced anew.",
+   "look": {
+    "build": "slim",
+    "pal": [
+     "#b92a30",
+     "#f79045",
+     "#403136",
+     "#8a7a78",
+     "#2a2024",
+     "#ffb050"
+    ],
+    "skin": 2,
+    "outfit": "mantle",
+    "legs": "fitted",
+    "leg_col": "#f79045",
+    "boots": "wraps",
+    "hat": "helm",
+    "hat_col": "#b92a30",
+    "hair_front": "straight",
+    "hair_back": "mohawk",
+    "hair_col": "#b2492f",
+    "hair_tip": "#403136",
+    "eye_col": "#b8842c",
+    "mood": "calm",
+    "mouth": "firm",
+    "sleeve": "bell",
+    "gloves": "on",
+    "shoulders": "plates",
+    "back": "torn_cape",
+    "back_col": "#f79045",
+    "weapon": "lantern_staff",
+    "pet": "dragon",
+    "pet_col": "#7fa8b8",
+    "pet_col2": "#f6ead4",
+    "belt": "pouches",
+    "emblem": "flame",
+    "aura": "motes"
+   }
+  },
+  {
+   "id": "FTR-9402",
+   "name": "Sir Basalt",
+   "role": "Paladin",
+   "families": [
+    "celestial",
+    "guardian",
+    "paladin"
+   ],
+   "faction": "pack_ashen",
+   "element": "Physical",
+   "rarity": "Uncommon",
+   "row": "front",
+   "wave": 540,
+   "pack": "ashen",
+   "catalogue": true,
+   "hp": 2.4,
+   "interval": 1.3,
+   "range": 2.8,
+   "armour": 18,
+   "crit": 0.07,
+   "shot": "melee",
+   "attack": {
+    "kind": "cleave",
+    "n": 3,
+    "coef": 0.45
+   },
+   "policy": "boss",
+   "heal": 0.9,
+   "passive": {
+    "text": "Each blow also hits up to 3 enemies beside the target for 45%. Every kill restores 7% of own health.",
+    "on_kill": {
+     "type": "heal",
+     "amount": 0.07
+    }
+   },
+   "abilities": [
+    {
+     "name": "Level Glyph",
+     "cd": 20,
+     "text": "The next 2 blows against the front row do nothing.",
+     "fx": [
+      {
+       "type": "ward",
+       "scope": "front",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "name": "Honest Tea",
+     "cd": 15,
+     "text": "Heals the whole squad for 320% of healing power.",
+     "fx": [
+      {
+       "type": "heal",
+       "coef": 3.2,
+       "scope": "team"
+      }
+     ]
+    }
+   ],
+   "atk": 1.52,
+   "lore": "Irons shirts on the kitchen floor. Has eleven rules and breaks the second one daily.",
+   "evolution": "The outfit is recut for speed; the broadsword is balanced anew.",
+   "look": {
+    "build": "stout",
+    "race": "ramkin",
+    "pal": [
+     "#562e36",
+     "#d76a42",
+     "#dfc4a2",
+     "#706068",
+     "#302028",
+     "#ff9040"
+    ],
+    "skin": "#c8b498",
+    "outfit": "scale",
+    "legs": "armour",
+    "leg_col": "#331f26",
+    "boots": "sabatons",
+    "hair_front": "none",
+    "hair_back": "none",
+    "hair_col": "#c8b498",
+    "eye_col": "#b04a4a",
+    "mouth": "smile",
+    "sleeve": "armour",
+    "gloves": "on",
+    "shoulders": "plates",
+    "weapon": "broadsword",
+    "off": "kite",
+    "shield_col": "#d76a42",
+    "pet": "boar",
+    "pet_col": "#7fa8b8",
+    "pet_col2": "#f6ead4",
+    "emblem": "flame",
+    "aura": "motes"
+   }
+  },
+  {
+   "id": "FTR-9403",
+   "name": "Ember Roe",
+   "role": "Berserker",
+   "families": [
+    "swordsman",
+    "berserker"
+   ],
+   "faction": "pack_ashen",
+   "element": "Earth",
+   "rarity": "Rare",
+   "row": "front",
+   "wave": 760,
+   "pack": "ashen",
+   "catalogue": true,
+   "hp": 2.2,
+   "interval": 0.74,
+   "range": 2.8,
+   "armour": 5,
+   "crit": 0.1,
+   "shot": "melee",
+   "attack": {
+    "kind": "drain",
+    "share": 0.01
+   },
+   "policy": "weakest",
+   "passive": {
+    "text": "Every attack restores 1% of own health. After a kill, attacks 32% faster for 3 seconds.",
+    "on_kill": {
+     "type": "haste",
+     "amount": 0.32,
+     "dur": 3
+    }
+   },
+   "abilities": [
+    {
+     "name": "Slab Tithe",
+     "cd": 9,
+     "text": "300% damage and restores 9% of own health.",
+     "fx": [
+      {
+       "type": "lifestrike",
+       "coef": 3.0,
+       "share": 0.09
+      }
+     ]
+    },
+    {
+     "name": "Dust Brace",
+     "cd": 16,
+     "text": "The lane takes 25% less damage for 6 seconds.",
+     "fx": [
+      {
+       "type": "guard",
+       "amount": 0.25,
+       "dur": 6,
+       "scope": "lane"
+      }
+     ]
+    }
+   ],
+   "atk": 1.545,
+   "lore": "Polishes a throne that is still warm. Lost a bet with a former captain and grew to like the hat.",
+   "evolution": "Small lights gather around the flail.",
+   "look": {
+    "build": "stout",
+    "race": "golem",
+    "pal": [
+     "#62312b",
+     "#f48e36",
+     "#f7daa6",
+     "#706068",
+     "#302028",
+     "#ff9040"
+    ],
+    "skin": "#c8bca8",
+    "outfit": "scale",
+    "legs": "armour",
+    "leg_col": "#f48e36",
+    "boots": "sabatons",
+    "hair_front": "none",
+    "hair_back": "none",
+    "hair_col": "#c8bca8",
+    "eye_col": "#5a7ab8",
+    "mood": "calm",
+    "mouth": "open",
+    "sleeve": "armour",
+    "gloves": "on",
+    "shoulders": "plates",
+    "back": "cape",
+    "back_col": "#62312b",
+    "weapon": "flail",
+    "off": "same",
+    "pet": "boar",
+    "pet_col": "#d98a4a",
+    "pet_col2": "#f6ead4",
+    "belt": "pouches",
+    "emblem": "flame",
+    "aura": "motes"
+   }
+  },
+  {
+   "id": "FTR-9404",
+   "name": "The Coal Page",
+   "role": "Assassin",
+   "families": [
+    "assassin"
+   ],
+   "faction": "pack_ashen",
+   "element": "Fire",
+   "rarity": "Epic",
+   "row": "mid",
+   "wave": 1100,
+   "pack": "ashen",
+   "catalogue": true,
+   "hp": 1.15,
+   "interval": 0.68,
+   "range": 7.1,
+   "armour": 5,
+   "crit": 0.21,
+   "shot": "dagger",
+   "attack": {
+    "kind": "bounce",
+    "coef": 0.5
+   },
+   "policy": "support",
+   "passive": {
+    "text": "Attacks bounce to a second enemy and back for 50% each time. Critical hits ready both abilities 0.9 seconds sooner.",
+    "on_crit": {
+     "type": "ready",
+     "amount": 0.9
+    }
+   },
+   "abilities": [
+    {
+     "name": "Cinder Reckoning",
+     "cd": 8,
+     "text": "Strikes for 190% damage, and 400% of that below 30% health.",
+     "fx": [
+      {
+       "type": "execute",
+       "coef": 1.9,
+       "threshold": 0.3,
+       "bonus": 3.0
+      }
+     ]
+    },
+    {
+     "name": "Scorch Bloom",
+     "cd": 9,
+     "text": "Bursts for 90% damage and applies Burn to everyone hit.",
+     "fx": [
+      {
+       "type": "aoe",
+       "coef": 0.9,
+       "radius": 3.4,
+       "max": 8
+      },
+      {
+       "type": "status",
+       "id": "burn",
+       "power": 0.35,
+       "dur": 7.0,
+       "radius": 3.4,
+       "max": 8
+      }
+     ]
+    }
+   ],
+   "atk": 0.717,
+   "lore": "Was crowned at noon and evacuated at one. Gives good advice to others, mostly about honey biscuits.",
+   "evolution": "Shoulders broaden and the kris takes on faction ornaments.",
+   "look": {
+    "build": "slim",
+    "pal": [
+     "#9d4322",
+     "#e09b31",
+     "#36282c",
+     "#8a7a78",
+     "#2a2024",
+     "#ffb050"
+    ],
+    "skin": 4,
+    "outfit": "mantle",
+    "legs": "fitted",
+    "leg_col": "#e09b31",
+    "boots": "wraps",
+    "hat": "horned_helm",
+    "hat_col": "#e09b31",
+    "hair_front": "swept",
+    "hair_back": "braids",
+    "hair_col": "#7a4a2a",
+    "eye_col": "#8a5ab0",
+    "mood": "fierce",
+    "mouth": "smile",
+    "sleeve": "bell",
+    "gloves": "on",
+    "shoulders": "bone",
+    "back": "swords",
+    "back_col": "#36282c",
+    "weapon": "kris",
+    "off": "hip",
+    "pet": "dragon",
+    "pet_col": "#d98a4a",
+    "pet_col2": "#f6ead4",
+    "emblem": "flame",
+    "aura": "motes"
+   }
+  },
+  {
+   "id": "FTR-9405",
+   "name": "Mother Caldera",
+   "role": "Geomancer",
+   "families": [
+    "geomancer",
+    "guardian",
+    "ranged"
+   ],
+   "faction": "pack_ashen",
+   "element": "Earth",
+   "rarity": "Epic",
+   "row": "mid",
+   "wave": 1800,
+   "pack": "ashen",
+   "catalogue": true,
+   "hp": 2.01,
+   "interval": 1.91,
+   "range": 9.6,
+   "armour": 14,
+   "crit": 0.05,
+   "shot": "stone",
+   "splash": 2.6,
+   "policy": "armoured",
+   "passive": {
+    "text": "Attacks burst over 2.6 metres. Above 90% health, deals 25% more damage.",
+    "when": [
+     [
+      "healthy",
+      0.25,
+      0
+     ]
+    ]
+   },
+   "abilities": [
+    {
+     "name": "Clay Weight",
+     "cd": 13,
+     "text": "The strongest enemy suffers Weaken and Shock for 7 seconds.",
+     "fx": [
+      {
+       "type": "status",
+       "id": "weaken",
+       "power": 0.3,
+       "dur": 7,
+       "pick": "strongest"
+      },
+      {
+       "type": "status",
+       "id": "shock",
+       "power": 0.1,
+       "dur": 7,
+       "pick": "strongest"
+      }
+     ]
+    },
+    {
+     "name": "Ridge Bloom",
+     "cd": 12,
+     "text": "Bursts for 130% damage and applies Armour Break to everyone hit.",
+     "fx": [
+      {
+       "type": "aoe",
+       "coef": 1.3,
+       "radius": 3.6,
+       "max": 8
+      },
+      {
+       "type": "status",
+       "id": "armour_break",
+       "power": 0.55,
+       "dur": 7.0,
+       "radius": 3.6,
+       "max": 8
+      }
+     ]
+    }
+   ],
+   "atk": 1.758,
+   "lore": "Irons shirts on the kitchen floor. Wants to open a small shop by the river one day.",
+   "evolution": "Straps, buckles and charms are added; the staff stays the favourite.",
+   "look": {
+    "build": "stout",
+    "race": "ramkin",
+    "pal": [
+     "#582a26",
+     "#db7b30",
+     "#e3c798",
+     "#706068",
+     "#302028",
+     "#ff9040"
+    ],
+    "skin": "#5a4c44",
+    "outfit": "leather",
+    "legs": "fitted",
+    "leg_col": "#33252d",
+    "boots": "sandals",
+    "hat": "circlet",
+    "hat_col": "#db7b30",
+    "hair_front": "none",
+    "hair_back": "none",
+    "hair_col": "#5a4c44",
+    "eye_col": "#6b8f3a",
+    "mouth": "smile",
+    "sleeve": "wraps",
+    "gloves": "on",
+    "back": "torn_cape",
+    "back_col": "#582a26",
+    "weapon": "staff",
+    "pet": "boar",
+    "pet_col": "#e3c798",
+    "pet_col2": "#f6ead4",
+    "emblem": "flame",
+    "aura": "motes"
+   }
+  },
+  {
+   "id": "FTR-9406",
+   "name": "Ash That Was King",
+   "role": "Reaper",
+   "families": [
+    "assassin",
+    "reaper"
+   ],
+   "faction": "pack_ashen",
+   "element": "Physical",
+   "rarity": "Legendary",
+   "row": "front",
+   "wave": 3200,
+   "pack": "ashen",
+   "catalogue": true,
+   "hp": 2.01,
+   "interval": 0.91,
+   "range": 3.5,
+   "armour": 7,
+   "crit": 0.14,
+   "shot": "melee",
+   "attack": {
+    "kind": "cleave",
+    "n": 2,
+    "coef": 0.4
+   },
+   "policy": "nearest",
+   "passive": {
+    "text": "Each blow also hits up to 2 enemies beside the target for 40%. 7% more damage for every 10 seconds of a wave, up to 70%.",
+    "when": [
+     [
+      "late",
+      0.07,
+      0.7
+     ]
+    ]
+   },
+   "abilities": [
+    {
+     "name": "Plain Courage",
+     "cd": 17,
+     "text": "Deals 60% more damage for 6 seconds.",
+     "fx": [
+      {
+       "type": "dmgbuff",
+       "amount": 0.6,
+       "dur": 6,
+       "scope": "self"
+      }
+     ]
+    },
+    {
+     "name": "Level Offering",
+     "cd": 9,
+     "text": "Gives 14% of own health to hit everyone near for 220% damage.",
+     "fx": [
+      {
+       "type": "sacrifice",
+       "coef": 2.2,
+       "share": 0.14,
+       "radius": 3.2,
+       "max": 8
+      }
+     ]
+    }
+   ],
+   "atk": 1.746,
+   "lore": "Polishes a throne that is still warm. Has opinions about odd keys and time to share them.",
+   "evolution": "Small lights gather around the sickle.",
+   "look": {
+    "build": "standard",
+    "pal": [
+     "#3f3238",
+     "#c4422b",
+     "#ebbd58",
+     "#988078",
+     "#281c20",
+     "#ffd070"
+    ],
+    "skin": 4,
+    "outfit": "plate",
+    "legs": "armour",
+    "leg_col": "#c4422b",
+    "boots": "sabatons",
+    "hat": "horned_helm",
+    "hat_col": "#3f3238",
+    "hair_front": "straight",
+    "hair_back": "braid",
+    "hair_col": "#ead8a8",
+    "eye_col": "#c4632a",
+    "mood": "fierce",
+    "mouth": "firm",
+    "sleeve": "armour",
+    "gloves": "on",
+    "shoulders": "bone",
+    "back": "swords",
+    "back_col": "#c4422b",
+    "weapon": "sickle",
+    "off": "skull",
+    "belt": "pouches",
+    "emblem": "flame",
+    "aura": "motes"
+   }
+  }
+ ],
+ "synergy": {
+  "id": "SYN-P4",
+  "name": "House of Embers",
+  "text": "3 fighters from the same origin: Crown of Ash",
+  "cond": {
+   "faction": "pack_ashen",
+   "n": 3
+  },
+  "mods": {
+   "dmg:all": 0.1
+  }
+ },
+ "relic": {
+  "name": "Cinder Crown",
+  "text": "Bosses arrive with 12% less health. Fighter health −10%.",
+  "mods": {
+   "hp:all": -0.1,
+   "burn_power": 0.3
+  },
+  "rule": {
+   "type": "crown",
+   "amount": 0.12,
+   "cap": 0.35
+  },
+  "id": "REL-P4",
+  "wave": 400,
+  "pack": "ashen"
+ },
+ "plan": {
+  "name": "The Pyre",
+  "icon": "g_flame",
+  "text": "Warmth, light, and an end to the discussion.",
+  "who": "Fighter",
+  "dmg": 1.25,
+  "others": 1.0,
+  "mods": {
+   "burn_power": 0.3
+  },
+  "price": {
+   "x:hp:all": -0.15
+  },
+  "rule": {
+   "type": "pyre",
+   "count": 2,
+   "radius": 3.6,
+   "power": 0.5,
+   "dur": 4.0
+  },
+  "rule_text": "An enemy that falls sets the two nearest ones on fire for 4 seconds.",
+  "id": "pack_ashen",
+  "wave": 400,
+  "pack": "ashen",
+  "for": {}
+ },
+ "tale": {
+  "name": "The Empty Throne",
+  "text": "Somebody has to sit on it before the mountain does.",
+  "bonus": {
+   "x:dmg:all": 0.06
+  },
+  "chapters": [
+   {
+    "id": "ashen1",
+    "name": "The warm stairs",
+    "text": "Enemies hit much harder.",
+    "rules": {
+     "enemy_dmg": 1.5
+    },
+    "waves": 5,
+    "pay": 0,
+    "ease": 1.0
+   },
+   {
+    "id": "ashen2",
+    "name": "Honour guard",
+    "text": "Few enemies, enormous ones.",
+    "rules": {
+     "budget": 0.5,
+     "enemy_hp": 2.5
+    },
+    "waves": 5,
+    "pay": 0,
+    "ease": 0.9
+   },
+   {
+    "id": "ashen3",
+    "name": "One banner",
+    "text": "Only fighters who share the first fighter's element.",
+    "rules": {
+     "one_element": 1
+    },
+    "waves": 5,
+    "pay": 0,
+    "ease": 1.87
+   },
+   {
+    "id": "ashen4",
+    "name": "Lava lamp",
+    "text": "Fallen fighters stay down.",
+    "rules": {
+     "no_revive": 1,
+     "enemy_dmg": 1.2
+    },
+    "waves": 5,
+    "pay": 0,
+    "ease": 0.8
+   },
+   {
+    "id": "ashen5",
+    "name": "Coronation",
+    "text": "At most five fighters may take part.",
+    "rules": {
+     "max_fighters": 5
+    },
+    "waves": 6,
+    "pay": 0,
+    "ease": 1.6500000000000001
+   }
+  ]
+ }
+}

@@ -1,0 +1,677 @@
+{
+	"assets": [
+		{
+			"id": "FTR-001_0",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8479
+		},
+		{
+			"id": "FTR-001_1",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8583
+		},
+		{
+			"id": "FTR-001_2",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8703
+		},
+		{
+			"id": "FTR-001_3",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9989
+		},
+		{
+			"id": "FTR-002_0",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8248
+		},
+		{
+			"id": "FTR-002_1",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8367
+		},
+		{
+			"id": "FTR-002_2",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8502
+		},
+		{
+			"id": "FTR-002_3",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9075
+		},
+		{
+			"id": "FTR-003_0",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8856
+		},
+		{
+			"id": "FTR-003_1",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9072
+		},
+		{
+			"id": "FTR-003_2",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9824
+		},
+		{
+			"id": "FTR-003_3",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 10446
+		},
+		{
+			"id": "FTR-004_0",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8888
+		},
+		{
+			"id": "FTR-004_1",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9096
+		},
+		{
+			"id": "FTR-004_2",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9825
+		},
+		{
+			"id": "FTR-004_3",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 11039
+		},
+		{
+			"id": "FTR-005_0",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8258
+		},
+		{
+			"id": "FTR-005_1",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8530
+		},
+		{
+			"id": "FTR-005_2",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9224
+		},
+		{
+			"id": "FTR-005_3",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9836
+		},
+		{
+			"id": "FTR-006_0",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8265
+		},
+		{
+			"id": "FTR-006_1",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8385
+		},
+		{
+			"id": "FTR-006_2",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8989
+		},
+		{
+			"id": "FTR-006_3",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 10239
+		},
+		{
+			"id": "FTR-007_0",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 7765
+		},
+		{
+			"id": "FTR-007_1",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 7877
+		},
+		{
+			"id": "FTR-007_2",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8003
+		},
+		{
+			"id": "FTR-007_3",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9343
+		},
+		{
+			"id": "FTR-008_0",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9524
+		},
+		{
+			"id": "FTR-008_1",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9652
+		},
+		{
+			"id": "FTR-008_2",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9732
+		},
+		{
+			"id": "FTR-008_3",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 11026
+		},
+		{
+			"id": "FTR-009_0",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9200
+		},
+		{
+			"id": "FTR-009_1",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9304
+		},
+		{
+			"id": "FTR-009_2",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9998
+		},
+		{
+			"id": "FTR-009_3",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 10610
+		},
+		{
+			"id": "FTR-010_0",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9465
+		},
+		{
+			"id": "FTR-010_1",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9593
+		},
+		{
+			"id": "FTR-010_2",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 10281
+		},
+		{
+			"id": "FTR-010_3",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 11567
+		},
+		{
+			"id": "FTR-011_0",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8624
+		},
+		{
+			"id": "FTR-011_1",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8740
+		},
+		{
+			"id": "FTR-011_2",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9434
+		},
+		{
+			"id": "FTR-011_3",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 10046
+		},
+		{
+			"id": "FTR-012_0",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9226
+		},
+		{
+			"id": "FTR-012_1",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9434
+		},
+		{
+			"id": "FTR-012_2",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 10139
+		},
+		{
+			"id": "FTR-012_3",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 10625
+		},
+		{
+			"id": "FTR-013_0",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 5419
+		},
+		{
+			"id": "FTR-013_1",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 5419
+		},
+		{
+			"id": "FTR-013_2",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 5545
+		},
+		{
+			"id": "FTR-013_3",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 6157
+		},
+		{
+			"id": "FTR-014_0",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8400
+		},
+		{
+			"id": "FTR-014_1",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8636
+		},
+		{
+			"id": "FTR-014_2",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8756
+		},
+		{
+			"id": "FTR-014_3",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9314
+		},
+		{
+			"id": "FTR-015_0",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8456
+		},
+		{
+			"id": "FTR-015_1",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8600
+		},
+		{
+			"id": "FTR-015_2",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8726
+		},
+		{
+			"id": "FTR-015_3",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9338
+		},
+		{
+			"id": "FTR-016_0",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8330
+		},
+		{
+			"id": "FTR-016_1",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8434
+		},
+		{
+			"id": "FTR-016_2",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8554
+		},
+		{
+			"id": "FTR-016_3",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9840
+		},
+		{
+			"id": "FTR-017_0",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 11685
+		},
+		{
+			"id": "FTR-017_1",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 12073
+		},
+		{
+			"id": "FTR-017_2",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 12825
+		},
+		{
+			"id": "FTR-017_3",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 13447
+		},
+		{
+			"id": "FTR-018_0",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8033
+		},
+		{
+			"id": "FTR-018_1",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8141
+		},
+		{
+			"id": "FTR-018_2",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8835
+		},
+		{
+			"id": "FTR-018_3",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9447
+		},
+		{
+			"id": "FTR-019_0",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 10588
+		},
+		{
+			"id": "FTR-019_1",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 10692
+		},
+		{
+			"id": "FTR-019_2",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 10812
+		},
+		{
+			"id": "FTR-019_3",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 11370
+		},
+		{
+			"id": "FTR-020_0",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8880
+		},
+		{
+			"id": "FTR-020_1",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8984
+		},
+		{
+			"id": "FTR-020_2",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9612
+		},
+		{
+			"id": "FTR-020_3",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 10158
+		},
+		{
+			"id": "FTR-021_0",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9042
+		},
+		{
+			"id": "FTR-021_1",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9186
+		},
+		{
+			"id": "FTR-021_2",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9312
+		},
+		{
+			"id": "FTR-021_3",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9924
+		},
+		{
+			"id": "FTR-022_0",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8047
+		},
+		{
+			"id": "FTR-022_1",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8163
+		},
+		{
+			"id": "FTR-022_2",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8223
+		},
+		{
+			"id": "FTR-022_3",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8769
+		},
+		{
+			"id": "FTR-023_0",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9800
+		},
+		{
+			"id": "FTR-023_1",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9904
+		},
+		{
+			"id": "FTR-023_2",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 10592
+		},
+		{
+			"id": "FTR-023_3",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 11150
+		},
+		{
+			"id": "FTR-024_0",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 7896
+		},
+		{
+			"id": "FTR-024_1",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8016
+		},
+		{
+			"id": "FTR-024_2",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 8620
+		},
+		{
+			"id": "FTR-024_3",
+			"kind": "fighter",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 9142
+		}
+	],
+	"generated_by": "tools/bake/bake.gd"
+}

@@ -1,0 +1,242 @@
+{
+ "version": 1,
+ "note": "Made by tools/content/make_packs.py; sizes and checksums by tools/build/packs.py. Only files with exactly this checksum are ever opened.",
+ "source": "",
+ "limit": 50000000,
+ "packs": [
+  {
+   "id": "deep",
+   "name": "Tides of the Deep",
+   "text": "The road runs along the sea bed now. Please keep breathing.",
+   "colour": "#2f7f8c",
+   "colour2": "#f0a08a",
+   "wave": 30,
+   "price": {
+    "gems": 300
+   },
+   "price2": {
+    "festival_ribbons": 30
+   },
+   "mods": {
+    "x:dmg:all": 0.1,
+    "x:coin_gain": 0.15,
+    "x:heal_power": 0.15
+   },
+   "theme": "Undertow",
+   "button": "Pebble",
+   "scenery": "The Sunken Road",
+   "scenery_text": "Coral gardens, kelp forests and a ship that took the short way.",
+   "track": "Slow Water",
+   "origin": "Tidebound",
+   "fighters": [
+    "Orla Brinehand",
+    "Tam Undertow",
+    "Pearl Fathom",
+    "Kelpie Joss",
+    "Captain Wrackline",
+    "The Drowned Bell"
+   ],
+   "relic": "Nautilus Horn",
+   "plan": "The Tide Table",
+   "tale": "The Bell Below",
+   "file": "eternal_deep.pcz",
+   "size": 18344495,
+   "sha256": "3bffedbf4e0be0eae4e720e692aa4aa4e8dc3f83dc76c8ae1893270563a404bc"
+  },
+  {
+   "id": "clockwork",
+   "name": "Clockwork Carnival",
+   "text": "The fair that winds itself up every morning. Nobody has met the owner.",
+   "colour": "#b0762c",
+   "colour2": "#7a2f3a",
+   "wave": 80,
+   "price": {
+    "gems": 600
+   },
+   "price2": {
+    "festival_ribbons": 50
+   },
+   "mods": {
+    "x:tower_dmg": 0.5,
+    "x:dmg:all": 0.1,
+    "device_power": 0.15
+   },
+   "theme": "Brasswork",
+   "button": "Plate",
+   "scenery": "The Fairground",
+   "scenery_text": "Striped tents, a wheel that never stops and prizes nobody can win.",
+   "track": "The Winding Waltz",
+   "origin": "The Winders",
+   "fighters": [
+    "Barker Tock",
+    "Madame Escapement",
+    "Rivet the Strong",
+    "Penny Mainspring",
+    "The Ticket Taker",
+    "Old Automaton Nine"
+   ],
+   "relic": "Brass Ticket",
+   "plan": "Overwound",
+   "tale": "The Owner of the Fair",
+   "file": "eternal_clockwork.pcz",
+   "size": 11863327,
+   "sha256": "2116fa448a780e194263e05a957285a1f3c828f5691221282eb64348a8647855"
+  },
+  {
+   "id": "frostlight",
+   "name": "Frostlight Vale",
+   "text": "It has been evening there for eleven years. Everybody likes it.",
+   "colour": "#5a7fc0",
+   "colour2": "#8fe0c8",
+   "wave": 150,
+   "price": {
+    "gems": 1200
+   },
+   "price2": {
+    "festival_ribbons": 80
+   },
+   "mods": {
+    "x:hp:all": 0.2,
+    "x:dmg:all": 0.1,
+    "chill_power": 0.15
+   },
+   "theme": "Aurora",
+   "button": "Shard",
+   "scenery": "The Long Evening",
+   "scenery_text": "Snow lanterns, ice arches and pines that hum.",
+   "track": "Eleven Years of Evening",
+   "origin": "Vale Wardens",
+   "fighters": [
+    "Ingrid Lamplight",
+    "Halvard Coldhand",
+    "Siv of the Ridge",
+    "Snowe Hollis",
+    "Aurora Vantage",
+    "The Eleventh Winter"
+   ],
+   "relic": "Evening Lamp",
+   "plan": "First Frost",
+   "tale": "The Night Post",
+   "file": "eternal_frostlight.pcz",
+   "size": 8982025,
+   "sha256": "6d52f7ca4dc09238e5a04c878a8c5e093506cb229fc3086dd59b25e9b14f131b"
+  },
+  {
+   "id": "ashen",
+   "name": "The Ashen Crown",
+   "text": "A kingdom under a volcano. The rent was very reasonable.",
+   "colour": "#a83a24",
+   "colour2": "#f0a040",
+   "wave": 400,
+   "price": {
+    "gems": 2500
+   },
+   "price2": {
+    "festival_ribbons": 120
+   },
+   "mods": {
+    "x:dmg:all": 0.2,
+    "x:burn_power": 0.25,
+    "x:boss_reward": 0.2
+   },
+   "theme": "Obsidian",
+   "button": "Brand",
+   "scenery": "Under the Mountain",
+   "scenery_text": "Black rock, slow lava and the ribs of something old.",
+   "track": "The Mountain Turns Over",
+   "origin": "Crown of Ash",
+   "fighters": [
+    "Queen Cinder Vael",
+    "Sir Basalt",
+    "Ember Roe",
+    "The Coal Page",
+    "Mother Caldera",
+    "Ash That Was King"
+   ],
+   "relic": "Cinder Crown",
+   "plan": "The Pyre",
+   "tale": "The Empty Throne",
+   "file": "eternal_ashen.pcz",
+   "size": 13125976,
+   "sha256": "3125f854e1e6685249ebd2e0f77393e36e9c868526371263e6ebe1774e08e71d"
+  },
+  {
+   "id": "masquerade",
+   "name": "Moonlit Masquerade",
+   "text": "Dress code: anyone else.",
+   "colour": "#6a4a9a",
+   "colour2": "#e8c0f0",
+   "wave": 1000,
+   "price": {
+    "gems": 6000
+   },
+   "price2": {
+    "festival_ribbons": 160
+   },
+   "mods": {
+    "x:dmg:all": 0.2,
+    "x:crit_hit": 0.15,
+    "x:summon_power": 0.3
+   },
+   "theme": "Moonsilk",
+   "button": "Halo",
+   "scenery": "The Midnight Garden",
+   "scenery_text": "Moon gates, tall mushrooms and hedges with opinions.",
+   "track": "Everyone Else's Face",
+   "origin": "The Uninvited",
+   "fighters": [
+    "Lady Nocturne",
+    "The Second Guest",
+    "Harlequin Vesper",
+    "Count Lantern",
+    "Mira Halfmoon",
+    "Nobody in Particular"
+   ],
+   "relic": "Porcelain Smile",
+   "plan": "The Masked Ball",
+   "tale": "The Host",
+   "file": "eternal_masquerade.pcz",
+   "size": 13716657,
+   "sha256": "53c38a2eb098edd0df8459b8173736e1bd75e95ff7aa519bc7a118716f124a18"
+  },
+  {
+   "id": "lostsun",
+   "name": "Dunes of the Lost Sun",
+   "text": "They buried the sun here once. It did not help.",
+   "colour": "#c08a2c",
+   "colour2": "#2f8f88",
+   "wave": 2500,
+   "price": {
+    "gems": 15000
+   },
+   "price2": {
+    "festival_ribbons": 240
+   },
+   "mods": {
+    "x:dmg:all": 0.3,
+    "x:xp_gain": 0.3,
+    "x:material_gain": 0.3
+   },
+   "theme": "Sunstone",
+   "button": "Tablet",
+   "scenery": "The Buried Sun",
+   "scenery_text": "Dunes, broken pyramids and a door in the sand.",
+   "track": "A Door in the Sand",
+   "origin": "Keepers of Noon",
+   "fighters": [
+    "Amun-Set the Early",
+    "Nefri Sandglass",
+    "Scarab Ten",
+    "The Long Shadow",
+    "High Noon",
+    "She Who Counts the Days"
+   ],
+   "relic": "Shadowless Dial",
+   "plan": "The Sandglass",
+   "tale": "The Door in the Sand",
+   "file": "eternal_lostsun.pcz",
+   "size": 10876698,
+   "sha256": "67cd180dd103c39d031b409ca9f908ed6aa94de7351cd6346e8a0cf81d6b2aca"
+  }
+ ]
+}

@@ -1,0 +1,356 @@
+{
+ "version": 1,
+ "themes": [
+  {
+   "id": "hearth",
+   "name": "Hearth",
+   "text": "Parchment, oak and moss green. Where every Commander begins.",
+   "unlock": {},
+   "dark": false,
+   "colours": {
+    "paper": "#f3e7cc",
+    "card": "#fbf4e2",
+    "deep": "#e6d5b0",
+    "ink": "#3b2a20",
+    "soft": "#6d5643",
+    "line": "#b99b72",
+    "brown": "#5a4030",
+    "green": "#4f7f42",
+    "terra": "#b9532c",
+    "gold": "#a06a10",
+    "blue": "#3f6f98",
+    "red": "#a63826",
+    "green_b": "#4f7f42",
+    "terra_b": "#b9532c",
+    "good": "#e3ebd6",
+    "warm": "#f6e3bd"
+   }
+  },
+  {
+   "id": "grove",
+   "name": "Whispering Grove",
+   "text": "Leaf light and fern shade.",
+   "unlock": {
+    "wave": 25
+   },
+   "dark": false,
+   "colours": {
+    "paper": "#e4ecd2",
+    "card": "#f3f7e6",
+    "deep": "#cfdcb4",
+    "ink": "#24331f",
+    "soft": "#4d6243",
+    "line": "#93ab74",
+    "brown": "#3f5a35",
+    "green": "#3d7a3a",
+    "terra": "#a85a26",
+    "gold": "#8a6a10",
+    "blue": "#37708a",
+    "red": "#a03a2a",
+    "green_b": "#3f7c3b",
+    "terra_b": "#a85a26",
+    "good": "#d6e8c6",
+    "warm": "#ece6b8"
+   }
+  },
+  {
+   "id": "harbour",
+   "name": "Harbour",
+   "text": "Sail canvas, deep water and brass.",
+   "unlock": {
+    "wave": 60
+   },
+   "dark": false,
+   "colours": {
+    "paper": "#dfeaee",
+    "card": "#f2f7f8",
+    "deep": "#c4d8df",
+    "ink": "#1f3440",
+    "soft": "#48626f",
+    "line": "#86a7b4",
+    "brown": "#2f566a",
+    "green": "#2f7a6a",
+    "terra": "#b5562f",
+    "gold": "#8f6a14",
+    "blue": "#2a6c9c",
+    "red": "#a83a30",
+    "green_b": "#2f7a6a",
+    "terra_b": "#b5562f",
+    "good": "#d0e8df",
+    "warm": "#f2e2c4"
+   }
+  },
+  {
+   "id": "lantern",
+   "name": "Lantern Night",
+   "text": "The outpost after dark, with every lamp lit.",
+   "unlock": {
+    "wave": 100
+   },
+   "dark": true,
+   "colours": {
+    "paper": "#2a2536",
+    "card": "#353044",
+    "deep": "#1f1b2a",
+    "ink": "#f6ead2",
+    "soft": "#c9bba8",
+    "line": "#6a5f7c",
+    "brown": "#d8b27a",
+    "green": "#9ccf82",
+    "terra": "#f09a6a",
+    "gold": "#f0c25a",
+    "blue": "#8fc0ee",
+    "red": "#f08a78",
+    "green_b": "#4c7a44",
+    "terra_b": "#a8502e",
+    "good": "#33463a",
+    "warm": "#4a3d38"
+   },
+   "field": {
+    "sun": "#93a6e6",
+    "sun_e": 0.42,
+    "amb": "#7d8cc8",
+    "amb_e": 0.72,
+    "fog": "#2c3352"
+   }
+  },
+  {
+   "id": "blossom",
+   "name": "Blossom",
+   "text": "Petals on the wind after the first Rebirth.",
+   "unlock": {
+    "rebirths": 1
+   },
+   "dark": false,
+   "colours": {
+    "paper": "#f8e3e4",
+    "card": "#fdf3f2",
+    "deep": "#efcdd1",
+    "ink": "#44242e",
+    "soft": "#74505b",
+    "line": "#cf9ea8",
+    "brown": "#8a4a5c",
+    "green": "#4a7c4c",
+    "terra": "#b8486a",
+    "gold": "#9a6212",
+    "blue": "#4a6aa0",
+    "red": "#a8323c",
+    "green_b": "#4a7c4c",
+    "terra_b": "#b8486a",
+    "good": "#e0ecd8",
+    "warm": "#fbe0c8"
+   },
+   "field": {
+    "sun": "#ffe2dc",
+    "sun_e": 1.0,
+    "amb": "#d8c6dc",
+    "amb_e": 1.05,
+    "fog": "#f6e2e4"
+   }
+  },
+  {
+   "id": "ember",
+   "name": "Emberforge",
+   "text": "Coals, iron and the glow under the bellows.",
+   "unlock": {
+    "wave": 250
+   },
+   "dark": true,
+   "colours": {
+    "paper": "#33241f",
+    "card": "#41302a",
+    "deep": "#261a17",
+    "ink": "#fbe8d4",
+    "soft": "#d3b8a2",
+    "line": "#7f5c4c",
+    "brown": "#e0a070",
+    "green": "#a8cc7c",
+    "terra": "#ff9a5e",
+    "gold": "#f6bd4c",
+    "blue": "#94bde0",
+    "red": "#ff8a70",
+    "green_b": "#55783c",
+    "terra_b": "#b8501f",
+    "good": "#3e4630",
+    "warm": "#583a26"
+   },
+   "field": {
+    "sun": "#ffb27a",
+    "sun_e": 0.85,
+    "amb": "#c08a80",
+    "amb_e": 0.85,
+    "fog": "#7a4a3a"
+   }
+  },
+  {
+   "id": "frost",
+   "name": "Frostwork",
+   "text": "Rime on glass and a pale sun.",
+   "unlock": {
+    "wave": 500
+   },
+   "dark": false,
+   "colours": {
+    "paper": "#e6eef5",
+    "card": "#f6fafd",
+    "deep": "#cddde9",
+    "ink": "#22313f",
+    "soft": "#4e6375",
+    "line": "#94afc4",
+    "brown": "#3f6079",
+    "green": "#3a7a68",
+    "terra": "#a85540",
+    "gold": "#8a6a1c",
+    "blue": "#2f6ca6",
+    "red": "#a63a3e",
+    "green_b": "#3a7a68",
+    "terra_b": "#a85540",
+    "good": "#d6ebe4",
+    "warm": "#f0e6d2"
+   },
+   "field": {
+    "sun": "#eef4ff",
+    "sun_e": 0.95,
+    "amb": "#c0d4ec",
+    "amb_e": 1.1,
+    "fog": "#e2ecf4"
+   }
+  },
+  {
+   "id": "rift",
+   "name": "Riftglass",
+   "text": "Violet panes that hum when the Rift is near.",
+   "unlock": {
+    "wave": 1000
+   },
+   "dark": true,
+   "colours": {
+    "paper": "#261f3a",
+    "card": "#322948",
+    "deep": "#1b162b",
+    "ink": "#efe6ff",
+    "soft": "#bfb2dc",
+    "line": "#64548a",
+    "brown": "#b99cf0",
+    "green": "#8fd8b0",
+    "terra": "#f58ac0",
+    "gold": "#f2c866",
+    "blue": "#8ab8ff",
+    "red": "#ff8a96",
+    "green_b": "#3f7a62",
+    "terra_b": "#a03f7c",
+    "good": "#2c4448",
+    "warm": "#4c3450"
+   },
+   "field": {
+    "sun": "#c0a0ff",
+    "sun_e": 0.62,
+    "amb": "#8c7cc8",
+    "amb_e": 0.85,
+    "fog": "#3a2d5c"
+   }
+  },
+  {
+   "id": "gilded",
+   "name": "Gilded Archive",
+   "text": "Gold leaf on old green leather.",
+   "unlock": {
+    "wave": 4000
+   },
+   "dark": true,
+   "colours": {
+    "paper": "#1f3a33",
+    "card": "#294a41",
+    "deep": "#162b26",
+    "ink": "#f8ecc8",
+    "soft": "#cdbf98",
+    "line": "#5f7f6c",
+    "brown": "#dcb85c",
+    "green": "#a8d88a",
+    "terra": "#f0a468",
+    "gold": "#f0c552",
+    "blue": "#94c8e4",
+    "red": "#ff9480",
+    "green_b": "#4e7a3e",
+    "terra_b": "#a85a2a",
+    "good": "#355a3c",
+    "warm": "#54502c"
+   },
+   "field": {
+    "sun": "#ffe6a8",
+    "sun_e": 1.0,
+    "amb": "#b8c8a8",
+    "amb_e": 0.95,
+    "fog": "#c8c496"
+   }
+  },
+  {
+   "id": "starlit",
+   "name": "Starlit Citadel",
+   "text": "A clear night from the highest tower of the Citadel.",
+   "unlock": {
+    "wave": 10000
+   },
+   "dark": true,
+   "colours": {
+    "paper": "#16203a",
+    "card": "#1f2c4c",
+    "deep": "#0f172b",
+    "ink": "#eaf0ff",
+    "soft": "#aebcdc",
+    "line": "#465a88",
+    "brown": "#e2c478",
+    "green": "#92d4a0",
+    "terra": "#ffa27a",
+    "gold": "#ffd768",
+    "blue": "#8cc4ff",
+    "red": "#ff9090",
+    "green_b": "#3b7358",
+    "terra_b": "#a8553a",
+    "good": "#244a4c",
+    "warm": "#453f40"
+   },
+   "field": {
+    "sun": "#a4b8ff",
+    "sun_e": 0.5,
+    "amb": "#6f86d0",
+    "amb_e": 0.75,
+    "fog": "#1c2a50"
+   }
+  },
+  {
+   "id": "eternal",
+   "name": "The Eternal",
+   "text": "White stone and first light. For those who reached wave 100,000.",
+   "unlock": {
+    "wave": 100000
+   },
+   "dark": false,
+   "colours": {
+    "paper": "#f4f1ea",
+    "card": "#fffdf8",
+    "deep": "#e4ddcc",
+    "ink": "#2c2838",
+    "soft": "#5e5870",
+    "line": "#c4b48c",
+    "brown": "#8a6c1e",
+    "green": "#3c7a58",
+    "terra": "#a8502c",
+    "gold": "#94690a",
+    "blue": "#4a5fa8",
+    "red": "#a8323a",
+    "green_b": "#3c7a58",
+    "terra_b": "#a8502c",
+    "good": "#dcecdf",
+    "warm": "#f8ebc4"
+   },
+   "field": {
+    "sun": "#fff2cc",
+    "sun_e": 1.05,
+    "amb": "#d8d4f0",
+    "amb_e": 1.05,
+    "fog": "#f6f0dc"
+   }
+  }
+ ]
+}

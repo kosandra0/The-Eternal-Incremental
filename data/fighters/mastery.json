@@ -1,0 +1,450 @@
+{
+ "version": 1,
+ "note": "A fighter belongs to the first path that fits. Perks above `early` levels need `deep_wave`. After the last perk every `beyond.every` levels add `beyond.mods` again.",
+ "deep_wave": 15000,
+ "early": 20,
+ "beyond": {
+  "every": 30,
+  "mods": {
+   "x:dmg": 0.25,
+   "x:hp": 0.25
+  }
+ },
+ "paths": [
+  {
+   "id": "mender",
+   "name": "Path of the Mender",
+   "text": "For those who keep the others standing.",
+   "match": {
+    "families": [
+     "healer",
+     "priest",
+     "bard",
+     "dancer",
+     "druid",
+     "shaman"
+    ]
+   },
+   "perks": [
+    {
+     "level": 5,
+     "name": "Steady hands",
+     "mods": {
+      "x:heal": 0.1
+     }
+    },
+    {
+     "level": 10,
+     "name": "Shared breath",
+     "mods": {
+      "x:hp": 0.15
+     }
+    },
+    {
+     "level": 15,
+     "name": "Quick remedies",
+     "mods": {
+      "cdr": 0.03
+     }
+    },
+    {
+     "level": 20,
+     "name": "Encouragement",
+     "mods": {
+      "buff": 0.08
+     }
+    },
+    {
+     "level": 25,
+     "name": "Old remedies",
+     "mods": {
+      "x:heal": 0.5
+     }
+    },
+    {
+     "level": 40,
+     "name": "Unbroken circle",
+     "mods": {
+      "x:hp": 0.6,
+      "buff": 0.1
+     }
+    },
+    {
+     "level": 60,
+     "name": "No one falls",
+     "mods": {
+      "x:heal": 1.0,
+      "cdr": 0.05
+     }
+    },
+    {
+     "level": 90,
+     "name": "Keeper of names",
+     "mods": {
+      "x:heal": 1.5,
+      "x:hp": 1.0,
+      "x:dmg": 0.6
+     }
+    }
+   ]
+  },
+  {
+   "id": "shield",
+   "name": "Path of the Shield",
+   "text": "For those who stand in front.",
+   "match": {
+    "row": "front"
+   },
+   "perks": [
+    {
+     "level": 5,
+     "name": "Firm footing",
+     "mods": {
+      "x:hp": 0.12
+     }
+    },
+    {
+     "level": 10,
+     "name": "Raised guard",
+     "mods": {
+      "guard": 0.02
+     }
+    },
+    {
+     "level": 15,
+     "name": "Answered blows",
+     "mods": {
+      "x:dmg": 0.15
+     }
+    },
+    {
+     "level": 20,
+     "name": "Set plates",
+     "mods": {
+      "armour": 10
+     }
+    },
+    {
+     "level": 25,
+     "name": "Wall of one",
+     "mods": {
+      "x:hp": 0.6
+     }
+    },
+    {
+     "level": 40,
+     "name": "Held ground",
+     "mods": {
+      "guard": 0.05,
+      "x:dmg": 0.4
+     }
+    },
+    {
+     "level": 60,
+     "name": "Last at the gate",
+     "mods": {
+      "x:hp": 1.2
+     }
+    },
+    {
+     "level": 90,
+     "name": "The road ends here",
+     "mods": {
+      "x:hp": 1.5,
+      "x:dmg": 1.0,
+      "armour": 60
+     }
+    }
+   ]
+  },
+  {
+   "id": "company",
+   "name": "Path of the Company",
+   "text": "For those who do not fight alone.",
+   "match": {
+    "families": [
+     "summoner",
+     "beast_keeper",
+     "puppeteer",
+     "engineer",
+     "bonecaller",
+     "trapper"
+    ]
+   },
+   "perks": [
+    {
+     "level": 5,
+     "name": "Known by name",
+     "mods": {
+      "summon": 0.1,
+      "device": 0.1,
+      "companion": 0.1
+     }
+    },
+    {
+     "level": 10,
+     "name": "Careful upkeep",
+     "mods": {
+      "x:hp": 0.1
+     }
+    },
+    {
+     "level": 15,
+     "name": "Longer stay",
+     "mods": {
+      "summon_life": 0.1
+     }
+    },
+    {
+     "level": 20,
+     "name": "Good order",
+     "mods": {
+      "x:dmg": 0.12
+     }
+    },
+    {
+     "level": 25,
+     "name": "Trusted hands",
+     "mods": {
+      "summon": 0.5,
+      "device": 0.5,
+      "companion": 0.5
+     }
+    },
+    {
+     "level": 40,
+     "name": "Second shift",
+     "mods": {
+      "x:dmg": 0.5,
+      "summon_life": 0.15
+     }
+    },
+    {
+     "level": 60,
+     "name": "Many hands",
+     "mods": {
+      "summon": 1.0,
+      "device": 1.0,
+      "companion": 1.0
+     }
+    },
+    {
+     "level": 90,
+     "name": "A town of their own",
+     "mods": {
+      "x:dmg": 1.2,
+      "x:hp": 0.8
+     }
+    }
+   ]
+  },
+  {
+   "id": "lore",
+   "name": "Path of Lore",
+   "text": "For those who bend what others obey.",
+   "match": {
+    "elemental": 1
+   },
+   "perks": [
+    {
+     "level": 5,
+     "name": "Clean notes",
+     "mods": {
+      "ability": 0.08
+     }
+    },
+    {
+     "level": 10,
+     "name": "Focused thought",
+     "mods": {
+      "x:dmg": 0.1
+     }
+    },
+    {
+     "level": 15,
+     "name": "Shorter words",
+     "mods": {
+      "cdr": 0.03
+     }
+    },
+    {
+     "level": 20,
+     "name": "Lasting marks",
+     "mods": {
+      "status_dur": 0.1
+     }
+    },
+    {
+     "level": 25,
+     "name": "Second reading",
+     "mods": {
+      "ability": 0.4
+     }
+    },
+    {
+     "level": 40,
+     "name": "Open doors",
+     "mods": {
+      "x:dmg": 0.5,
+      "resist_pen": 0.08
+     }
+    },
+    {
+     "level": 60,
+     "name": "The quiet page",
+     "mods": {
+      "cdr": 0.05,
+      "ability": 0.6
+     }
+    },
+    {
+     "level": 90,
+     "name": "Author of weather",
+     "mods": {
+      "x:dmg": 1.6,
+      "status_dur": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "aim",
+   "name": "Path of the Aim",
+   "text": "For those who are never in a hurry.",
+   "match": {
+    "families": [
+     "ranged"
+    ]
+   },
+   "perks": [
+    {
+     "level": 5,
+     "name": "Even breath",
+     "mods": {
+      "x:dmg": 0.1
+     }
+    },
+    {
+     "level": 10,
+     "name": "Known distances",
+     "mods": {
+      "range": 0.03
+     }
+    },
+    {
+     "level": 15,
+     "name": "Gaps in armour",
+     "mods": {
+      "pen": 0.05
+     }
+    },
+    {
+     "level": 20,
+     "name": "Second look",
+     "mods": {
+      "crit": 0.03
+     }
+    },
+    {
+     "level": 25,
+     "name": "First shot counts",
+     "mods": {
+      "opener": 0.5,
+      "x:dmg": 0.3
+     }
+    },
+    {
+     "level": 40,
+     "name": "Thread the needle",
+     "mods": {
+      "critdmg": 0.5,
+      "pen": 0.08
+     }
+    },
+    {
+     "level": 60,
+     "name": "Long afternoon",
+     "mods": {
+      "x:dmg": 1.0
+     }
+    },
+    {
+     "level": 90,
+     "name": "Nothing out of reach",
+     "mods": {
+      "x:dmg": 1.2,
+      "range": 0.06,
+      "crit": 0.05
+     }
+    }
+   ]
+  },
+  {
+   "id": "blade",
+   "name": "Path of the Blade",
+   "text": "For those who finish what they start.",
+   "match": {},
+   "perks": [
+    {
+     "level": 5,
+     "name": "Sharp edge",
+     "mods": {
+      "x:dmg": 0.1
+     }
+    },
+    {
+     "level": 10,
+     "name": "Light feet",
+     "mods": {
+      "aspd": 0.04
+     }
+    },
+    {
+     "level": 15,
+     "name": "Follow through",
+     "mods": {
+      "finisher": 0.1
+     }
+    },
+    {
+     "level": 20,
+     "name": "Read the stance",
+     "mods": {
+      "crit": 0.03
+     }
+    },
+    {
+     "level": 25,
+     "name": "Second cut",
+     "mods": {
+      "x:dmg": 0.5
+     }
+    },
+    {
+     "level": 40,
+     "name": "No wasted motion",
+     "mods": {
+      "aspd": 0.12,
+      "finisher": 0.3
+     }
+    },
+    {
+     "level": 60,
+     "name": "Named by rivals",
+     "mods": {
+      "vs_boss": 0.8,
+      "x:dmg": 0.5
+     }
+    },
+    {
+     "level": 90,
+     "name": "One clean line",
+     "mods": {
+      "x:dmg": 1.6,
+      "critdmg": 0.5
+     }
+    }
+   ]
+  }
+ ]
+}

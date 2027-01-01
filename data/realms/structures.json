@@ -1,0 +1,407 @@
+{
+ "version": 1,
+ "refund": 0.7,
+ "plots_per_lane": 4,
+ "plot_waves": [
+  7,
+  13,
+  24,
+  41
+ ],
+ "craft_levels": [10, 30],
+"crafts": {
+"archer_tower": [
+ {"id": "volley", "name": "Volley Crew", "fx": {"twin": [1, 2]}, "text": "Shoots at one more enemy, later two more, with 60% of the damage. Without another target the first is hit again, half as hard."},
+ {"id": "longbow", "name": "Longbow Nest", "fx": {"range": [1.1, 1.18], "atk": [1.1, 1.2], "air": [1.5, 2.0]}, "text": "Reaches further, hits harder, and flying enemies hardest."}
+],
+"cannon_tower": [
+ {"id": "mortar", "name": "Mortar Yard", "fx": {"splash": [1.4, 1.8], "atk": [1.1, 1.25]}, "text": "A much wider impact."},
+ {"id": "siege", "name": "Siege Gun", "fx": {"atk": [1.5, 1.9], "boss": [1.3, 1.6], "splash": [0.6, 0.6]}, "text": "One heavy ball: strong against elites and bosses, narrow impact."}
+],
+"arcane_tower": [
+ {"id": "prism", "name": "Prism", "fx": {"twin": [1, 2]}, "text": "The light splits towards one more enemy, later two more, with 60% of the damage. Without another target the first is hit again, half as hard."},
+ {"id": "seal", "name": "Breaking Seal", "fx": {"vuln": [0.08, 0.15]}, "text": "Whoever is hit takes more damage from everyone for three seconds."}
+],
+"frost_tower": [
+ {"id": "blizzard", "name": "Blizzard", "fx": {"burst": [2.2, 3.0]}, "text": "The cold spreads: enemies around the target are hit and chilled too."},
+ {"id": "deepfrost", "name": "Deep Frost", "fx": {"chill": [1.4, 1.8], "atk": [1.2, 1.4]}, "text": "A stronger chill and harder shards."}
+],
+"ballista": [
+ {"id": "skewer", "name": "Skewer", "fx": {"pierce": [3, 6], "atk": [1.15, 1.3]}, "text": "A harder bolt that goes through three more enemies, later six more."},
+ {"id": "giant", "name": "Giant Hunter", "fx": {"boss": [1.7, 2.3], "range": [1.06, 1.1]}, "text": "Heavy bolts for elites and bosses, from a little further away."}
+],
+"healing_station": [
+ {"id": "deep", "name": "Deep Spring", "fx": {"power": [1.4, 1.8]}, "text": "Heals more."},
+ {"id": "vigil", "name": "Vigil Spring", "fx": {"revive": [1.4, 1.8]}, "text": "Fallen fighters of the lane return sooner."}
+],
+"banner_post": [
+ {"id": "war", "name": "War Banner", "fx": {"power": [1.3, 1.6]}, "text": "More damage for fighters in reach."},
+ {"id": "shield", "name": "Shield Banner", "fx": {"guard": [0.08, 0.15]}, "text": "Fighters of the lane take less damage."}
+],
+"trap_workshop": [
+ {"id": "quick", "name": "Quick Springs", "fx": {"rate": [1.4, 1.8], "splash": [1.15, 1.3]}, "text": "The traps are ready again much sooner and reach a little wider."},
+ {"id": "blast", "name": "Blasting Powder", "fx": {"atk": [1.3, 1.6], "splash": [1.25, 1.45]}, "text": "Harder traps with a wider reach."}
+],
+"resource_outpost": [
+ {"id": "caravan", "name": "Caravan Yard", "fx": {"power": [1.3, 1.6]}, "text": "Brings more of the realm's material."},
+ {"id": "forage", "name": "Foragers", "fx": {"second": [0.4, 0.7]}, "text": "Also brings Timber, or Stone where the realm gives Timber."}
+],
+"relay_structure": [
+ {"id": "over", "name": "Overdrive", "fx": {"power": [1.4, 1.8]}, "text": "Other structures of the lane work faster still."},
+ {"id": "mirror", "name": "Mirror Relay", "fx": {"reach": [0.12, 0.2]}, "text": "Other structures of the lane reach further."}
+],
+"observatory": [
+ {"id": "chart", "name": "Star Chart", "fx": {"power": [1.4, 1.8]}, "text": "More critical chance."},
+ {"id": "lens", "name": "Great Lens", "fx": {"mark": [1.5, 2.0]}, "text": "A stronger mark on the strongest enemy."}
+],
+"watchtower": [
+ {"id": "horizon", "name": "Far Horizon", "fx": {"power": [1.3, 1.6]}, "text": "Fighters of the lane see further still."},
+ {"id": "hawk", "name": "Hawk Eyes", "fx": {"crit": [1.5, 2.0]}, "text": "Fighters of the lane strike weak points more often."}
+],
+"scout_post": [
+ {"id": "toll", "name": "Toll House", "fx": {"power": [1.3, 1.6]}, "text": "More Coins from the lane."},
+ {"id": "ambush", "name": "Ambush", "fx": {"weak": [1.6, 2.2]}, "text": "The first enemy of the lane takes much more damage."}
+],
+"barricade_gate": [
+ {"id": "iron", "name": "Iron Portcullis", "fx": {"power": [1.25, 1.5]}, "text": "Holds enemies longer."},
+ {"id": "spikes", "name": "Spiked Portcullis", "fx": {"hurt": [1.6, 3.0]}, "text": "The falling gate also wounds everyone it holds."}
+],
+"resource_silo": [
+ {"id": "vault", "name": "Deep Vault", "fx": {"power": [1.25, 1.5]}, "text": "More materials."},
+ {"id": "cellar", "name": "Cool Cellar", "fx": {"hours": [1.0, 2.0]}, "text": "Time away counts for longer."}
+],
+"summoning_circle": [
+ {"id": "host", "name": "Restless Host", "fx": {"count": [1, 2], "rate": [1.25, 1.5]}, "text": "Ghosts come sooner, and one more, later two more, may stay."},
+ {"id": "lord", "name": "Ghost Lord", "fx": {"atk": [1.35, 1.7]}, "text": "Every ghost hits harder."}
+],
+"relic_beacon": [
+ {"id": "ember", "name": "Ever Ember", "fx": {"power": [1.25, 1.5]}, "text": "Abilities of the lane recharge faster still."},
+ {"id": "bane", "name": "Giant's Bane", "fx": {"bane": [0.1, 0.18]}, "text": "Fighters of the lane deal more damage to elites and bosses."}
+],
+"rift_anchor": [
+ {"id": "grip", "name": "Iron Grip", "fx": {"power": [1.25, 1.5]}, "text": "Pulls enemies further back."},
+ {"id": "tear", "name": "Open Tear", "fx": {"atk": [1.6, 2.2]}, "text": "Its pull hurts far more."}
+],
+"star_spire": [
+ {"id": "twins", "name": "Twin Stars", "fx": {"twin": [1, 2]}, "text": "A second star falls, later a third, with 60% of the damage. Without another target the first is hit again, half as hard."},
+ {"id": "nova", "name": "Nova", "fx": {"splash": [1.35, 1.7], "atk": [1.1, 1.2]}, "text": "A greater star with a wider fall."}
+]
+},
+"structures": [
+  {
+   "id": "archer_tower",
+   "name": "Archer Tower",
+   "unlock": 7,
+   "cost": {
+    "timber": 12
+   },
+   "growth": 1.38,
+   "kind": "attack",
+   "atk": 0.8,
+   "interval": 0.7,
+   "range": 11,
+   "shot": "arrow",
+   "element": "Physical",
+   "policy": "first",
+   "text": "Quick arrows. Reaches flying enemies."
+  },
+  {
+   "id": "cannon_tower",
+   "name": "Cannon Tower",
+   "unlock": 13,
+   "cost": {
+    "timber": 10,
+    "stone": 18
+   },
+   "growth": 1.4,
+   "kind": "attack",
+   "atk": 2.6,
+   "interval": 2.4,
+   "range": 10,
+   "shot": "stone",
+   "splash": 2.4,
+   "element": "Physical",
+   "policy": "strongest",
+   "ground_only": true,
+   "text": "Slow shots with a wide impact. Ground targets only."
+  },
+  {
+   "id": "arcane_tower",
+   "name": "Arcane Tower",
+   "unlock": 23,
+   "cost": {
+    "stone": 20,
+    "arcane_dust": 6
+   },
+   "growth": 1.42,
+   "kind": "attack",
+   "atk": 1.7,
+   "interval": 1.3,
+   "range": 10,
+   "shot": "orb",
+   "element": "Arcane",
+   "policy": "strongest",
+   "text": "Ignores armour."
+  },
+  {
+   "id": "frost_tower",
+   "name": "Frost Tower",
+   "unlock": 20,
+   "cost": {
+    "timber": 16,
+    "stone": 16
+   },
+   "growth": 1.4,
+   "kind": "attack",
+   "atk": 0.6,
+   "interval": 1.1,
+   "range": 9,
+   "shot": "shard",
+   "element": "Ice",
+   "policy": "first",
+   "chill": 0.3,
+   "text": "Chills what it hits."
+  },
+  {
+   "id": "ballista",
+   "name": "Ballista",
+   "unlock": 33,
+   "cost": {
+    "timber": 30,
+    "iron": 16
+   },
+   "growth": 1.42,
+   "kind": "attack",
+   "atk": 4.2,
+   "interval": 3.0,
+   "range": 14,
+   "shot": "bolt",
+   "pierce": 4,
+   "element": "Physical",
+   "policy": "strongest",
+   "text": "A bolt through up to four enemies. Longest reach."
+  },
+  {
+   "id": "healing_station",
+   "name": "Healing Station",
+   "unlock": 17,
+   "cost": {
+    "timber": 22,
+    "stone": 8
+   },
+   "growth": 1.4,
+   "kind": "heal",
+   "heal": 0.05,
+   "interval": 3.0,
+   "range": 13,
+   "text": "Heals every fighter in reach."
+  },
+  {
+   "id": "banner_post",
+   "name": "Banner Post",
+   "unlock": 28,
+   "cost": {
+    "timber": 28,
+    "iron": 6
+   },
+   "growth": 1.42,
+   "kind": "banner",
+   "amount": 0.1,
+   "range": 13,
+   "text": "Fighters in reach deal more damage."
+  },
+  {
+   "id": "trap_workshop",
+   "name": "Trap Workshop",
+   "unlock": 38,
+   "cost": {
+    "timber": 20,
+    "iron": 20
+   },
+   "growth": 1.42,
+   "kind": "trap",
+   "atk": 3.2,
+   "interval": 4.0,
+   "range": 6,
+   "element": "Mechanical",
+   "text": "Sets spike traps on the route a few steps ahead of it."
+  },
+  {
+   "id": "resource_outpost",
+   "name": "Resource Outpost",
+   "unlock": 10,
+   "cost": {
+    "timber": 18,
+    "stone": 10
+   },
+   "growth": 1.4,
+   "kind": "produce",
+   "text": "Produces the realm's material all the time, even offline.",
+   "per_min": 2.0
+  },
+  {
+   "id": "relay_structure",
+   "name": "Relay Structure",
+   "unlock": 48,
+   "cost": {
+    "stone": 36,
+    "iron": 24
+   },
+   "growth": 1.45,
+   "kind": "relay",
+   "amount": 0.12,
+   "text": "Other structures in the lane work faster."
+  },
+  {
+   "id": "observatory",
+   "name": "Observatory",
+   "unlock": 56,
+   "cost": {
+    "stone": 40,
+    "arcane_dust": 25
+   },
+   "growth": 1.45,
+   "kind": "observe",
+   "amount": 0.06,
+   "text": "Marks the strongest enemy in the lane and raises critical chance."
+  },
+  {
+   "id": "watchtower",
+   "name": "Watchtower",
+   "unlock": 64,
+   "cost": {
+    "timber": 60,
+    "stone": 45
+   },
+   "growth": 1.42,
+   "kind": "watch",
+   "range": 0,
+   "amount": 0.08,
+   "per": 0.006,
+   "cap": 0.4,
+   "crit": 0.03,
+   "crit_per": 0.003,
+   "text": "Fighters of the lane see further and strike weak points more often."
+  },
+  {
+   "id": "scout_post",
+   "name": "Scout Post",
+   "unlock": 90,
+   "cost": {
+    "timber": 90,
+    "arcane_dust": 30
+   },
+   "growth": 1.43,
+   "kind": "scout",
+   "amount": 0.06,
+   "per": 0.008,
+   "cap": 0.6,
+   "weak": 0.08,
+   "text": "Enemies defeated in the lane leave more Coins. The first enemy of the lane takes more damage."
+  },
+  {
+   "id": "barricade_gate",
+   "name": "Barricade Gate",
+   "unlock": 130,
+   "cost": {
+    "timber": 140,
+    "iron": 90
+   },
+   "growth": 1.44,
+   "element": "Physical",
+   "kind": "hold",
+   "interval": 9.0,
+   "range": 7,
+   "amount": 2.0,
+   "per": 0.05,
+   "cap": 4.5,
+   "text": "Its portcullis falls on the route: ground enemies nearby are pushed back and held. Bosses only stumble."
+  },
+  {
+   "id": "resource_silo",
+   "name": "Resource Silo",
+   "unlock": 180,
+   "cost": {
+    "timber": 220,
+    "stone": 180
+   },
+   "growth": 1.45,
+   "kind": "store",
+   "amount": 0.05,
+   "per": 0.01,
+   "cap": 1.0,
+   "text": "More materials from waves, mines and time away."
+  },
+  {
+   "id": "summoning_circle",
+   "name": "Summoning Circle",
+   "unlock": 320,
+   "cost": {
+    "stone": 320,
+    "arcane_dust": 160
+   },
+   "growth": 1.46,
+   "kind": "summon",
+   "atk": 1.1,
+   "interval": 7.0,
+   "range": 9,
+   "element": "Arcane",
+   "amount": 2,
+   "text": "Calls ghosts that fight along the lane."
+  },
+  {
+   "id": "relic_beacon",
+   "name": "Relic Beacon",
+   "unlock": 650,
+   "cost": {
+    "stone": 700,
+    "arcane_dust": 420
+   },
+   "growth": 1.47,
+   "kind": "beacon",
+   "amount": 0.06,
+   "per": 0.004,
+   "cap": 0.25,
+   "text": "Abilities of the lane recharge faster."
+  },
+  {
+   "id": "rift_anchor",
+   "name": "Rift Anchor",
+   "unlock": 2200,
+   "cost": {
+    "iron": 1600,
+    "arcane_dust": 1200
+   },
+   "growth": 1.48,
+   "kind": "anchor",
+   "atk": 2.2,
+   "interval": 6.0,
+   "range": 8,
+   "element": "Shadow",
+   "amount": 2.5,
+   "per": 0.03,
+   "cap": 5.0,
+   "text": "Its pull drags enemies in reach back along the route, chills and hurts them."
+  },
+  {
+   "id": "star_spire",
+   "name": "Star Spire",
+   "unlock": 15000,
+   "cost": {
+    "stone": 9000,
+    "arcane_dust": 6000
+   },
+   "growth": 1.5,
+   "kind": "attack",
+   "atk": 11.0,
+   "interval": 3.6,
+   "range": 16,
+   "shot": "orb",
+   "splash": 3.2,
+   "element": "Light",
+   "policy": "strongest",
+   "limit": 1,
+   "text": "Legendary: a falling star for the strongest enemy and everyone beside it. One per lane."
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+"note": "Standing orders: a condition (when) with a value and an action (then) with a value. 'with' lists the conditions an action accepts.",
+"slot_waves": [45, 100, 200, 450, 1000, 3000, 10000, 40000],
+"rebirths": 3,
+"when": [
+{"id": "always", "name": "Always", "text": "Every wave. Put it last: orders above it come first."},
+{"id": "boss", "name": "On a boss wave", "text": "From the start of a boss wave to its end."},
+{"id": "rule", "name": "On a wave with a tactic", "text": "Warded, Spearhead and the other tactics from wave 120 on."},
+{"id": "fresh", "name": "On a wave not cleared yet", "text": "At the edge of this run, not while you gather on known waves."},
+{"id": "beaten", "name": "After defeats without a new best", "values": [1, 2, 3, 5, 8], "unit": "%d", "text": "Counts from your last new best wave."},
+{"id": "still", "name": "After minutes without a new best", "values": [3, 5, 10, 20, 45], "unit": "%d min", "text": "Real minutes, not battle time."},
+{"id": "gate", "name": "When the gate falls below", "values": [75, 50, 25], "unit": "%d%%", "text": "Share of the gate's health."},
+{"id": "foe", "name": "When a boss falls below", "values": [90, 50, 25, 10], "unit": "%d%%", "text": "Share of the boss's health."},
+{"id": "fallen", "name": "When fighters have fallen", "values": [1, 2, 3, 5], "unit": "%d", "text": "That many or more, until they return."},
+{"id": "crowd", "name": "When enemies crowd the road", "values": [6, 12, 20], "unit": "%d", "text": "That many or more at once."}
+],
+"then": [
+{"id": "skill", "name": "Use a commander ability", "with": ["always", "boss", "rule", "fresh", "gate", "foe", "fallen", "crowd"], "text": "As soon as it is ready."},
+{"id": "plan", "name": "Fight with the plan", "with": ["always", "boss", "rule", "fresh", "beaten", "still"], "text": "Your own plan returns when the order no longer holds."},
+{"id": "formation", "name": "Set up the formation", "with": ["always", "boss", "rule", "fresh", "beaten", "still"], "text": "One of your saved formations. The old one returns when the order no longer holds."},
+{"id": "speed", "name": "Play at speed", "with": ["always", "boss", "rule", "fresh", "beaten", "still"], "text": "Only speeds you own. Your own speed returns afterwards."},
+{"id": "back", "name": "Fall back by waves", "with": ["beaten", "still"], "values": [3, 5, 10, 20], "unit": "%d", "text": "Goes back, gathers on the way up and tries again. Acts again only after as many further defeats or minutes."},
+{"id": "rebirth", "name": "Begin a Rebirth", "with": ["beaten", "still"], "text": "Only when it makes everyone at least half as strong again. A backup is saved first."}
+]
+}

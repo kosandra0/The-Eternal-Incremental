@@ -1,0 +1,396 @@
+{
+ "version": 1,
+ "shops": [
+  {
+   "id": "contracts",
+   "name": "Contract Board",
+   "perks": [
+    {
+     "id": "SHP-C1",
+     "name": "Hazard pay",
+     "text": "More Coins from everything.",
+     "mods": {
+      "x:coin_gain": 0.1
+     },
+     "max": 20,
+     "cost": 3,
+     "growth": 1.35,
+     "currency": "contract_seals"
+    },
+    {
+     "id": "SHP-C2",
+     "name": "Proven tactics",
+     "text": "More damage for every fighter.",
+     "mods": {
+      "x:dmg:all": 0.08
+     },
+     "max": 25,
+     "cost": 4,
+     "growth": 1.35,
+     "currency": "contract_seals"
+    },
+    {
+     "id": "SHP-C3",
+     "name": "Thicker coats",
+     "text": "More health for every fighter.",
+     "mods": {
+      "x:hp:all": 0.08
+     },
+     "max": 25,
+     "cost": 4,
+     "growth": 1.35,
+     "currency": "contract_seals"
+    },
+    {
+     "id": "SHP-C4",
+     "name": "Return clause",
+     "text": "Bosses leave more echoes.",
+     "mods": {
+      "echo_gain": 0.1
+     },
+     "max": 10,
+     "cost": 6,
+     "growth": 1.5,
+     "currency": "contract_seals"
+    },
+    {
+     "id": "SHP-C5",
+     "name": "Supply line",
+     "text": "More materials from all sources.",
+     "mods": {
+      "material_gain": 0.08
+     },
+     "max": 15,
+     "cost": 5,
+     "growth": 1.4,
+     "currency": "contract_seals"
+    }
+   ]
+  },
+  {
+   "id": "rift",
+   "name": "Rift Attunement",
+   "perks": [
+    {
+     "id": "SHP-R1",
+     "name": "Lane specialists",
+     "text": "Fighters deal more damage in every lane.",
+     "mods": {
+      "x:lane_dmg": 0.1
+     },
+     "max": 40,
+     "cost": 5,
+     "growth": 1.28,
+     "currency": "rift_shards"
+    },
+    {
+     "id": "SHP-R2",
+     "name": "Resonant towers",
+     "text": "Structures deal more damage.",
+     "mods": {
+      "sdmg:all": 0.12
+     },
+     "max": 30,
+     "cost": 5,
+     "growth": 1.3,
+     "currency": "rift_shards"
+    },
+    {
+     "id": "SHP-R3",
+     "name": "Anchored gate",
+     "text": "The gate has more health.",
+     "mods": {
+      "x:gate_hp": 0.15
+     },
+     "max": 25,
+     "cost": 4,
+     "growth": 1.3,
+     "currency": "rift_shards"
+    },
+    {
+     "id": "SHP-R4",
+     "name": "Harmonic edge",
+     "text": "Elemental damage grows.",
+     "mods": {
+      "x:dmg:elemental": 0.1
+     },
+     "max": 30,
+     "cost": 6,
+     "growth": 1.3,
+     "currency": "rift_shards"
+    },
+    {
+     "id": "SHP-R5",
+     "name": "Second breath",
+     "text": "Abilities recharge faster.",
+     "mods": {
+      "cdr:all": 0.01
+     },
+     "max": 10,
+     "cost": 12,
+     "growth": 1.6,
+     "currency": "rift_shards"
+    }
+   ]
+  },
+  {
+   "id": "citadel",
+   "name": "The Hour Keeper",
+   "perks": [
+    {
+     "id": "SHP-H1",
+     "name": "Borrowed seconds",
+     "text": "Attacks come faster.",
+     "mods": {
+      "aspd:all": 0.02
+     },
+     "max": 20,
+     "cost": 6,
+     "growth": 1.35,
+     "currency": "chronal_marks"
+    },
+    {
+     "id": "SHP-H2",
+     "name": "Wound spring",
+     "text": "Abilities are stronger.",
+     "mods": {
+      "ability:all": 0.08
+     },
+     "max": 30,
+     "cost": 6,
+     "growth": 1.3,
+     "currency": "chronal_marks"
+    },
+    {
+     "id": "SHP-H3",
+     "name": "Long evening",
+     "text": "Offline earnings reach further.",
+     "mods": {
+      "offline_cap": 1.0
+     },
+     "max": 12,
+     "cost": 8,
+     "growth": 1.5,
+     "currency": "chronal_marks"
+    },
+    {
+     "id": "SHP-H4",
+     "name": "Minute hand",
+     "text": "Critical hits hurt more.",
+     "mods": {
+      "critdmg:all": 0.05
+     },
+     "max": 25,
+     "cost": 7,
+     "growth": 1.35,
+     "currency": "chronal_marks"
+    }
+   ]
+  },
+  {
+   "id": "celestial",
+   "name": "Observatory Table",
+   "perks": [
+    {
+     "id": "SHP-S1",
+     "name": "Fixed stars",
+     "text": "More damage for every fighter.",
+     "mods": {
+      "x:dmg:all": 0.12
+     },
+     "max": 60,
+     "cost": 8,
+     "growth": 1.22,
+     "currency": "star_charts"
+    },
+    {
+     "id": "SHP-S2",
+     "name": "Wandering stars",
+     "text": "Expeditions bring more.",
+     "mods": {
+      "expedition_reward": 0.08
+     },
+     "max": 20,
+     "cost": 8,
+     "growth": 1.35,
+     "currency": "star_charts"
+    },
+    {
+     "id": "SHP-S3",
+     "name": "Old light",
+     "text": "More Renewal Seeds.",
+     "mods": {
+      "seed_gain": 0.1
+     },
+     "max": 25,
+     "cost": 12,
+     "growth": 1.35,
+     "currency": "star_charts"
+    }
+   ]
+  },
+  {
+   "id": "gauntlet",
+   "name": "Eternal Ledger",
+   "perks": [
+    {
+     "id": "SHP-E1",
+     "name": "A line for strength",
+     "text": "Damage, without a last page.",
+     "mods": {
+      "x:dmg:all": 0.15
+     },
+     "max": 0,
+     "cost": 3,
+     "growth": 1.12,
+     "currency": "eternal_sigils"
+    },
+    {
+     "id": "SHP-E2",
+     "name": "A line for shelter",
+     "text": "Health, without a last page.",
+     "mods": {
+      "x:hp:all": 0.15
+     },
+     "max": 0,
+     "cost": 3,
+     "growth": 1.12,
+     "currency": "eternal_sigils"
+    },
+    {
+     "id": "SHP-E3",
+     "name": "A line for plenty",
+     "text": "Coins, without a last page.",
+     "mods": {
+      "x:coin_gain": 0.15
+     },
+     "max": 0,
+     "cost": 3,
+     "growth": 1.12,
+     "currency": "eternal_sigils"
+    }
+   ]
+  },
+  {
+   "id": "crucible",
+   "name": "Infinite Archive",
+   "perks": [
+    {
+     "id": "SHP-A1",
+     "name": "Folio of blades",
+     "text": "Damage multiplied again and again.",
+     "mods": {
+      "x:dmg:all": 0.25
+     },
+     "max": 0,
+     "cost": 4,
+     "growth": 1.1,
+     "currency": "crucible_embers"
+    },
+    {
+     "id": "SHP-A2",
+     "name": "Folio of walls",
+     "text": "Health multiplied again and again.",
+     "mods": {
+      "x:hp:all": 0.25
+     },
+     "max": 0,
+     "cost": 4,
+     "growth": 1.1,
+     "currency": "crucible_embers"
+    },
+    {
+     "id": "SHP-A3",
+     "name": "Folio of memory",
+     "text": "More of every renewal currency.",
+     "mods": {
+      "seed_gain": 0.1,
+      "sigil_gain": 0.05
+     },
+     "max": 0,
+     "cost": 10,
+     "growth": 1.15,
+     "currency": "crucible_embers"
+    }
+   ]
+  },
+  {
+   "id": "festival",
+   "name": "The Ribbon Stall",
+   "perks": [
+    {
+     "id": "SHP-F1",
+     "name": "Bunting",
+     "text": "Colour over the gate. Everybody stands straighter.",
+     "mods": {
+      "x:dmg:all": 0.06
+     },
+     "max": 20,
+     "cost": 5,
+     "growth": 1.3,
+     "currency": "festival_ribbons"
+    },
+    {
+     "id": "SHP-F2",
+     "name": "Fairground purse",
+     "text": "Deeper than it looks.",
+     "mods": {
+      "x:coin_gain": 0.08
+     },
+     "max": 20,
+     "cost": 4,
+     "growth": 1.3,
+     "currency": "festival_ribbons"
+    },
+    {
+     "id": "SHP-F3",
+     "name": "Warm soup",
+     "text": "From the pot that is never empty.",
+     "mods": {
+      "x:hp:all": 0.06
+     },
+     "max": 20,
+     "cost": 5,
+     "growth": 1.3,
+     "currency": "festival_ribbons"
+    },
+    {
+     "id": "SHP-F4",
+     "name": "Lucky charm",
+     "text": "Better gear turns up.",
+     "mods": {
+      "drop_rate": 0.05
+     },
+     "max": 10,
+     "cost": 8,
+     "growth": 1.4,
+     "currency": "festival_ribbons"
+    },
+    {
+     "id": "SHP-F5",
+     "name": "Night watch lamp",
+     "text": "The outpost works longer while you are away.",
+     "mods": {
+      "offline_eff": 0.02
+     },
+     "max": 10,
+     "cost": 10,
+     "growth": 1.4,
+     "currency": "festival_ribbons"
+    },
+    {
+     "id": "SHP-F6",
+     "name": "Story evening",
+     "text": "Fighters learn from each other.",
+     "mods": {
+      "mastery_gain": 0.05
+     },
+     "max": 10,
+     "cost": 8,
+     "growth": 1.4,
+     "currency": "festival_ribbons"
+    }
+   ]
+  }
+ ]
+}

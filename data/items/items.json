@@ -1,0 +1,460 @@
+{
+ "version": 1,
+ "slots": [
+  {
+   "id": "weapon",
+   "name": "Weapon"
+  },
+  {
+   "id": "armour",
+   "name": "Armour"
+  },
+  {
+   "id": "helmet",
+   "name": "Helmet"
+  },
+  {
+   "id": "gloves",
+   "name": "Gloves"
+  },
+  {
+   "id": "ring",
+   "name": "Ring"
+  },
+  {
+   "id": "amulet",
+   "name": "Amulet"
+  }
+ ],
+ "rarities": [
+  {
+   "id": 0,
+   "name": "Common",
+   "color": "#8d8172",
+   "mult": 1.0,
+   "affixes": 1,
+   "weight": 100,
+   "smithy": 1,
+   "salvage": 1,
+   "pips": 1
+  },
+  {
+   "id": 1,
+   "name": "Uncommon",
+   "color": "#5c8a4a",
+   "mult": 1.6,
+   "affixes": 1,
+   "weight": 45,
+   "smithy": 3,
+   "salvage": 2,
+   "pips": 2
+  },
+  {
+   "id": 2,
+   "name": "Rare",
+   "color": "#4f7fa8",
+   "mult": 2.5,
+   "affixes": 2,
+   "weight": 16,
+   "smithy": 8,
+   "salvage": 5,
+   "pips": 3
+  },
+  {
+   "id": 3,
+   "name": "Epic",
+   "color": "#8a5f9c",
+   "mult": 4.0,
+   "affixes": 3,
+   "weight": 5,
+   "smithy": 15,
+   "salvage": 12,
+   "pips": 4
+  },
+  {
+   "id": 4,
+   "name": "Legendary",
+   "color": "#c0862f",
+   "mult": 6.5,
+   "affixes": 4,
+   "weight": 1.2,
+   "smithy": 25,
+   "salvage": 30,
+   "pips": 5
+  }
+ ],
+ "bases": [
+  {
+   "slot": "weapon",
+   "names": [
+    "Trail Blade",
+    "Willow Bow",
+    "Rune Staff",
+    "Oak Hammer"
+   ],
+   "stat": "dmg",
+   "value": 0.12
+  },
+  {
+   "slot": "armour",
+   "names": [
+    "Padded Coat",
+    "Bark Mail",
+    "Traveller's Robe",
+    "Stone Cuirass"
+   ],
+   "stat": "hp",
+   "value": 0.14
+  },
+  {
+   "slot": "helmet",
+   "names": [
+    "Leather Cap",
+    "Bronze Helm",
+    "Leaf Circlet",
+    "Scout Hood"
+   ],
+   "stat": "hp",
+   "value": 0.1
+  },
+  {
+   "slot": "gloves",
+   "names": [
+    "Work Gloves",
+    "Archer's Bracers",
+    "Caster's Wraps",
+    "Iron Grips"
+   ],
+   "stat": "aspd",
+   "value": 0.03
+  },
+  {
+   "slot": "ring",
+   "names": [
+    "Copper Band",
+    "River Ring",
+    "Amber Loop",
+    "Signet"
+   ],
+   "stat": "crit",
+   "value": 0.02
+  },
+  {
+   "slot": "amulet",
+   "names": [
+    "Carved Charm",
+    "Glass Pendant",
+    "Bell Locket",
+    "Star Token"
+   ],
+   "stat": "ability",
+   "value": 0.08
+  }
+ ],
+ "affixes": [
+  {
+   "id": "dmg",
+   "name": "of Force",
+   "stat": "dmg",
+   "value": 0.06
+  },
+  {
+   "id": "hp",
+   "name": "of Vigour",
+   "stat": "hp",
+   "value": 0.07
+  },
+  {
+   "id": "crit",
+   "name": "of Precision",
+   "stat": "crit",
+   "value": 0.012
+  },
+  {
+   "id": "critdmg",
+   "name": "of Ruin",
+   "stat": "critdmg",
+   "value": 0.07
+  },
+  {
+   "id": "aspd",
+   "name": "of Haste",
+   "stat": "aspd",
+   "value": 0.02
+  },
+  {
+   "id": "armour",
+   "name": "of the Wall",
+   "stat": "armour",
+   "value": 4
+  },
+  {
+   "id": "boss",
+   "name": "of the Hunt",
+   "stat": "vs_boss",
+   "value": 0.05
+  },
+  {
+   "id": "ability",
+   "name": "of Focus",
+   "stat": "ability",
+   "value": 0.05
+  },
+  {
+   "id": "heal",
+   "name": "of Mending",
+   "stat": "heal",
+   "value": 0.08,
+   "families": [
+    "healer",
+    "bard"
+   ]
+  }
+ ],
+ "rank_mult": 0.12,
+ "max_rank": 50,
+ "rank_cost": 4,
+ "rank_growth": 1.22,
+ "craft": {
+  "iron": 14,
+  "stone": 10
+ },
+ "craft_growth": 1.045,
+ "inventory": 120,
+ "set_wave": 15000,
+ "set_rarity": 2,
+ "retune": {
+  "essence": 400,
+  "relic_fragments": 20
+ },
+ "sets": [
+  {
+   "id": "dawnwatch",
+   "name": "Dawnwatch",
+   "text": "First light, first strike.",
+   "color": "#d9a441",
+   "bonus": [
+    {
+     "n": 2,
+     "mods": {
+      "x:dmg": 0.5
+     }
+    },
+    {
+     "n": 4,
+     "mods": {
+      "crit": 0.1,
+      "critdmg": 0.4
+     }
+    },
+    {
+     "n": 6,
+     "mods": {
+      "x:dmg": 1.5,
+      "opener": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "bellfounder",
+   "name": "Bellfounder",
+   "text": "Cast to stand and to ring.",
+   "color": "#a8743c",
+   "bonus": [
+    {
+     "n": 2,
+     "mods": {
+      "x:hp": 0.8
+     }
+    },
+    {
+     "n": 4,
+     "mods": {
+      "guard": 0.08,
+      "x:hp": 0.5
+     }
+    },
+    {
+     "n": 6,
+     "mods": {
+      "x:hp": 2.0,
+      "armour": 60
+     }
+    }
+   ]
+  },
+  {
+   "id": "hollowbranch",
+   "name": "Hollow Branch",
+   "text": "Grown, not forged.",
+   "color": "#6f9a55",
+   "bonus": [
+    {
+     "n": 2,
+     "mods": {
+      "x:heal": 0.6
+     }
+    },
+    {
+     "n": 4,
+     "mods": {
+      "x:hp": 0.5,
+      "buff": 0.15
+     }
+    },
+    {
+     "n": 6,
+     "mods": {
+      "x:heal": 2.0,
+      "cdr": 0.08
+     }
+    }
+   ]
+  },
+  {
+   "id": "lanternkeeper",
+   "name": "Lantern Keeper",
+   "text": "Its glass still remembers the flame.",
+   "color": "#8a6fb5",
+   "bonus": [
+    {
+     "n": 2,
+     "mods": {
+      "ability": 0.4
+     }
+    },
+    {
+     "n": 4,
+     "mods": {
+      "cdr": 0.06,
+      "x:dmg": 0.4
+     }
+    },
+    {
+     "n": 6,
+     "mods": {
+      "x:dmg": 1.0,
+      "ability": 0.8,
+      "status_dur": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "millwheel",
+   "name": "Millwheel",
+   "text": "Never hurried, never still.",
+   "color": "#5b8fa3",
+   "bonus": [
+    {
+     "n": 2,
+     "mods": {
+      "aspd": 0.15
+     }
+    },
+    {
+     "n": 4,
+     "mods": {
+      "x:dmg": 0.6
+     }
+    },
+    {
+     "n": 6,
+     "mods": {
+      "aspd": 0.25,
+      "x:dmg": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "surveyor",
+   "name": "Surveyor",
+   "text": "Every distance has been walked.",
+   "color": "#4f8a7a",
+   "bonus": [
+    {
+     "n": 2,
+     "mods": {
+      "range": 0.08
+     }
+    },
+    {
+     "n": 4,
+     "mods": {
+      "pen": 0.15,
+      "x:dmg": 0.4
+     }
+    },
+    {
+     "n": 6,
+     "mods": {
+      "x:dmg": 1.2,
+      "pen": 0.15
+     }
+    }
+   ]
+  },
+  {
+   "id": "giantsbane",
+   "name": "Giantsbane",
+   "text": "Made for things that cast long shadows.",
+   "color": "#a34f45",
+   "bonus": [
+    {
+     "n": 2,
+     "mods": {
+      "vs_boss": 0.5
+     }
+    },
+    {
+     "n": 4,
+     "mods": {
+      "finisher": 0.4,
+      "x:dmg": 0.3
+     }
+    },
+    {
+     "n": 6,
+     "mods": {
+      "vs_boss": 2.0,
+      "x:dmg": 0.8
+     }
+    }
+   ]
+  },
+  {
+   "id": "longhouse",
+   "name": "Longhouse",
+   "text": "Nobody eats alone.",
+   "color": "#7d6a8f",
+   "bonus": [
+    {
+     "n": 2,
+     "mods": {
+      "device": 0.5,
+      "summon": 0.5,
+      "companion": 0.5
+     }
+    },
+    {
+     "n": 4,
+     "mods": {
+      "x:dmg": 0.5,
+      "x:hp": 0.5
+     }
+    },
+    {
+     "n": 6,
+     "mods": {
+      "device": 1.5,
+      "summon": 1.5,
+      "companion": 1.5,
+      "x:dmg": 0.8
+     }
+    }
+   ]
+  }
+ ]
+}

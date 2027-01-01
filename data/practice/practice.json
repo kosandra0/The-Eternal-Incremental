@@ -1,0 +1,434 @@
+{
+ "version": 1,
+ "note": "Practice games and the test book, see scripts/save/practice_games.gd. 'gift' was added to the played save by tests/make_practice.gd.",
+ "games": [
+  {
+   "id": "first",
+   "name": "The first evening",
+   "wave": 1,
+   "text": "A fresh start with Mossguard alone on the road. The same beginning as in the real game."
+  },
+  {
+   "id": "valley",
+   "name": "Before the fourth bell",
+   "wave": 40,
+   "file": "valley.json",
+   "gift": {
+    "festival_ribbons": 40,
+    "coins": 12000,
+    "timber": 300,
+    "stone": 300,
+    "iron": 100
+   },
+   "text": "Two lanes, a small company and a few towers. The boss of wave 40 comes next, and the first Rebirth is close."
+  },
+  {
+   "id": "three",
+   "name": "Three lanes",
+   "wave": 80,
+   "file": "three.json",
+   "gift": {
+    "gems": 500,
+    "timber": 400,
+    "stone": 400,
+    "iron": 200
+   },
+   "text": "The third lane is open and the sky has its own will. Good for plans, gear, visitors and expeditions."
+  },
+  {
+   "id": "contracts",
+   "name": "Road captain",
+   "wave": 155,
+   "file": "contracts.json",
+   "gift": {
+    "gems": 6000,
+    "festival_ribbons": 200
+   },
+   "text": "Once reborn, with contracts on the board, standing orders to give, and enough gems for several expansions."
+  },
+  {
+   "id": "far",
+   "name": "The far regions",
+   "wave": 418,
+   "file": "far.json",
+   "gift": {
+    "gems": 6000
+   },
+   "text": "Three times reborn, with relics, master crafts on the towers and a large company."
+  },
+  {
+   "id": "vaults",
+   "name": "Old vaults",
+   "wave": 2716,
+   "file": "vaults.json",
+   "gift": {
+    "gems": 30000
+   },
+   "text": "Far beyond the tenth realm: Relic Delves, Rift Defense, high speeds and very large numbers."
+  }
+ ],
+ "tests": [
+  {
+   "id": "title",
+   "name": "Title page and sound",
+   "game": "",
+   "page": "",
+   "minutes": 2,
+   "steps": [
+    "Save and return to the title from the Menu, and wait a few seconds.",
+    "Listen to the music, press Settings, open Audio and move the sliders.",
+    "Press Update log, then close it with Esc."
+   ],
+   "expect": "the music plays without cracks, each slider changes its own sound, and the pages open and close cleanly."
+  },
+  {
+   "id": "lessons",
+   "name": "The first lessons",
+   "game": "first",
+   "page": "",
+   "minutes": 10,
+   "steps": [
+    "Follow the goal card on the left, from Hold the road to Ring the first bell.",
+    "Hire Pinewatch Archer, buy levels and press Next wave yourself."
+   ],
+   "expect": "every lesson ticks itself off, and you always know what to do next."
+  },
+  {
+   "id": "camera",
+   "name": "Camera",
+   "game": "first",
+   "page": "",
+   "minutes": 2,
+   "steps": [
+    "Drag the battlefield with the mouse, and move it with W, A, S and D.",
+    "Turn the mouse wheel, then press Home."
+   ],
+   "expect": "the view glides, never leaves the road, and Home brings it back."
+  },
+  {
+   "id": "hide",
+   "name": "Hide the interface",
+   "game": "first",
+   "page": "",
+   "minutes": 1,
+   "steps": [
+    "Press the eye at the top right, or the key H.",
+    "Press the small eye, or H again."
+   ],
+   "expect": "only the village stays on the screen, and everything comes back as it was."
+  },
+  {
+   "id": "speed",
+   "name": "Pause and speed",
+   "game": "valley",
+   "page": "",
+   "minutes": 2,
+   "steps": [
+    "Press Space twice.",
+    "Press the speed button in the bottom bar and choose another speed. Buy one if it can be bought."
+   ],
+   "expect": "the battle stops and goes on, and a bought speed stays bought."
+  },
+  {
+   "id": "boss",
+   "name": "A boss fight",
+   "game": "valley",
+   "page": "",
+   "minutes": 4,
+   "steps": [
+    "Press Next wave until the boss of wave 40 arrives.",
+    "Use the three commander skills with Q, E and R."
+   ],
+   "expect": "the boss has its own bar, a circle warns of the big hit, and a report opens after the victory."
+  },
+  {
+   "id": "window",
+   "name": "Window and title bar",
+   "game": "",
+   "page": "settings",
+   "minutes": 2,
+   "steps": [
+    "Open Settings, Graphics, and set Window mode to Windowed.",
+    "Drag the window by its title bar, double-click the bar, make it smaller and larger."
+   ],
+   "expect": "the title bar wears the colours of the theme, and nothing is cut off."
+  },
+  {
+   "id": "fighters",
+   "name": "Levels and hiring",
+   "game": "valley",
+   "page": "fighters",
+   "minutes": 4,
+   "steps": [
+    "Open Army, Fighters, and choose a fighter.",
+    "Buy one level, then the largest amount offered. Look at the abilities.",
+    "Go to Open and recruit somebody."
+   ],
+   "expect": "the price is right, the strength rises at once, and the new fighter appears under Mine."
+  },
+  {
+   "id": "formation",
+   "name": "Formation",
+   "game": "valley",
+   "page": "formation",
+   "minutes": 3,
+   "steps": [
+    "Drag a fighter to another place.",
+    "Press Arrange this lane, then save the formation at the bottom of the page."
+   ],
+   "expect": "the figure on the battlefield moves too, and the saved formation can be chosen again."
+  },
+  {
+   "id": "upgrades",
+   "name": "Upgrades",
+   "game": "valley",
+   "page": "upgrades",
+   "minutes": 3,
+   "steps": [
+    "Open Growth, Upgrades, and buy a few.",
+    "Point at one and read its explanation."
+   ],
+   "expect": "Coins go down, the rank goes up, and the explanation tells you what you get."
+  },
+  {
+   "id": "build",
+   "name": "Towers",
+   "game": "valley",
+   "page": "buildings",
+   "minutes": 4,
+   "steps": [
+    "Open Growth, Buildings, and raise a tower.",
+    "Dismantle one and build another kind in its place."
+   ],
+   "expect": "the tower on the road changes, shoots, and the returned materials match the text."
+  },
+  {
+   "id": "gear",
+   "name": "Gear",
+   "game": "three",
+   "page": "items",
+   "minutes": 3,
+   "steps": [
+    "Open Army, Gear, and choose a piece.",
+    "On the page of a fighter press Equip the best free gear."
+   ],
+   "expect": "the numbers of the fighter change, and no piece is worn twice."
+  },
+  {
+   "id": "plans",
+   "name": "Battle plans",
+   "game": "three",
+   "page": "plans",
+   "minutes": 3,
+   "steps": [
+    "Open Battle, Plans, and choose a plan.",
+    "Watch one wave, then choose another."
+   ],
+   "expect": "the plan counts from the next wave, and you understand what it gives up."
+  },
+  {
+   "id": "orders",
+   "name": "Standing orders",
+   "game": "contracts",
+   "page": "orders",
+   "minutes": 4,
+   "steps": [
+    "Open Battle, Orders, and add an order.",
+    "Switch on Auto and let some waves pass."
+   ],
+   "expect": "the order acts on its own, and the page shows what it has chosen."
+  },
+  {
+   "id": "lanes",
+   "name": "Three lanes",
+   "game": "three",
+   "page": "lanes",
+   "minutes": 3,
+   "steps": [
+    "Open Battle, Lanes, and work on another lane with Z, X and C.",
+    "Press Arrange every lane on the Formation page."
+   ],
+   "expect": "each lane keeps its own fighters, and no lane stands empty without a warning."
+  },
+  {
+   "id": "visitors",
+   "name": "Visitors",
+   "game": "three",
+   "page": "wayside",
+   "minutes": 3,
+   "steps": [
+    "Play until somebody stands at the gate, or open World, Visitors.",
+    "Choose one of the offers."
+   ],
+   "expect": "the battle goes on meanwhile, and the bonus is listed with its end."
+  },
+  {
+   "id": "event",
+   "name": "Event of the week",
+   "game": "valley",
+   "page": "events",
+   "minutes": 5,
+   "steps": [
+    "Open World, Events, and press Take part.",
+    "Fight the event battle once.",
+    "Look at Calendar and at Ribbon Stall."
+   ],
+   "expect": "the goals count up, you get ribbons, and the calendar shows what comes next."
+  },
+  {
+   "id": "trips",
+   "name": "Expeditions",
+   "game": "three",
+   "page": "expeditions",
+   "minutes": 5,
+   "steps": [
+    "Build the Expedition Gate in the Outpost if it is missing.",
+    "Open World, Expeditions, choose a team and send it."
+   ],
+   "expect": "the team is away, the time runs down, and a question from the road can be answered."
+  },
+  {
+   "id": "modes",
+   "name": "Side modes",
+   "game": "contracts",
+   "page": "modes",
+   "minutes": 6,
+   "steps": [
+    "Open World, Modes, and enter Training Arena.",
+    "Leave it, then play Survival or Boss Rush."
+   ],
+   "expect": "you come back to the same wave of the main road, and the reward arrives."
+  },
+  {
+   "id": "sky",
+   "name": "Weather",
+   "game": "three",
+   "page": "",
+   "minutes": 4,
+   "steps": [
+    "Press Next wave until the sky changes.",
+    "Point at the line under the wave number."
+   ],
+   "expect": "rain, snow or another weather is seen, and its rule is explained."
+  },
+  {
+   "id": "themes",
+   "name": "Themes and buttons",
+   "game": "contracts",
+   "page": "themes",
+   "minutes": 3,
+   "steps": [
+    "Open System, Themes, and use three different themes, a dark one too.",
+    "Choose another shape under Buttons."
+   ],
+   "expect": "every text stays easy to read, and the title bar changes as well."
+  },
+  {
+   "id": "pack",
+   "name": "An expansion",
+   "game": "contracts",
+   "page": "packs",
+   "minutes": 5,
+   "steps": [
+    "Open System, Expansions, and unlock one with gems.",
+    "Under Themes use its theme, scenery and music."
+   ],
+   "expect": "the gems are paid once, the road looks different, and the new music plays."
+  },
+  {
+   "id": "tale",
+   "name": "A tale",
+   "game": "contracts",
+   "page": "packs",
+   "minutes": 5,
+   "steps": [
+    "Open the expansion you unlocked and begin the first chapter of its tale.",
+    "Win or lose it."
+   ],
+   "expect": "the rule of the chapter is explained, and after a victory the next chapter opens."
+  },
+  {
+   "id": "rebirth",
+   "name": "Rebirth",
+   "game": "contracts",
+   "page": "prestige",
+   "minutes": 5,
+   "steps": [
+    "Open Progress, Renewal, and read what you keep and what you lose.",
+    "Begin the Rebirth, then spend your seeds."
+   ],
+   "expect": "you are asked first, the kept things are really kept, and the road goes much faster than before."
+  },
+  {
+   "id": "stats",
+   "name": "Statistics",
+   "game": "contracts",
+   "page": "statistics",
+   "minutes": 4,
+   "steps": [
+    "Open Progress, Statistics, and look at every tab.",
+    "Choose your own figures, and export the table."
+   ],
+   "expect": "the numbers make sense to you, and nothing overlaps."
+  },
+  {
+   "id": "profile",
+   "name": "Profile",
+   "game": "contracts",
+   "page": "profile",
+   "minutes": 2,
+   "steps": [
+    "Open Progress, Profile, and change the name, the face and the title."
+   ],
+   "expect": "the changes are there after you close and open the page."
+  },
+  {
+   "id": "relics",
+   "name": "Relics",
+   "game": "far",
+   "page": "items",
+   "minutes": 3,
+   "steps": [
+    "Open Army, Gear, then Relics, and take one off.",
+    "Wear another one and read what the page says."
+   ],
+   "expect": "each relic says what it helps and what it hurts, and only the allowed number can be worn."
+  },
+  {
+   "id": "far",
+   "name": "Far along the road",
+   "game": "far",
+   "page": "",
+   "minutes": 5,
+   "steps": [
+    "Let the battle run at the highest speed for five minutes with Auto on.",
+    "Meanwhile open Growth, Buildings, and give a tower the other craft."
+   ],
+   "expect": "the picture stays smooth, the large numbers are readable, and the craft is the new one."
+  },
+  {
+   "id": "delve",
+   "name": "Old vaults and crowds",
+   "game": "vaults",
+   "page": "modes",
+   "minutes": 6,
+   "steps": [
+    "Open World, Modes, and enter Relic Delves.",
+    "Choose a few doors, then return to the main road at a high speed."
+   ],
+   "expect": "every door says what waits behind it, and the crowded battle does not stutter."
+  },
+  {
+   "id": "away",
+   "name": "Coming back",
+   "game": "valley",
+   "page": "practice",
+   "minutes": 8,
+   "steps": [
+    "Close the game with the X of the window and wait at least five minutes.",
+    "Start it again, open Practice and tests, and press Go on for the same practice game."
+   ],
+   "expect": "a report greets you with what was earned meanwhile, and your real game still waits behind Continue."
+  }
+ ]
+}

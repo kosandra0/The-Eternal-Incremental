@@ -1,0 +1,721 @@
+{
+ "version": 1,
+ "achievements": [
+  {
+   "id": "ACH-COM-001",
+   "name": "First Contact",
+   "text": "Defeat the first enemy.",
+   "stat": "kills",
+   "target": 1,
+   "reward": {
+    "coins": 25
+   },
+   "category": "combat"
+  },
+  {
+   "id": "ACH-COM-002",
+   "name": "Clear the Lane",
+   "text": "Complete the first wave.",
+   "stat": "waves",
+   "target": 1,
+   "reward": {
+    "training_manuals": 1
+   },
+   "category": "waves"
+  },
+  {
+   "id": "ACH-COM-003",
+   "name": "Measured Force",
+   "text": "Deal 1 million total damage.",
+   "stat": "damage",
+   "target": 1000000.0,
+   "reward": {
+    "gems": 10,
+    "title": "Measured"
+   },
+   "category": "combat"
+  },
+  {
+   "id": "ACH-COM-004",
+   "name": "Critical Moment",
+   "text": "Land the first critical hit.",
+   "stat": "crits",
+   "target": 1,
+   "reward": {
+    "coins": 40
+   },
+   "category": "combat"
+  },
+  {
+   "id": "ACH-COM-005",
+   "name": "Boss Breaker",
+   "text": "Defeat the first boss.",
+   "stat": "bosses",
+   "target": 1,
+   "reward": {
+    "boss_sigils": 1
+   },
+   "category": "bosses"
+  },
+  {
+   "id": "ACH-COM-006",
+   "name": "Steady Hands",
+   "text": "Defeat 1,000 enemies.",
+   "stat": "kills",
+   "target": 1000,
+   "reward": {
+    "gems": 10
+   },
+   "category": "combat"
+  },
+  {
+   "id": "ACH-COM-007",
+   "name": "The Long Road",
+   "text": "Defeat 25,000 enemies.",
+   "stat": "kills",
+   "target": 25000,
+   "reward": {
+    "gems": 25,
+    "title": "Roadkeeper"
+   },
+   "category": "combat"
+  },
+  {
+   "id": "ACH-COM-008",
+   "name": "Trophy Wall",
+   "text": "Defeat 25 bosses.",
+   "stat": "bosses",
+   "target": 25,
+   "reward": {
+    "boss_sigils": 5
+   },
+   "category": "bosses"
+  },
+  {
+   "id": "ACH-COM-009",
+   "name": "Every Crown",
+   "text": "Defeat all 12 different bosses.",
+   "stat": "unique_bosses",
+   "target": 12,
+   "reward": {
+    "gems": 100,
+    "title": "Kingbreaker"
+   },
+   "category": "bosses"
+  },
+  {
+   "id": "ACH-WAV-001",
+   "name": "Out of the Meadow",
+   "text": "Reach wave 21.",
+   "stat": "best_wave",
+   "target": 21,
+   "reward": {
+    "gems": 15
+   },
+   "category": "waves"
+  },
+  {
+   "id": "ACH-WAV-002",
+   "name": "Halfway to Somewhere",
+   "text": "Reach wave 50.",
+   "stat": "best_wave",
+   "target": 50,
+   "reward": {
+    "gems": 20
+   },
+   "category": "waves"
+  },
+  {
+   "id": "ACH-WAV-003",
+   "name": "Three Figures",
+   "text": "Reach wave 100.",
+   "stat": "best_wave",
+   "target": 100,
+   "reward": {
+    "gems": 40,
+    "title": "Centurion"
+   },
+   "category": "waves"
+  },
+  {
+   "id": "ACH-WAV-004",
+   "name": "The Quiet Beyond",
+   "text": "Reach wave 200.",
+   "stat": "best_wave",
+   "target": 200,
+   "reward": {
+    "gems": 80,
+    "title": "Wayfarer"
+   },
+   "category": "waves"
+  },
+  {
+   "id": "ACH-FTR-001",
+   "name": "A Growing Roster",
+   "text": "Recruit five fighters.",
+   "stat": "fighters",
+   "target": 5,
+   "reward": {
+    "gems": 10,
+    "title": "Captain"
+   },
+   "category": "fighters"
+  },
+  {
+   "id": "ACH-FTR-002",
+   "name": "First Evolution",
+   "text": "Evolve a fighter.",
+   "stat": "evolutions",
+   "target": 1,
+   "reward": {
+    "training_manuals": 2
+   },
+   "category": "fighters"
+  },
+  {
+   "id": "ACH-FTR-003",
+   "name": "Dedicated Training",
+   "text": "Reach mastery level 10 with any fighter.",
+   "stat": "best_mastery",
+   "target": 10,
+   "reward": {
+    "fighter_xp": 500
+   },
+   "category": "fighters"
+  },
+  {
+   "id": "ACH-FTR-004",
+   "name": "Full House",
+   "text": "Recruit every fighter.",
+   "stat": "fighters",
+   "target": 24,
+   "reward": {
+    "gems": 100,
+    "title": "Marshal"
+   },
+   "category": "fighters"
+  },
+  {
+   "id": "ACH-ECO-001",
+   "name": "A Healthy Purse",
+   "text": "Earn 100,000 coins in total.",
+   "stat": "coins",
+   "target": 100000.0,
+   "reward": {
+    "gems": 10
+   },
+   "category": "economy"
+  },
+  {
+   "id": "ACH-ECO-002",
+   "name": "Careful Spending",
+   "text": "Let auto-buy respect a coin reserve.",
+   "stat": "reserve_buy",
+   "target": 1,
+   "reward": {
+    "gems": 5,
+    "title": "Frugal"
+   },
+   "category": "economy"
+  },
+  {
+   "id": "ACH-ECO-003",
+   "name": "Suffix Collector",
+   "text": "Earn 1 quadrillion coins in total.",
+   "stat": "coins",
+   "target": 1000000000000000.0,
+   "reward": {
+    "gems": 30
+   },
+   "category": "economy"
+  },
+  {
+   "id": "ACH-RES-001",
+   "name": "Curious Mind",
+   "text": "Complete 5 research levels.",
+   "stat": "research",
+   "target": 5,
+   "reward": {
+    "arcane_dust": 20
+   },
+   "category": "research"
+  },
+  {
+   "id": "ACH-RES-002",
+   "name": "Well Read",
+   "text": "Complete 60 research levels.",
+   "stat": "research",
+   "target": 60,
+   "reward": {
+    "gems": 40,
+    "title": "Scholar"
+   },
+   "category": "research"
+  },
+  {
+   "id": "ACH-CRA-001",
+   "name": "First Spark",
+   "text": "Craft an item.",
+   "stat": "crafted",
+   "target": 1,
+   "reward": {
+    "iron": 20
+   },
+   "category": "crafting"
+  },
+  {
+   "id": "ACH-CRA-002",
+   "name": "Fine Work",
+   "text": "Own an Epic item.",
+   "stat": "best_rarity",
+   "target": 3,
+   "reward": {
+    "essence": 25
+   },
+   "category": "crafting"
+  },
+  {
+   "id": "ACH-MOD-001",
+   "name": "Into the Unknown",
+   "text": "Complete an expedition.",
+   "stat": "expeditions",
+   "target": 1,
+   "reward": {
+    "timber": 40,
+    "stone": 40
+   },
+   "category": "expeditions"
+  },
+  {
+   "id": "ACH-EXP-001",
+   "name": "Good Advice",
+   "text": "Decide 25 encounters on expeditions.",
+   "stat": "journey_events",
+   "target": 25,
+   "reward": {
+    "gems": 20
+   },
+   "category": "expeditions"
+  },
+  {
+   "id": "ACH-EXP-002",
+   "name": "Lucky or Clever",
+   "text": "Bring 50 risky decisions to a good end.",
+   "stat": "journey_wins",
+   "target": 50,
+   "reward": {
+    "gems": 40,
+    "title": "Pathfinder"
+   },
+   "category": "expeditions"
+  },
+  {
+   "id": "ACH-EXP-003",
+   "name": "Seasoned Travellers",
+   "text": "Complete 100 expeditions.",
+   "stat": "expeditions",
+   "target": 100,
+   "reward": {
+    "gems": 40,
+    "relic_fragments": 60
+   },
+   "category": "expeditions"
+  },
+  {
+   "id": "ACH-EXP-004",
+   "name": "A Shelf of One's Own",
+   "text": "Bring home 6 different finds.",
+   "stat": "finds",
+   "target": 6,
+   "reward": {
+    "gems": 30
+   },
+   "category": "expeditions"
+  },
+  {
+   "id": "ACH-EXP-005",
+   "name": "The Full Cabinet",
+   "text": "Bring home all 36 finds.",
+   "stat": "finds",
+   "target": 36,
+   "reward": {
+    "gems": 200,
+    "title": "Curator"
+   },
+   "category": "expeditions"
+  },
+  {
+   "id": "ACH-EXP-006",
+   "name": "No Blank Spots",
+   "text": "Chart one region completely.",
+   "stat": "best_chart",
+   "target": 5,
+   "reward": {
+    "gems": 60,
+    "title": "Cartographer"
+   },
+   "category": "expeditions"
+  },
+  {
+   "id": "ACH-MOD-002",
+   "name": "Deep Delve",
+   "text": "Mine 1,000 materials.",
+   "stat": "mined",
+   "target": 1000,
+   "reward": {
+    "iron": 40,
+    "title": "Delver"
+   },
+   "category": "modes"
+  },
+  {
+   "id": "ACH-MOD-003",
+   "name": "Endless Curiosity",
+   "text": "Reach wave 15 in Endless.",
+   "stat": "endless_best",
+   "target": 15,
+   "reward": {
+    "endless_tokens": 5
+   },
+   "category": "modes"
+  },
+  {
+   "id": "ACH-MOD-004",
+   "name": "Rule Follower",
+   "text": "Clear 3 different challenges.",
+   "stat": "challenges",
+   "target": 3,
+   "reward": {
+    "challenge_tokens": 3
+   },
+   "category": "modes"
+  },
+  {
+   "id": "ACH-PRS-001",
+   "name": "A New Beginning",
+   "text": "Perform the first Rebirth.",
+   "stat": "rebirths",
+   "target": 1,
+   "reward": {
+    "renewal_seeds": 5
+   },
+   "category": "prestige"
+  },
+  {
+   "id": "ACH-PRS-002",
+   "name": "Ancient Resolve",
+   "text": "Perform the first Ascension.",
+   "stat": "ascensions",
+   "target": 1,
+   "reward": {
+    "ancient_sigils": 1
+   },
+   "category": "prestige"
+  },
+  {
+   "id": "ACH-PRS-003",
+   "name": "Beyond the Known",
+   "text": "Perform the first Transcendence.",
+   "stat": "transcendences",
+   "target": 1,
+   "reward": {
+    "gems": 200,
+    "title": "Eternal"
+   },
+   "category": "prestige"
+  },
+  {
+   "id": "ACH-ACC-001",
+   "name": "Prepared Commander",
+   "text": "Save a custom formation.",
+   "stat": "presets_saved",
+   "target": 1,
+   "reward": {
+    "gems": 5
+   },
+   "category": "exploration"
+  },
+  {
+   "id": "ACH-ACC-002",
+   "name": "Well Documented",
+   "text": "Discover 20 codex entries.",
+   "stat": "codex",
+   "target": 20,
+   "reward": {
+    "gems": 15,
+    "title": "Naturalist"
+   },
+   "category": "exploration"
+  },
+  {
+   "id": "ACH-ACC-003",
+   "name": "A Familiar Place",
+   "text": "Raise any headquarters building to level 5.",
+   "stat": "best_hq",
+   "target": 5,
+   "reward": {
+    "timber": 60
+   },
+   "category": "exploration"
+  },
+  {
+   "id": "ACH-ACC-004",
+   "name": "A Quiet Return",
+   "text": "Claim an offline report.",
+   "stat": "offline_claims",
+   "target": 1,
+   "reward": {
+    "arcane_dust": 10
+   },
+   "category": "automation"
+  },
+  {
+   "id": "ACH-AUT-001",
+   "name": "Delegation",
+   "text": "Let automation buy 100 upgrades.",
+   "stat": "auto_buys",
+   "target": 100,
+   "reward": {
+    "gems": 10
+   },
+   "category": "automation"
+  },
+  {
+   "id": "ACH-AUT-002",
+   "name": "As You Command",
+   "text": "Let standing orders act 50 times.",
+   "stat": "orders",
+   "target": 50,
+   "reward": {
+    "gems": 15
+   },
+   "category": "automation"
+  },
+  {
+   "id": "ACH-PLN-001",
+   "name": "A Plan at Last",
+   "text": "Raise a battle plan to rank II.",
+   "stat": "best_plan",
+   "target": 2,
+   "reward": {
+    "gems": 15
+   },
+   "category": "combat"
+  },
+  {
+   "id": "ACH-PLN-002",
+   "name": "By the Book",
+   "text": "Raise a battle plan to rank IV.",
+   "stat": "best_plan",
+   "target": 4,
+   "reward": {
+    "gems": 40
+   },
+   "category": "combat"
+  },
+  {
+   "id": "ACH-WAY-001",
+   "name": "Open Gate",
+   "text": "Meet six different visitors.",
+   "stat": "people_met",
+   "target": 6,
+   "reward": {
+    "gems": 15
+   },
+   "category": "exploration"
+  },
+  {
+   "id": "ACH-WAY-002",
+   "name": "Everybody Knows You",
+   "text": "Meet all twelve visitors.",
+   "stat": "people_met",
+   "target": 12,
+   "reward": {
+    "gems": 40
+   },
+   "category": "exploration"
+  },
+  {
+   "id": "ACH-SKY-001",
+   "name": "Any Weather",
+   "text": "Hold five different skies to the end.",
+   "stat": "skies_held",
+   "target": 5,
+   "reward": {
+    "gems": 20
+   },
+   "category": "waves"
+  },
+  {
+   "id": "ACH-SKY-002",
+   "name": "Weatherproof",
+   "text": "Hold all ten skies to the end.",
+   "stat": "skies_held",
+   "target": 10,
+   "reward": {
+    "gems": 50
+   },
+   "category": "waves"
+  },
+  {
+   "id": "ACH-REL-001",
+   "name": "Old Friends",
+   "text": "Wake three relic bonds.",
+   "stat": "relic_bonds",
+   "target": 3,
+   "reward": {
+    "gems": 25
+   },
+   "category": "crafting"
+  },
+  {
+   "id": "ACH-REL-002",
+   "name": "The Whole Shelf",
+   "text": "Wake all twelve relic bonds.",
+   "stat": "relic_bonds",
+   "target": 12,
+   "reward": {
+    "gems": 80
+   },
+   "category": "crafting"
+  },
+  {
+   "id": "ACH-BST-001",
+   "name": "First Notes",
+   "text": "Learn 10 field notes.",
+   "stat": "field_notes",
+   "target": 10,
+   "reward": {
+    "gems": 20
+   },
+   "category": "bestiary"
+  },
+  {
+   "id": "ACH-BST-002",
+   "name": "Margin Writer",
+   "text": "Learn 60 field notes.",
+   "stat": "field_notes",
+   "target": 60,
+   "reward": {
+    "gems": 60,
+    "title": "Margin Writer"
+   },
+   "category": "bestiary"
+  },
+  {
+   "id": "ACH-BST-003",
+   "name": "By Their Titles",
+   "text": "Defeat 100 titled elites.",
+   "stat": "titled",
+   "target": 100,
+   "reward": {
+    "gems": 40,
+    "relic_fragments": 40
+   },
+   "category": "bestiary"
+  },
+  {
+   "id": "ACH-BST-004",
+   "name": "The Whole Book",
+   "text": "Learn 150 field notes.",
+   "stat": "field_notes",
+   "target": 150,
+   "reward": {
+    "gems": 120,
+    "title": "Keeper of the Book"
+   },
+   "category": "bestiary"
+  },
+  {
+   "id": "ACH-EVT-001",
+   "name": "Among Friends",
+   "text": "Take part in an event.",
+   "stat": "festivals_joined",
+   "target": 1,
+   "reward": {
+    "gems": 15
+   },
+   "category": "exploration"
+  },
+  {
+   "id": "ACH-EVT-002",
+   "name": "Keepsake",
+   "text": "Finish every goal of an event.",
+   "stat": "keepsakes",
+   "target": 1,
+   "reward": {
+    "gems": 30
+   },
+   "category": "exploration"
+  },
+  {
+   "id": "ACH-EVT-003",
+   "name": "The Whole Calendar",
+   "text": "Own the keepsakes of all eight events.",
+   "stat": "keepsakes",
+   "target": 8,
+   "reward": {
+    "gems": 150,
+    "title": "Guest of Honour"
+   },
+   "category": "exploration"
+  },
+  {
+   "id": "ACH-EVT-004",
+   "name": "Always There",
+   "text": "Win 25 event battles.",
+   "stat": "festival_battles",
+   "target": 25,
+   "reward": {
+    "gems": 60
+   },
+   "category": "exploration"
+  },
+  {
+   "id": "ACH-PCK-001",
+   "name": "New Horizons",
+   "text": "Unlock an expansion.",
+   "stat": "packs",
+   "target": 1,
+   "reward": {
+    "arcane_dust": 100
+   },
+   "category": "exploration"
+  },
+  {
+   "id": "ACH-PCK-002",
+   "name": "The Whole Shelf",
+   "text": "Unlock all six expansions.",
+   "stat": "packs",
+   "target": 6,
+   "reward": {
+    "gems": 500,
+    "title": "Worldwalker"
+   },
+   "category": "exploration"
+  },
+  {
+   "id": "ACH-PCK-003",
+   "name": "Tell Me Another",
+   "text": "Win five chapters of the tales.",
+   "stat": "tales",
+   "target": 5,
+   "reward": {
+    "gems": 80
+   },
+   "category": "exploration"
+  },
+  {
+   "id": "ACH-PCK-004",
+   "name": "Every Last Page",
+   "text": "Win all thirty chapters of the tales.",
+   "stat": "tales",
+   "target": 30,
+   "reward": {
+    "gems": 400,
+    "title": "Storykeeper"
+   },
+   "category": "exploration"
+  }
+ ]
+}

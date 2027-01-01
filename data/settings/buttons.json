@@ -1,0 +1,53 @@
+{
+ "version": 1,
+ "note": "Button styles. radius: four corners from the top left; detail 1 cuts them; bottom: thickness of the lower edge; drop: soft shadow; glow, skew and step as they sound.",
+ "buttons": [
+  {
+   "id": "classic",
+   "name": "Classic",
+   "text": "Painted wood with a firm lower edge.",
+   "unlock": {},
+   "radius": [
+    9,
+    9,
+    9,
+    9
+   ],
+   "border": 2,
+   "bottom": 4
+  },
+  {
+   "id": "soft",
+   "name": "Soft",
+   "text": "No rim, a gentle shadow.",
+   "unlock": {
+    "wave": 25
+   },
+   "radius": [
+    13,
+    13,
+    13,
+    13
+   ],
+   "border": 0,
+   "bottom": 0,
+   "drop": 4
+  },
+  {
+   "id": "line",
+   "name": "Fine Line",
+   "text": "One thin line all round, nothing more.",
+   "unlock": {
+    "wave": 75
+   },
+   "radius": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "border": 1,
+   "bottom": 1
+  }
+ ]
+}

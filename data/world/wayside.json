@@ -1,0 +1,67 @@
+{
+ "version": 1,
+ "note": "People met along the road. 'every' waves at least between two of them, or 'share' of the record when that is more. A bond lasts 'dur' times that distance. 'safe' marks the choice of the automation.",
+ "first": 25, "every": 14, "share": 0.05,
+ "people": [
+  {"id": "tinker", "name": "The Tinker's Cart", "look": {"build": "small", "skin": 1, "pal": ["#7a5a8c", "#c98a3d", "#f0c860", "#b8c0c4", "#6b4630", "#ffd98a"], "outfit": "apron", "legs": "baggy", "leg_col": "#4d4458", "boots": "boots", "hat": "goggles", "hair_front": "spiky", "hair_back": "buns", "hair_col": "#d0643a", "weapon": "wrench", "back": "gear", "sleeve": "rolled", "gloves": "on", "belt": "pouches", "emblem": "gear", "eye_col": "#3f8f8a", "mouth": "grin", "extra": ["freckles"]}, "wave": 25, "text": "A cart full of springs stops at the gate. Its owner has an hour, two hands and strong opinions about your equipment.",
+   "choices": [
+    {"name": "Sharpen the blades", "mods": {"x:dmg:all": 0.35}, "dur": 0.6, "safe": true},
+    {"name": "Line the coats", "mods": {"x:hp:all": 0.6}, "dur": 0.8},
+    {"name": "Buy the spare parts", "pay": {"coins": 0.15}, "gain": {"materials": 25}}]},
+  {"id": "seeds", "name": "The Seed Seller", "look": {"build": "round", "skin": 3, "pal": ["#6f9450", "#b0703c", "#f2d98a", "#c9b88a", "#7a5236", "#c8ec7a"], "outfit": "coat", "legs": "baggy", "leg_col": "#6b5038", "boots": "wraps", "hat": "straw", "hat_col": "#e0c070", "hair_front": "curls", "hair_back": "bun", "hair_col": "#d8d0c4", "weapon": "rake", "back": "plant", "belt": "pouches", "sleeve": "rolled", "emblem": "leaf", "eye_col": "#5c7a34", "mouth": "smile"}, "wave": 25, "text": "\"Plant now, eat later\", says the visitor, and opens a coat with forty small pockets.",
+   "choices": [
+    {"name": "Plant along the road", "mods": {"x:coin_gain": 0.6, "x:dmg:all": -0.1}, "dur": 0.9, "safe": true},
+    {"name": "Cook the seeds", "mods": {"x:xp_gain": 0.8}, "dur": 0.6},
+    {"name": "Buy the rare ones", "pay": {"coins": 0.2}, "gain": {"gems": 6}}]},
+  {"id": "toll", "name": "The Old Toll Keeper", "look": {"build": "tall", "skin": 0, "pal": ["#46566e", "#8d2f38", "#d8b050", "#a8b0b8", "#5a4032", "#e8d8a0"], "outfit": "coat", "legs": "fitted", "leg_col": "#38424e", "boots": "tall", "hat": "tricorn", "hat_col": "#38424e", "hair_front": "none", "hair_back": "short", "hair_col": "#e4e0d8", "beard": "long", "weapon": "lantern_staff", "shoulders": "epaulette", "sleeve": "fitted", "emblem": "sun", "eye_col": "#6a7a8c", "mouth": "firm"}, "wave": 32, "text": "A very old guard explains that this road always had a toll, and that you are forty years behind.",
+   "choices": [
+    {"name": "Pay it", "pay": {"coins": 0.15}, "mods": {"x:gate_hp": 1.0, "gate_regen_pct": 0.01}, "dur": 1.0},
+    {"name": "Argue until dusk", "mods": {"x:dmg:all": 0.45, "x:gate_hp": -0.4}, "dur": 0.6},
+    {"name": "Share the soup", "gain": {"manuals": 3}, "safe": true}]},
+  {"id": "choir", "name": "The Evening Choir", "look": {"build": "standard", "skin": 2, "pal": ["#f0e4d0", "#8c5a9c", "#e8b84a", "#e0c070", "#7a5236", "#ffe6a8"], "outfit": "robe", "legs": "fitted", "leg_col": "#8c5a9c", "boots": "sandals", "hat": "circlet", "hair_front": "curtain", "hair_back": "braids", "hair_col": "#3a2a2c", "weapon": "book", "back": "short_cape", "back_col": "#8c5a9c", "sleeve": "bell", "emblem": "moon", "eye_col": "#7a5a9a", "mouth": "open"}, "wave": 40, "text": "Eleven singers ask whether they may practise on your wall. Three of them can sing.",
+   "choices": [
+    {"name": "A marching song", "mods": {"aspd:all": 0.25}, "dur": 0.7, "safe": true},
+    {"name": "A lullaby", "mods": {"x:heal_power": 1.0, "x:hp:all": 0.3, "aspd:all": -0.1}, "dur": 0.9},
+    {"name": "Teach them to whistle", "mods": {"cdr:all": 0.12}, "dur": 0.7}]},
+  {"id": "dice", "name": "The Dice Player", "look": {"build": "slim", "race": "foxkin", "skin": "#d9793a", "pal": ["#2f3a4c", "#a83c4a", "#e8c05a", "#b8b0a0", "#4c3428", "#f0c860"], "outfit": "coat", "legs": "fitted", "leg_col": "#2a2c34", "boots": "shoes", "hat": "top_hat", "hat_col": "#2f3a4c", "hair_front": "none", "hair_back": "none", "hair_col": "#d9793a", "weapon": "cards", "back": "scarf", "back_col": "#a83c4a", "sleeve": "puff", "gloves": "on", "emblem": "star", "eye_col": "#c08a2c", "mouth": "grin"}, "wave": 48, "text": "\"One throw\", says the stranger. \"I have never lost.\" The dice look honest. The smile does not.",
+   "choices": [
+    {"name": "Stake a quarter of your Coins", "pay": {"coins": 0.25}, "chance": 0.5, "gain": {"back": 2.6}},
+    {"name": "Stake a tenth", "pay": {"coins": 0.1}, "chance": 0.6, "gain": {"back": 2.0}},
+    {"name": "Only watch", "gain": {"gems": 2}, "safe": true}]},
+  {"id": "smith", "name": "The Travelling Smith", "look": {"build": "broad", "race": "bearkin", "skin": "#6e4c38", "pal": ["#8c4a34", "#4a4a50", "#e0a04a", "#9aa4aa", "#5a3a28", "#ffb060"], "outfit": "apron", "legs": "baggy", "leg_col": "#45403e", "boots": "sabatons", "hair_front": "none", "hair_back": "none", "hair_col": "#6e4c38", "weapon": "hammer", "back": "barrel", "back_col": "#7a5236", "shoulders": "one", "sleeve": "bare", "gloves": "on", "emblem": "flame", "eye_col": "#7a4a24", "mouth": "firm"}, "wave": 60, "text": "The smith puts down an anvil in the middle of the road and asks who was here before them.",
+   "choices": [
+    {"name": "Order something good", "pay": {"iron": 20}, "gain": {"item": 3}},
+    {"name": "Have the towers oiled", "mods": {"x:tower_dmg": 0.6, "srate:all": 0.15}, "dur": 0.8, "safe": true},
+    {"name": "Sell old nails", "gain": {"coins": 6}}]},
+  {"id": "teller", "name": "The Story Teller", "look": {"build": "stout", "skin": 4, "pal": ["#3c6a7a", "#c8803c", "#f2dca8", "#c0a878", "#6b4630", "#ffd98a"], "outfit": "mantle", "legs": "baggy", "leg_col": "#4c3c34", "boots": "fur", "hat": "turban", "hat_col": "#c8803c", "hair_front": "none", "hair_back": "none", "hair_col": "#e8e4dc", "beard": "braided", "weapon": "scroll", "back": "scrolls", "sleeve": "bell", "emblem": "eye", "eye_col": "#4a7a8a", "mouth": "smile"}, "wave": 70, "text": "Every story of this guest ends with someone holding a road. The squad moves closer.",
+   "choices": [
+    {"name": "The one about the first bell", "mods": {"x:dmg_boss": 0.6, "x:boss_reward": 0.3}, "dur": 0.8, "safe": true},
+    {"name": "The one about the long winter", "mods": {"guard:all": 0.1, "x:hp:all": 0.35}, "dur": 0.8},
+    {"name": "Ask for the true one", "gain": {"xp": 8}}]},
+  {"id": "bees", "name": "The Beekeeper", "look": {"build": "tall", "skin": 5, "pal": ["#f0d060", "#5a4632", "#fff2c0", "#c8b070", "#7a5236", "#ffe070"], "outfit": "dress", "legs": "fitted", "leg_col": "#5a4632", "boots": "boots", "hat": "veil", "hat_col": "#fff2c0", "hair_front": "side", "hair_back": "long", "hair_col": "#8a5a34", "weapon": "wand", "off": "lantern", "pet": "bee", "pet_col": "#f0c040", "pet_col2": "#4a3828", "sleeve": "puff", "gloves": "on", "emblem": "drop", "eye_col": "#7a6a2c", "mouth": "smile"}, "wave": 85, "text": "A calm person arrives inside a cloud of bees. \"They like you\", you are told. It is not clear how one can tell.",
+   "choices": [
+    {"name": "Borrow the smoke", "mods": {"x:burn_power": 0.8, "status_dur": 0.2}, "dur": 0.8},
+    {"name": "Eat the honey", "mods": {"x:heal_power": 0.6, "aspd:all": 0.12}, "dur": 0.8, "safe": true},
+    {"name": "Send the bees ahead", "mods": {"x:summon_power": 0.8, "x:dmg:all": -0.05}, "dur": 0.8}]},
+  {"id": "kite", "name": "The Kite Flyer", "look": {"build": "small", "race": "mousekin", "skin": "#b8a898", "pal": ["#58a0b8", "#e8785a", "#fff0c8", "#b8c0c4", "#7a5236", "#b8f0f0"], "outfit": "tunic", "legs": "bare", "leg_col": "#e8785a", "boots": "wraps", "hat": "bandana", "hat_col": "#e8785a", "hair_front": "none", "hair_back": "none", "hair_col": "#b8a898", "weapon": "parasol", "back": "wings", "back_col": "#e8785a", "sleeve": "rolled", "emblem": "sun", "eye_col": "#3a6a8a", "mouth": "open"}, "wave": 100, "text": "From up there the kite can see the next three hills. The string is long, and the wind is good.",
+   "choices": [
+    {"name": "Aim by the kite", "mods": {"crit:all": 0.1, "range:all": 0.1}, "dur": 0.8, "safe": true},
+    {"name": "Look for shortcuts", "mods": {"x:wave_bonus": 0.8}, "dur": 0.8},
+    {"name": "Look for lost things", "gain": {"materials": 15}}]},
+  {"id": "bell", "name": "The Cracked Bell", "look": {"build": "hulk", "race": "golem", "skin": "#8a8f86", "pal": ["#7a8478", "#5a6e50", "#d8b050", "#a88848", "#5a4a3a", "#ffe08a"], "outfit": "stone", "legs": "armour", "leg_col": "#6a7268", "boots": "boots", "hair_front": "none", "hair_back": "none", "hair_col": "#5a6e50", "weapon": "bell_staff", "off": "bell", "shoulders": "stone", "emblem": "moon", "eye_col": "#e8c05a"}, "wave": 120, "text": "Two people carry a bell that answers a question nobody asked. They would like to put it down.",
+   "choices": [
+    {"name": "Ring it once", "mods": {"x:dmg:all": 0.7, "x:hp:all": -0.35}, "dur": 0.5},
+    {"name": "Hang it over the gate", "mods": {"x:gate_hp": 0.6, "revive_speed": 0.5}, "dur": 0.9, "safe": true},
+    {"name": "Melt it down", "gain": {"materials": 20}}]},
+  {"id": "mirror", "name": "The Mirror Mender", "look": {"build": "slim", "race": "moonfolk", "skin": "#c8c4e0", "pal": ["#54508a", "#a8b8e0", "#f0f0ff", "#c8d0e0", "#5a4a6a", "#d0e0ff"], "outfit": "robe", "legs": "fitted", "leg_col": "#3c3a64", "boots": "shoes", "hat": "halo", "hair_front": "one_eye", "hair_back": "long", "hair_col": "#e8e8f8", "weapon": "moon_staff", "off": "mirror", "shoulders": "crystal", "sleeve": "bell", "emblem": "moon", "eye_col": "#8a90e0", "mood": "calm", "mouth": "smile"}, "wave": 160, "text": "The mender holds up a mirror. In it, your squad looks a little braver than it feels.",
+   "choices": [
+    {"name": "Believe the mirror", "mods": {"x:crit_hit": 0.6, "x:plain_hit": -0.1}, "dur": 0.7},
+    {"name": "Believe the squad", "mods": {"ability:all": 0.3, "cdr:all": 0.05}, "dur": 0.7, "safe": true},
+    {"name": "Look behind it", "gain": {"echoes": 6}}]},
+  {"id": "mapmaker", "name": "The Mapmaker", "look": {"build": "standard", "race": "owlkin", "skin": "#a88860", "pal": ["#6a4a34", "#3c6a5a", "#f0dca8", "#c0a878", "#5a3a28", "#ffe6a8"], "outfit": "coat", "legs": "fitted", "leg_col": "#4a3c30", "boots": "tall", "hat": "feather_cap", "hat_col": "#3c6a5a", "hair_front": "none", "hair_back": "none", "hair_col": "#a88860", "weapon": "quill", "off": "map", "back": "backpack", "belt": "pouches", "sleeve": "fitted", "emblem": "star", "eye_col": "#d89a3c"}, "wave": 220, "text": "The map is beautiful and ends exactly where you stand. \"I draw what is held\", says the mapmaker. \"Go on.\"",
+   "choices": [
+    {"name": "Go on", "mods": {"x:dmg:all": 0.5, "x:coin_gain": -0.3}, "dur": 0.7},
+    {"name": "Mark the good fields", "mods": {"x:material_gain": 0.6, "x:coin_gain": 0.3}, "dur": 0.9, "safe": true},
+    {"name": "Buy the map", "pay": {"coins": 0.3}, "gain": {"gems": 12, "manuals": 4}}]}
+ ]
+}

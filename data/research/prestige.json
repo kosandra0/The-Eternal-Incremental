@@ -1,0 +1,294 @@
+{
+ "version": 1,
+ "layers": [
+  {
+   "id": "rebirth",
+   "name": "Renewal Grove",
+   "currency": "renewal_seeds",
+   "perks": [
+    {
+     "id": "PRK-R01",
+     "name": "Deep Roots",
+     "text": "All damage ×1.5 per rank.",
+     "mods": {
+      "x:dmg:all": 0.5
+     },
+     "cost": 3,
+     "growth": 2.2,
+     "max": 0
+    },
+    {
+     "id": "PRK-R02",
+     "name": "Golden Soil",
+     "text": "Coins ×1.4 per rank.",
+     "mods": {
+      "x:coin_gain": 0.4
+     },
+     "cost": 3,
+     "growth": 2.2,
+     "max": 0
+    },
+    {
+     "id": "PRK-R03",
+     "name": "Hardy Stock",
+     "text": "Fighter and gate health ×1.4 per rank.",
+     "mods": {
+      "x:hp:all": 0.4,
+      "x:gate_hp": 0.4
+     },
+     "cost": 4,
+     "growth": 2.2,
+     "max": 0
+    },
+    {
+     "id": "PRK-R04",
+     "name": "Early Sprouts",
+     "text": "Start each Rebirth 2 waves later per rank.",
+     "mods": {
+      "start_wave": 2
+     },
+     "cost": 6,
+     "growth": 2.0,
+     "max": 15
+    },
+    {
+     "id": "PRK-R05",
+     "name": "Old Friends",
+     "text": "Fighter level costs −3% per rank.",
+     "mods": {
+      "cost:level": 0.03
+     },
+     "cost": 8,
+     "growth": 2.1,
+     "max": 10
+    },
+    {
+     "id": "PRK-R06",
+     "name": "Standing Orders",
+     "text": "Automatic upgrade buying and levelling are always available.",
+     "mods": {
+      "auto_upgrades": 1,
+      "auto_levels": 1
+     },
+     "cost": 10,
+     "growth": 1,
+     "max": 1
+    },
+    {
+     "id": "PRK-R07",
+     "name": "Open Ranks",
+     "text": "One more deployment slot per rank.",
+     "mods": {
+      "deploy": 1
+     },
+     "cost": 25,
+     "growth": 6.0,
+     "max": 4
+    },
+    {
+     "id": "PRK-R08",
+     "name": "Patient Growth",
+     "text": "Attack speed +4% per rank.",
+     "mods": {
+      "aspd:all": 0.04
+     },
+     "cost": 12,
+     "growth": 2.0,
+     "max": 10
+    },
+    {
+     "id": "PRK-R09",
+     "name": "Long Memory",
+     "text": "Mastery and Fighter XP +20% per rank.",
+     "mods": {
+      "mastery_gain": 0.2,
+      "xp_gain": 0.2
+     },
+     "cost": 12,
+     "growth": 2.0,
+     "max": 20
+    },
+    {
+     "id": "PRK-R10",
+     "name": "Quiet Nights",
+     "text": "Offline efficiency +3% per rank.",
+     "mods": {
+      "offline_eff": 0.03
+     },
+     "cost": 15,
+     "growth": 2.0,
+     "max": 10
+    },
+    {
+     "id": "PRK-R11",
+     "name": "Bountiful Bosses",
+     "text": "Boss rewards +20% per rank.",
+     "mods": {
+      "boss_reward": 0.2
+     },
+     "cost": 20,
+     "growth": 2.1,
+     "max": 20
+    },
+    {
+     "id": "PRK-R12",
+     "name": "Ring of Years",
+     "text": "Renewal Seeds ×1.15 per rank.",
+     "mods": {
+      "x:seed_gain": 0.15
+     },
+     "cost": 40,
+     "growth": 2.8,
+     "max": 0
+    }
+   ]
+  },
+  {
+   "id": "ascension",
+   "name": "Ancient Halls",
+   "currency": "ancient_sigils",
+   "perks": [
+    {
+     "id": "PRK-A01",
+     "name": "Ancient Might",
+     "text": "All damage ×4 per rank.",
+     "mods": {
+      "x:dmg:all": 3
+     },
+     "cost": 1,
+     "growth": 2.0,
+     "max": 0
+    },
+    {
+     "id": "PRK-A02",
+     "name": "Ancient Trade",
+     "text": "Coins ×3 per rank.",
+     "mods": {
+      "x:coin_gain": 2
+     },
+     "cost": 1,
+     "growth": 2.0,
+     "max": 0
+    },
+    {
+     "id": "PRK-A03",
+     "name": "Ancient Stone",
+     "text": "Health and gate ×3 per rank.",
+     "mods": {
+      "x:hp:all": 2,
+      "x:gate_hp": 2
+     },
+     "cost": 2,
+     "growth": 2.0,
+     "max": 0
+    },
+    {
+     "id": "PRK-A04",
+     "name": "Remembered Path",
+     "text": "Start each Rebirth 10 waves later per rank.",
+     "mods": {
+      "start_wave": 10
+     },
+     "cost": 3,
+     "growth": 2.0,
+     "max": 20
+    },
+    {
+     "id": "PRK-A05",
+     "name": "Seedkeepers",
+     "text": "Renewal Seeds ×1.5 per rank.",
+     "mods": {
+      "x:seed_gain": 0.5
+     },
+     "cost": 3,
+     "growth": 2.4,
+     "max": 0
+    },
+    {
+     "id": "PRK-A06",
+     "name": "Kept Lessons",
+     "text": "Coin upgrades keep 10% of their ranks through Rebirth, per rank.",
+     "mods": {
+      "keep_upgrades": 0.1
+     },
+     "cost": 5,
+     "growth": 2.5,
+     "max": 5
+    },
+    {
+     "id": "PRK-A07",
+     "name": "Masterworks",
+     "text": "Item power +15% per rank.",
+     "mods": {
+      "item_power": 0.15
+     },
+     "cost": 4,
+     "growth": 2.2,
+     "max": 10
+    },
+    {
+     "id": "PRK-A08",
+     "name": "Wide Halls",
+     "text": "Two more deployment slots per rank.",
+     "mods": {
+      "deploy": 2
+     },
+     "cost": 8,
+     "growth": 5.0,
+     "max": 3
+    }
+   ]
+  },
+  {
+   "id": "transcendence",
+   "name": "Eternal Court",
+   "currency": "eternal_essence",
+   "perks": [
+    {
+     "id": "PRK-T01",
+     "name": "Eternal Might",
+     "text": "Raises total damage to the power of 1.02 per rank.",
+     "mods": {
+      "dmg_power": 0.02
+     },
+     "cost": 1,
+     "growth": 2.0,
+     "max": 25
+    },
+    {
+     "id": "PRK-T02",
+     "name": "Eternal Flow",
+     "text": "Raises coin income to the power of 1.015 per rank.",
+     "mods": {
+      "coin_power": 0.015
+     },
+     "cost": 1,
+     "growth": 2.0,
+     "max": 25
+    },
+    {
+     "id": "PRK-T03",
+     "name": "Eternal Memory",
+     "text": "Keep all research and headquarters through Ascension. Ancient Sigils ×2 per rank.",
+     "mods": {
+      "x:sigil_gain": 1
+     },
+     "cost": 2,
+     "growth": 3.0,
+     "max": 0
+    },
+    {
+     "id": "PRK-T04",
+     "name": "Eternal Dawn",
+     "text": "Start 40 waves later per rank.",
+     "mods": {
+      "start_wave": 40
+     },
+     "cost": 2,
+     "growth": 2.0,
+     "max": 0
+    }
+   ]
+  }
+ ]
+}

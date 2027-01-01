@@ -1,0 +1,1032 @@
+{
+ "version": 1,
+ "modes": [
+  {
+   "id": "main",
+   "name": "Main Defense",
+   "unlock": 1,
+   "combat": true,
+   "purpose": "Hold the route and push deeper into each realm.",
+   "entry": "Free",
+   "length": "Always running",
+   "rewards": "Coins, Fighter XP, materials, new waves",
+   "benefit": "Pays for fighters, buildings and research.",
+   "offline": "Yes, up to your offline limit.",
+   "repeat": "Always",
+   "failure": "You fall back one wave. Nothing is lost.",
+   "loop": "Persistent primary progression."
+  },
+  {
+   "id": "endless",
+   "name": "Endless",
+   "unlock": 25,
+   "combat": true,
+   "purpose": "One unbroken climb from wave 1. How far can the line hold?",
+   "entry": "Free",
+   "length": "5 to 15 minutes",
+   "rewards": "Endless Tokens, Training Manuals at records",
+   "benefit": "Endless Doctrine upgrades; milestones add permanent damage.",
+   "offline": "No. The main outpost keeps earning at its offline rate while you are here.",
+   "repeat": "Any time",
+   "failure": "The run ends and pays out everything it earned.",
+   "hp_growth": 1.19,
+   "start_scale": 0.35,
+   "token_every": 5
+  },
+  {
+   "id": "boss_rush",
+   "name": "Boss Rush",
+   "unlock": 41,
+   "combat": true,
+   "purpose": "Every boss you have beaten, one after another.",
+   "entry": "Free",
+   "length": "4 to 10 minutes",
+   "rewards": "Boss Sigils, Relic Fragments",
+   "benefit": "Boss Preparation, fighter ascension and relics.",
+   "offline": "No. The main outpost keeps earning at its offline rate.",
+   "repeat": "Any time; full rewards once every 20 minutes, a quarter otherwise",
+   "failure": "Bosses already beaten still pay.",
+   "hp_step": 1.35,
+   "cooldown": 1200
+  },
+  {
+   "id": "survival",
+   "name": "Survival",
+   "unlock": 35,
+   "combat": true,
+   "purpose": "Ten minutes. A new hardship every ninety seconds.",
+   "entry": "Free",
+   "length": "Up to 10 minutes",
+   "rewards": "Survival Marks, Training Manuals, Fighter XP",
+   "benefit": "Mastery and evolution materials.",
+   "offline": "No. The main outpost keeps earning at its offline rate.",
+   "repeat": "Any time",
+   "failure": "Paid for the time you held.",
+   "limit": 600,
+   "every": 90,
+   "hardships": [
+    {
+     "name": "Thick Hides",
+     "text": "Enemies have 25% more health.",
+     "mods": {
+      "enemy_hp": 1.25
+     }
+    },
+    {
+     "name": "Quick March",
+     "text": "Enemies move 20% faster.",
+     "mods": {
+      "enemy_speed": 1.2
+     }
+    },
+    {
+     "name": "Sharp Teeth",
+     "text": "Enemies deal 30% more damage.",
+     "mods": {
+      "enemy_dmg": 1.3
+     }
+    },
+    {
+     "name": "Thin Broth",
+     "text": "Healing is reduced by 30%.",
+     "mods": {
+      "healing": 0.7
+     }
+    },
+    {
+     "name": "Hammered Plate",
+     "text": "Enemies gain 25 armour.",
+     "mods": {
+      "enemy_armour": 25
+     }
+    },
+    {
+     "name": "Crowded Road",
+     "text": "More enemies arrive.",
+     "mods": {
+      "budget": 1.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "challenge",
+   "name": "Challenge Realms",
+   "unlock": 30,
+   "combat": true,
+   "purpose": "Short puzzles with strict rules, all shown before you enter.",
+   "entry": "Free",
+   "length": "2 to 5 minutes",
+   "rewards": "Challenge Tokens and a permanent bonus on first clear",
+   "benefit": "Each first clear strengthens the main defense for good.",
+   "offline": "No. The main outpost keeps earning at its offline rate.",
+   "repeat": "Any time; first clear pays most",
+   "failure": "No penalty. Try another formation.",
+   "challenges": [
+    {
+     "id": "CHA-01",
+     "name": "Three's Company",
+     "text": "At most 3 fighters.",
+     "wave": 22,
+     "waves": 6,
+     "rules": {
+      "max_fighters": 3
+     },
+     "bonus": {
+      "dmg:all": 0.1
+     },
+     "tokens": 3
+    },
+    {
+     "id": "CHA-02",
+     "name": "Dry Bandages",
+     "text": "No healing of any kind.",
+     "wave": 28,
+     "waves": 6,
+     "rules": {
+      "healing": 0
+     },
+     "bonus": {
+      "hp:all": 0.12
+     },
+     "tokens": 3
+    },
+    {
+     "id": "CHA-03",
+     "name": "Bare Ground",
+     "text": "No structures.",
+     "wave": 34,
+     "waves": 7,
+     "rules": {
+      "no_structures": 1
+     },
+     "bonus": {
+      "sdmg:all": 0.15
+     },
+     "tokens": 4
+    },
+    {
+     "id": "CHA-04",
+     "name": "Iron Parade",
+     "text": "Every enemy has 60 extra armour.",
+     "wave": 40,
+     "waves": 7,
+     "rules": {
+      "enemy_armour": 60
+     },
+     "bonus": {
+      "pen:all": 0.05
+     },
+     "tokens": 4
+    },
+    {
+     "id": "CHA-05",
+     "name": "Downhill",
+     "text": "Enemies move 60% faster.",
+     "wave": 48,
+     "waves": 7,
+     "rules": {
+      "enemy_speed": 1.6
+     },
+     "bonus": {
+      "aspd:all": 0.05
+     },
+     "tokens": 5
+    },
+    {
+     "id": "CHA-06",
+     "name": "One Colour",
+     "text": "Only fighters of one element.",
+     "wave": 56,
+     "waves": 6,
+     "rules": {
+      "one_element": 1
+     },
+     "bonus": {
+      "dmg:elemental": 0.12
+     },
+     "tokens": 5
+    },
+    {
+     "id": "CHA-07",
+     "name": "Lean Year",
+     "text": "Fighters deal 40% less damage.",
+     "wave": 66,
+     "waves": 8,
+     "rules": {
+      "fighter_dmg": 0.6
+     },
+     "bonus": {
+      "coin_gain": 0.15
+     },
+     "tokens": 6
+    },
+    {
+     "id": "CHA-08",
+     "name": "Twin Crowns",
+     "text": "Two bosses at once in the last wave.",
+     "wave": 80,
+     "waves": 5,
+     "rules": {
+      "double_boss": 1
+     },
+     "bonus": {
+      "dmg_boss": 0.15
+     },
+     "tokens": 8
+    },
+    {
+     "id": "CHA-09",
+     "name": "No Second Chances",
+     "text": "Fallen fighters do not return.",
+     "wave": 95,
+     "waves": 8,
+     "rules": {
+      "no_revive": 1
+     },
+     "bonus": {
+      "hp:all": 0.2
+     },
+     "tokens": 9
+    },
+    {
+     "id": "CHA-10",
+     "name": "The Quiet Hour",
+     "text": "Abilities are disabled.",
+     "wave": 120,
+     "waves": 8,
+     "rules": {
+      "silence": 1
+     },
+     "bonus": {
+      "cdr:all": 0.05
+     },
+     "tokens": 10
+    }
+   ]
+  },
+  {
+   "id": "training",
+   "name": "Training Arena",
+   "unlock": 5,
+   "combat": true,
+   "purpose": "Test a formation against dummies that never fall.",
+   "entry": "Free",
+   "length": "As long as you like",
+   "rewards": "None",
+   "benefit": "Compare builds with measured damage per second.",
+   "offline": "No. The main outpost keeps earning at its offline rate.",
+   "repeat": "Any time",
+   "failure": "None"
+  },
+  {
+   "id": "expeditions",
+   "name": "Expeditions",
+   "unlock": 22,
+   "combat": false,
+   "purpose": "Send fighters from the reserve to explore, and decide what they do on the way.",
+   "entry": "A team of 1 to 6 fighters",
+   "length": "10 minutes to 8 hours",
+   "rewards": "Materials, equipment, relic fragments, finds for the cabinet",
+   "benefit": "Feeds crafting, research and construction.",
+   "offline": "Yes. Journeys continue while the game is closed.",
+   "repeat": "Any time",
+   "failure": "A bad turn costs part of the reward or tires a traveller. Nobody is lost."
+  },
+  {
+   "id": "mining",
+   "name": "Mining",
+   "unlock": 7,
+   "combat": false,
+   "purpose": "Assign workers to seams.",
+   "entry": "Free",
+   "length": "Continuous",
+   "rewards": "Timber, Stone, Iron, Arcane Dust",
+   "benefit": "Pays for structures, headquarters and crafting.",
+   "offline": "Yes, until storage is full.",
+   "repeat": "Continuous",
+   "failure": "None"
+  },
+  {
+   "id": "contracts",
+   "name": "Veteran Contracts",
+   "unlock": 101,
+   "combat": true,
+   "trial": true,
+   "icon": "contract_seals",
+   "purpose": "Three posted jobs with odd conditions. Finish one and the board writes three new ones.",
+   "entry": "Free",
+   "length": "2 to 5 minutes",
+   "rewards": "Contract Seals",
+   "benefit": "Seals buy permanent terms on the Contract Board.",
+   "offline": "No. The main outpost keeps earning at its offline rate.",
+   "repeat": "Any time",
+   "failure": "The contract stays on the board.",
+   "currency": "contract_seals",
+   "offers": [
+    {
+     "id": "CON-01",
+     "name": "Hold with few",
+     "text": "At most five fighters may take part.",
+     "rules": {
+      "max_fighters": 5
+     },
+     "waves": 5,
+     "pay": 3,
+     "ease": 2.0
+    },
+    {
+     "id": "CON-02",
+     "name": "Bare hands",
+     "text": "Structures stay cold.",
+     "rules": {
+      "no_structures": 1
+     },
+     "waves": 6,
+     "pay": 2,
+     "ease": 0.8
+    },
+    {
+     "id": "CON-03",
+     "name": "Iron customers",
+     "text": "Enemies carry 40 more armour.",
+     "rules": {
+      "enemy_armour": 40
+     },
+     "waves": 6,
+     "pay": 2,
+     "ease": 0.8
+    },
+    {
+     "id": "CON-04",
+     "name": "Rush order",
+     "text": "Enemies walk 45% faster and arrive close together.",
+     "rules": {
+      "enemy_speed": 1.45,
+      "window": 0.6
+     },
+     "waves": 6,
+     "pay": 2,
+     "ease": 0.9
+    },
+    {
+     "id": "CON-05",
+     "name": "Silent shift",
+     "text": "Abilities do not recharge.",
+     "rules": {
+      "silence": 1
+     },
+     "waves": 5,
+     "pay": 3,
+     "ease": 1.4
+    },
+    {
+     "id": "CON-06",
+     "name": "No second chances",
+     "text": "Fallen fighters stay down.",
+     "rules": {
+      "no_revive": 1
+     },
+     "waves": 7,
+     "pay": 3,
+     "ease": 0.9
+    },
+    {
+     "id": "CON-07",
+     "name": "Harvest crowd",
+     "text": "Nearly twice as many enemies.",
+     "rules": {
+      "budget": 1.8,
+      "enemy_hp": 0.85
+     },
+     "waves": 5,
+     "pay": 2,
+     "ease": 0.9
+    },
+    {
+     "id": "CON-08",
+     "name": "One colour",
+     "text": "Only fighters who share the first fighter's element.",
+     "rules": {
+      "one_element": 1
+     },
+     "waves": 5,
+     "pay": 4,
+     "ease": 2.6
+    },
+    {
+     "id": "CON-09",
+     "name": "Thin rations",
+     "text": "Healing works at half strength and enemies hit harder.",
+     "rules": {
+      "healing": 0.5,
+      "enemy_dmg": 1.3
+     },
+     "waves": 6,
+     "pay": 3,
+     "ease": 0.8
+    },
+    {
+     "id": "CON-10",
+     "name": "Heavy freight",
+     "text": "Few enemies, enormous ones.",
+     "rules": {
+      "budget": 0.55,
+      "enemy_hp": 2.2
+     },
+     "waves": 6,
+     "pay": 2,
+     "ease": 0.8
+    }
+   ]
+  },
+  {
+   "id": "hunt",
+   "name": "Champion Hunt",
+   "unlock": 101,
+   "combat": true,
+   "trial": true,
+   "icon": "boss_sigils",
+   "purpose": "One boss with two unusual traits. Read them before you enter.",
+   "entry": "Free",
+   "length": "1 to 2 minutes",
+   "rewards": "Contract Seals, Boss Sigils, echoes",
+   "benefit": "Every victory raises the hunt rank: tougher champions, better pay.",
+   "offline": "No. The main outpost keeps earning at its offline rate.",
+   "repeat": "Any time",
+   "failure": "The rank stays. Try again whenever you like.",
+   "currency": "contract_seals"
+  },
+  {
+   "id": "rift",
+   "name": "Rift Defense",
+   "unlock": 501,
+   "combat": true,
+   "trial": true,
+   "icon": "rift_shards",
+   "purpose": "Eight surges on every open lane. Each surge leans on one lane, and the ground gives way a little more.",
+   "entry": "Free",
+   "length": "4 to 6 minutes",
+   "rewards": "Rift Shards",
+   "benefit": "Shards attune your lanes for good and mend the world later.",
+   "offline": "No. The main outpost keeps earning at its offline rate.",
+   "repeat": "Any time",
+   "failure": "Shards for every closed surge.",
+   "currency": "rift_shards",
+   "steps": 8,
+   "surges": [
+    {
+     "name": "Fracture",
+     "mods": {
+      "enemy_hp": 1.12
+     }
+    },
+    {
+     "name": "Undertow",
+     "mods": {
+      "enemy_speed": 1.1
+     }
+    },
+    {
+     "name": "Splinters",
+     "mods": {
+      "budget": 1.15
+     }
+    },
+    {
+     "name": "Pressure",
+     "mods": {
+      "enemy_dmg": 1.15
+     }
+    },
+    {
+     "name": "Crust",
+     "mods": {
+      "enemy_armour": 12
+     }
+    }
+   ],
+   "threefold": {
+    "wave": 40000,
+    "pay": 3.2
+   }
+  },
+  {
+   "id": "delve",
+   "name": "Relic Delves",
+   "unlock": 1001,
+   "combat": true,
+   "trial": true,
+   "icon": "relic_fragments",
+   "purpose": "Seven rooms under the old road. Choose a door after each one; the last room is guarded.",
+   "entry": "Free",
+   "length": "4 to 8 minutes",
+   "rewards": "Relic Fragments, Essence, gear",
+   "benefit": "The surest source of relic fragments and rare gear.",
+   "offline": "No. The main outpost keeps earning at its offline rate.",
+   "repeat": "Any time",
+   "failure": "You keep what you carried out so far.",
+   "currency": "relic_fragments",
+   "steps": 7,
+   "rooms": [
+    {
+     "id": "fight",
+     "name": "Guard room",
+     "text": "An ordinary fight.",
+     "kind": "fight",
+     "pay": 1.0,
+     "icon": "g_sword"
+    },
+    {
+     "id": "elite",
+     "name": "Champion's hall",
+     "text": "Tougher enemies, twice the fragments.",
+     "kind": "fight",
+     "pay": 2.0,
+     "mods": {
+      "enemy_hp": 1.7,
+      "enemy_dmg": 1.2
+     },
+     "icon": "g_warn"
+    },
+    {
+     "id": "crowd",
+     "name": "Crowded gallery",
+     "text": "A crowd in a narrow room. Pays in Essence.",
+     "kind": "fight",
+     "pay": 1.0,
+     "essence": 2.0,
+     "mods": {
+      "budget": 1.7,
+      "enemy_hp": 0.8
+     },
+     "icon": "g_target"
+    },
+    {
+     "id": "shrine",
+     "name": "Quiet shrine",
+     "text": "No fight. Enemies in later rooms have 18% less health.",
+     "kind": "rest",
+     "mods": {
+      "enemy_hp": 0.82
+     },
+     "icon": "g_heart"
+    },
+    {
+     "id": "armoury",
+     "name": "Sealed armoury",
+     "text": "No fight. One more piece of gear at the end.",
+     "kind": "rest",
+     "item": 1,
+     "icon": "g_shield"
+    },
+    {
+     "id": "vault",
+     "name": "Trapped vault",
+     "text": "No fight, many fragments. Later enemies hit 25% harder.",
+     "kind": "rest",
+     "pay": 2.5,
+     "mods": {
+      "enemy_dmg": 1.25
+     },
+     "icon": "g_star"
+    }
+   ]
+  },
+  {
+   "id": "citadel",
+   "name": "Chrono Citadel",
+   "unlock": 10001,
+   "combat": true,
+   "trial": true,
+   "icon": "chronal_marks",
+   "purpose": "Climb floor by floor. Every floor has its own hour and forty-five seconds to clear.",
+   "entry": "Free",
+   "length": "As long as you last",
+   "rewards": "Chronal Marks",
+   "benefit": "Marks buy time itself: recharge, tempo, longer nights away.",
+   "offline": "No. The main outpost keeps earning at its offline rate.",
+   "repeat": "Any time",
+   "failure": "You leave with the marks of every floor you cleared.",
+   "currency": "chronal_marks",
+   "limit": 45,
+   "hours": [
+    {
+     "name": "Hour of Haste",
+     "text": "Enemies move 30% faster.",
+     "mods": {
+      "enemy_speed": 1.3
+     }
+    },
+    {
+     "name": "Hour of Stone",
+     "text": "Enemies carry 35 more armour.",
+     "mods": {
+      "enemy_armour": 35
+     }
+    },
+    {
+     "name": "Hour of Crowds",
+     "text": "Many more enemies.",
+     "mods": {
+      "budget": 1.6,
+      "enemy_hp": 0.8
+     }
+    },
+    {
+     "name": "Hour of Weight",
+     "text": "Enemies have 40% more health.",
+     "mods": {
+      "enemy_hp": 1.4
+     }
+    },
+    {
+     "name": "Hour of Knives",
+     "text": "Enemies hit 50% harder.",
+     "mods": {
+      "enemy_dmg": 1.5
+     }
+    },
+    {
+     "name": "Still Hour",
+     "text": "Nothing unusual. Enjoy it.",
+     "mods": {}
+    }
+   ]
+  },
+  {
+   "id": "gauntlet",
+   "name": "Eternal Gauntlet",
+   "unlock": 60001,
+   "combat": true,
+   "trial": true,
+   "icon": "eternal_sigils",
+   "purpose": "Boss after boss, each stronger, no pause between them.",
+   "entry": "Free",
+   "length": "As long as you last",
+   "rewards": "Eternal Sigils",
+   "benefit": "Sigils are written into the Eternal Ledger: small bonuses without a ceiling.",
+   "offline": "No. The main outpost keeps earning at its offline rate.",
+   "repeat": "Any time",
+   "failure": "Sigils for every boss you defeated.",
+   "currency": "eternal_sigils"
+  },
+  {
+   "id": "crucible",
+   "name": "Transcendent Crucible",
+   "unlock": 100001,
+   "combat": true,
+   "trial": true,
+   "icon": "crucible_embers",
+   "purpose": "Two rules at once, chosen by the crucible, on waves that never stop growing.",
+   "entry": "Free",
+   "length": "As long as you last",
+   "rewards": "Crucible Embers",
+   "benefit": "Embers fill the Infinite Archive, which has no last page.",
+   "offline": "No. The main outpost keeps earning at its offline rate.",
+   "repeat": "Any time",
+   "failure": "Embers for every wave you held.",
+   "currency": "crucible_embers"
+  },
+  {
+   "id": "festival",
+   "name": "Event battle",
+   "unlock": 20,
+   "combat": true,
+   "trial": true,
+   "hidden": true,
+   "icon": "festival_ribbons",
+   "purpose": "A short battle under the rule of the running event.",
+   "entry": "Free",
+   "length": "2 to 4 minutes",
+   "rewards": "Festival Ribbons",
+   "benefit": "Ribbons buy lasting things at the Ribbon Stall.",
+   "offline": "No. The main outpost keeps earning at its offline rate.",
+   "repeat": "Any time while the event runs",
+   "failure": "Nothing is lost.",
+   "currency": "festival_ribbons"
+  },
+  {
+   "id": "tale",
+   "name": "Tale",
+   "unlock": 30,
+   "combat": true,
+   "trial": true,
+   "hidden": true,
+   "icon": "nav_journal",
+   "purpose": "A chapter from the story of an expansion pack.",
+   "entry": "Free",
+   "length": "2 to 4 minutes",
+   "rewards": "A lasting bonus and gems, once for each chapter",
+   "benefit": "Every chapter makes the bonus of the tale stronger, for good.",
+   "offline": "No. The main outpost keeps earning at its offline rate.",
+   "repeat": "Any time",
+   "failure": "Nothing is lost.",
+   "currency": "gems"
+  }
+ ],
+ "seams": [
+  {
+   "id": "timber",
+   "name": "Timber Yard",
+   "rate": 3.0,
+   "wave": 7
+  },
+  {
+   "id": "stone",
+   "name": "Quarry",
+   "rate": 2.2,
+   "wave": 9
+  },
+  {
+   "id": "iron",
+   "name": "Iron Seam",
+   "rate": 1.1,
+   "wave": 15
+  },
+  {
+   "id": "arcane_dust",
+   "name": "Dust Hollow",
+   "rate": 0.45,
+   "wave": 23
+  }
+ ],
+ "mining": {
+  "workers": 3,
+  "capacity_minutes": 480
+ },
+ "regions": [
+  {
+   "id": "EXP-01",
+   "name": "Millbrook Ruins",
+   "minutes": 10,
+   "wave": 22,
+   "threat": 25,
+   "role": "Vanguard",
+   "rewards": {
+    "timber": 22,
+    "stone": 14
+   },
+   "item": 0.1,
+   "text": "Old foundations and older onions.",
+   "land": "ruin"
+  },
+  {
+   "id": "EXP-02",
+   "name": "Fernhollow",
+   "minutes": 30,
+   "wave": 28,
+   "threat": 35,
+   "role": "Ranger",
+   "rewards": {
+    "timber": 60,
+    "arcane_dust": 8
+   },
+   "item": 0.18,
+   "text": "Quiet, green, and full of eyes.",
+   "land": "wild"
+  },
+  {
+   "id": "EXP-03",
+   "name": "Saltglass Caves",
+   "minutes": 60,
+   "wave": 42,
+   "threat": 70,
+   "role": "Engineer",
+   "rewards": {
+    "stone": 120,
+    "iron": 45
+   },
+   "item": 0.3,
+   "text": "Crystals that ring when you speak.",
+   "land": "deep"
+  },
+  {
+   "id": "EXP-04",
+   "name": "The Tilted Library",
+   "minutes": 120,
+   "wave": 58,
+   "threat": 130,
+   "role": "Mage",
+   "rewards": {
+    "arcane_dust": 60,
+    "relic_fragments": 3
+   },
+   "item": 0.4,
+   "text": "Every shelf is a slope.",
+   "land": "ruin"
+  },
+  {
+   "id": "EXP-05",
+   "name": "Cinder Orchard",
+   "minutes": 240,
+   "wave": 84,
+   "threat": 300,
+   "role": "Pyromancer",
+   "rewards": {
+    "essence": 30,
+    "iron": 120,
+    "training_manuals": 2
+   },
+   "item": 0.6,
+   "text": "The apples are done. All of them.",
+   "land": "wild"
+  },
+  {
+   "id": "EXP-06",
+   "name": "Edge of the Map",
+   "minutes": 480,
+   "wave": 110,
+   "threat": 550,
+   "role": "Chronomancer",
+   "rewards": {
+    "relic_fragments": 10,
+    "essence": 60,
+    "training_manuals": 4
+   },
+   "item": 1.0,
+   "text": "The cartographer stopped here. So did the road.",
+   "land": "rift"
+  },
+  {
+   "id": "EXP-07",
+   "name": "The Weathered Stair",
+   "minutes": 120,
+   "wave": 170,
+   "threat": 1100,
+   "role": "Geomancer",
+   "rewards": {
+    "stone": 260,
+    "relic_fragments": 6
+   },
+   "item": 0.4,
+   "text": "It goes down. Then it goes down some more.",
+   "land": "deep"
+  },
+  {
+   "id": "EXP-21",
+   "name": "Saltglass Flats",
+   "minutes": 150,
+   "wave": 251,
+   "threat": 1700,
+   "role": "Archer",
+   "rewards": {
+    "iron": 420,
+    "essence": 60
+   },
+   "item": 0.35,
+   "text": "Every step rings. Nobody walks here quietly.",
+   "land": "wild"
+  },
+  {
+   "id": "EXP-22",
+   "name": "The Lower Bells",
+   "minutes": 240,
+   "wave": 251,
+   "threat": 2000,
+   "role": "Mage",
+   "rewards": {
+    "arcane_dust": 320,
+    "relic_fragments": 14
+   },
+   "item": 0.4,
+   "text": "Bells that fell and kept ringing.",
+   "land": "ruin"
+  },
+  {
+   "id": "EXP-23",
+   "name": "Rift Margin",
+   "minutes": 300,
+   "wave": 501,
+   "threat": 3000,
+   "role": "Warden",
+   "rewards": {
+    "rift_shards": 10,
+    "essence": 160
+   },
+   "item": 0.45,
+   "text": "The edge of a wound in the ground.",
+   "land": "rift"
+  },
+  {
+   "id": "EXP-24",
+   "name": "Sunken Archive",
+   "minutes": 360,
+   "wave": 1001,
+   "threat": 5200,
+   "role": "Assassin",
+   "rewards": {
+    "relic_fragments": 60,
+    "arcane_dust": 700
+   },
+   "item": 0.5,
+   "text": "Dry inside. Nobody can say why.",
+   "land": "deep"
+  },
+  {
+   "id": "EXP-25",
+   "name": "The Still Market",
+   "minutes": 300,
+   "wave": 2001,
+   "threat": 7800,
+   "role": "Alchemist",
+   "rewards": {
+    "rift_shards": 24,
+    "relic_fragments": 70
+   },
+   "item": 0.5,
+   "text": "Every stall is open. Nobody moves.",
+   "land": "rift"
+  },
+  {
+   "id": "EXP-26",
+   "name": "Yesterday's Harbour",
+   "minutes": 300,
+   "wave": 4001,
+   "threat": 11000,
+   "role": "Bard",
+   "rewards": {
+    "timber": 2600,
+    "essence": 900
+   },
+   "item": 0.5,
+   "text": "The ships come in before they leave.",
+   "land": "time"
+  },
+  {
+   "id": "EXP-27",
+   "name": "The Long Noon",
+   "minutes": 360,
+   "wave": 7501,
+   "threat": 15000,
+   "role": "Monk",
+   "rewards": {
+    "arcane_dust": 2200,
+    "relic_fragments": 160
+   },
+   "item": 0.55,
+   "text": "The sun has been thinking about setting.",
+   "land": "time"
+  },
+  {
+   "id": "EXP-28",
+   "name": "Clockmaker's Fen",
+   "minutes": 420,
+   "wave": 10001,
+   "threat": 18000,
+   "role": "Engineer",
+   "rewards": {
+    "chronal_marks": 14,
+    "iron": 2600
+   },
+   "item": 0.55,
+   "text": "Reeds, frogs, and a steady ticking.",
+   "land": "time"
+  },
+  {
+   "id": "EXP-31",
+   "name": "The Lantern Constellation",
+   "minutes": 240,
+   "wave": 25001,
+   "threat": 30000,
+   "role": "Celestial Knight",
+   "rewards": {
+    "star_charts": 12,
+    "arcane_dust": 5000
+   },
+   "item": 0.6,
+   "text": "Four stars and the road between them.",
+   "land": "sky"
+  },
+  {
+   "id": "EXP-32",
+   "name": "The Shepherd's Belt",
+   "minutes": 480,
+   "wave": 25001,
+   "threat": 33000,
+   "role": "Bard",
+   "rewards": {
+    "star_charts": 30,
+    "essence": 6000
+   },
+   "item": 0.7,
+   "text": "Something up there is being counted, slowly.",
+   "land": "sky"
+  },
+  {
+   "id": "EXP-33",
+   "name": "The Unlit Star",
+   "minutes": 720,
+   "wave": 40001,
+   "threat": 42000,
+   "role": "Chronomancer",
+   "rewards": {
+    "star_charts": 60,
+    "relic_fragments": 900
+   },
+   "item": 0.8,
+   "text": "Bring a lamp. Leave it there.",
+   "land": "sky"
+  }
+ ]
+}

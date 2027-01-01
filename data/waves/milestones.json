@@ -1,0 +1,210 @@
+{
+ "version": 1,
+ "milestones": [
+  {
+   "id": "W000025",
+   "wave": 25,
+   "name": "First hundred steps",
+   "text": "Endless is open.",
+   "opens": [
+    "endless"
+   ],
+   "rewards": {
+    "gems": 10
+   }
+  },
+  {
+   "id": "W000050",
+   "wave": 50,
+   "name": "The road is known",
+   "text": "Structures and gear carry the squad now.",
+   "opens": [],
+   "rewards": {
+    "gems": 15,
+    "training_manuals": 3
+   }
+  },
+  {
+   "id": "W000100",
+   "wave": 100,
+   "name": "Veteran Contracts",
+   "text": "Contracts and Champion Hunts are posted at the gate. Speed 4× can be bought.",
+   "opens": [
+    "contracts",
+    "hunt"
+   ],
+   "rewards": {
+    "gems": 30,
+    "training_manuals": 6,
+    "boss_sigils": 5
+   }
+  },
+  {
+   "id": "W000250",
+   "wave": 250,
+   "name": "The far regions",
+   "text": "New expedition regions, and the first advanced structures.",
+   "opens": [
+    "regions"
+   ],
+   "rewards": {
+    "gems": 40,
+    "arcane_dust": 120
+   }
+  },
+  {
+   "id": "W000500",
+   "wave": 500,
+   "name": "Rift Defense",
+   "text": "Rifts tear open beside the road. Lane specialists wanted.",
+   "opens": [
+    "rift"
+   ],
+   "rewards": {
+    "gems": 60,
+    "essence": 100
+   }
+  },
+  {
+   "id": "W001000",
+   "wave": 1000,
+   "name": "Relic Delves",
+   "text": "The old vaults can be entered: rooms, routes and set pieces.",
+   "opens": [
+    "delve"
+   ],
+   "rewards": {
+    "gems": 80,
+    "relic_fragments": 60
+   }
+  },
+  {
+   "id": "W002000",
+   "wave": 2000,
+   "name": "Unquiet realms",
+   "text": "Realms change their rules. Bosses bring company.",
+   "opens": [],
+   "rewards": {
+    "gems": 100,
+    "arcane_dust": 600
+   }
+  },
+  {
+   "id": "W004000",
+   "wave": 4000,
+   "name": "World Restoration",
+   "text": "The outpost starts to mend what the bells could not.",
+   "opens": [
+    "restoration"
+   ],
+   "rewards": {
+    "gems": 120,
+    "timber": 4000,
+    "stone": 4000
+   }
+  },
+  {
+   "id": "W007500",
+   "wave": 7500,
+   "name": "Convergence",
+   "text": "All realms lend their creatures to one road.",
+   "opens": [],
+   "rewards": {
+    "gems": 150,
+    "training_manuals": 60
+   }
+  },
+  {
+   "id": "W010000",
+   "wave": 10000,
+   "name": "Chrono Citadel",
+   "text": "A tower where every floor has its own hour.",
+   "opens": [
+    "citadel"
+   ],
+   "rewards": {
+    "gems": 200,
+    "essence": 3000
+   }
+  },
+  {
+   "id": "W015000",
+   "wave": 15000,
+   "name": "Masters of the watch",
+   "text": "Fighters learn the deep perks of their path, and Rare gear or better belongs to sets.",
+   "opens": [
+    "sets",
+    "mastery"
+   ],
+   "rewards": {
+    "gems": 250,
+    "iron": 20000
+   }
+  },
+  {
+   "id": "W025000",
+   "wave": 25000,
+   "name": "Celestial Expedition",
+   "text": "Teams may leave for the constellations.",
+   "opens": [
+    "celestial"
+   ],
+   "rewards": {
+    "gems": 300,
+    "arcane_dust": 20000
+   }
+  },
+  {
+   "id": "W040000",
+   "wave": 40000,
+   "name": "Rift convergence",
+   "text": "Threefold rifts open in Rift Defense: three surges at once, triple shards.",
+   "opens": [
+    "threefold"
+   ],
+   "rewards": {
+    "gems": 400,
+    "relic_fragments": 1500
+   }
+  },
+  {
+   "id": "W060000",
+   "wave": 60000,
+   "name": "Eternal Gauntlet",
+   "text": "Bosses without pause. The gate keeps count.",
+   "opens": [
+    "gauntlet"
+   ],
+   "rewards": {
+    "gems": 500,
+    "boss_sigils": 2000
+   }
+  },
+  {
+   "id": "W080000",
+   "wave": 80000,
+   "name": "Instability",
+   "text": "The ground itself is tired. On every third wave two rules hold at once.",
+   "opens": [
+    "instability"
+   ],
+   "rewards": {
+    "gems": 600,
+    "essence": 100000
+   }
+  },
+  {
+   "id": "W100000",
+   "wave": 100000,
+   "name": "Transcendent Crucible",
+   "text": "The archive has no last page. Neither does the road.",
+   "opens": [
+    "crucible"
+   ],
+   "rewards": {
+    "gems": 1000,
+    "training_manuals": 1000
+   }
+  }
+ ]
+}

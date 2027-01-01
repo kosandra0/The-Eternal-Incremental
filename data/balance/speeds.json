@@ -1,0 +1,9 @@
+{"version":1,"note":"One-time permanent purchases with Coins. `wave` is the best wave ever cleared that opens the tier; 0 means no gate.","tiers":[
+{"x":1,"coins":0,"wave":0},
+{"x":2,"coins":6000,"wave":0},
+{"x":3,"coins":40000,"wave":0},
+{"x":4,"coins":250000,"wave":100},
+{"x":5,"coins":1500000,"wave":500},
+{"x":8,"coins":15000000,"wave":1000},
+{"x":10,"coins":150000000,"wave":4000},
+{"x":12,"coins":1500000000,"wave":10000}]}

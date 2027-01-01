@@ -1,0 +1,11 @@
+.godot/
+/build/
+*.tmp
+# Planning and development-record documents stay local
+MASTER_DEVELOPMENT.md
+DEVELOPMENT_STATUS.md
+*Implementation_Spec*.md
+*Implementation_Plan*.md
+# Baked from code: tools/bake/bake.gd --pack=...
+/packs/*/models/
+__pycache__/

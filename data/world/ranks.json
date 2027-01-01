@@ -1,0 +1,22 @@
+{
+ "version": 1,
+ "ranks": [
+  {"wave": 0, "name": "Lamp Bearer", "text": "Carries the light to the gate."},
+  {"wave": 25, "name": "Gatehand", "text": "Knows how the gate sounds when it holds."},
+  {"wave": 50, "name": "Watcher", "text": "Has seen the road at every hour."},
+  {"wave": 100, "name": "Road Captain", "text": "Ten realms, one unbroken line."},
+  {"wave": 250, "name": "Pathfinder", "text": "Walks where the old maps end."},
+  {"wave": 500, "name": "Riftwarden", "text": "Keeps the tears in the road shut."},
+  {"wave": 1000, "name": "Vault Reader", "text": "Has read what the old rooms remember."},
+  {"wave": 2000, "name": "Realmwalker", "text": "At home under any rule."},
+  {"wave": 4000, "name": "Restorer", "text": "Mends what the bells could not."},
+  {"wave": 7500, "name": "Marshal of Ten Realms", "text": "Every realm answers the call."},
+  {"wave": 10000, "name": "Hourkeeper", "text": "Climbs where every floor has its own hour."},
+  {"wave": 15000, "name": "Master of the Watch", "text": "Teaches the paths to others."},
+  {"wave": 25000, "name": "Starward", "text": "Sends letters to the constellations."},
+  {"wave": 40000, "name": "Threefold Warden", "text": "Holds three rifts at once."},
+  {"wave": 60000, "name": "Keeper of the Count", "text": "The gate counts, and so do they."},
+  {"wave": 80000, "name": "Steady in the Shaking", "text": "Stands on ground that no longer does."},
+  {"wave": 100000, "name": "Eternal Commander", "text": "The archive has no last page."}
+ ]
+}

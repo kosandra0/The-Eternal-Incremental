@@ -1,0 +1,416 @@
+{
+ "version": 1,
+ "synergies": [
+  {
+   "id": "SYN-01",
+   "name": "Shield Wall",
+   "text": "2 fighters in the front row",
+   "cond": {
+    "row": "front",
+    "n": 2
+   },
+   "mods": {
+    "hp:front": 0.15,
+    "guard:all": 0.04
+   }
+  },
+  {
+   "id": "SYN-02",
+   "name": "Firing Line",
+   "text": "3 fighters in the back row",
+   "cond": {
+    "row": "back",
+    "n": 3
+   },
+   "mods": {
+    "dmg:ranged": 0.15
+   }
+  },
+  {
+   "id": "SYN-03",
+   "name": "Old Growth",
+   "text": "3 Nature fighters",
+   "cond": {
+    "element": "Nature",
+    "n": 3
+   },
+   "mods": {
+    "hp:all": 0.12,
+    "heal_power": 0.15
+   }
+  },
+  {
+   "id": "SYN-04",
+   "name": "Open Book",
+   "text": "2 Arcane fighters",
+   "cond": {
+    "element": "Arcane",
+    "n": 2
+   },
+   "mods": {
+    "ability:all": 0.12
+   }
+  },
+  {
+   "id": "SYN-05",
+   "name": "Prism",
+   "text": "5 different elements",
+   "cond": {
+    "elements": 5
+   },
+   "mods": {
+    "dmg:elemental": 0.18
+   }
+  },
+  {
+   "id": "SYN-06",
+   "name": "Hunting Party",
+   "text": "A Ranger and an Assassin",
+   "cond": {
+    "families": [
+     "ranger",
+     "assassin"
+    ]
+   },
+   "mods": {
+    "mark_power": 0.2
+   }
+  },
+  {
+   "id": "SYN-07",
+   "name": "Steam Garden",
+   "text": "A Pyromancer and a Frost Adept",
+   "cond": {
+    "families": [
+     "pyromancer",
+     "frost"
+    ]
+   },
+   "mods": {
+    "status_dur": 0.2,
+    "dmg:elemental": 0.1
+   }
+  },
+  {
+   "id": "SYN-08",
+   "name": "Field Hospital",
+   "text": "A Healer behind 2 front fighters",
+   "cond": {
+    "families": [
+     "healer"
+    ],
+    "row": "front",
+    "n": 2
+   },
+   "mods": {
+    "heal_power": 0.25
+   }
+  },
+  {
+   "id": "SYN-09",
+   "name": "Working Order",
+   "text": "An Engineer and 2 structures",
+   "cond": {
+    "families": [
+     "engineer"
+    ],
+    "structures": 2
+   },
+   "mods": {
+    "sdmg:all": 0.2
+   }
+  },
+  {
+   "id": "SYN-10",
+   "name": "Full Muster",
+   "text": "9 fighters deployed",
+   "cond": {
+    "deployed": 9
+   },
+   "mods": {
+    "dmg:all": 0.15
+   }
+  },
+  {
+   "id": "SYN-11",
+   "name": "Kingslayers",
+   "text": "A Duelist and a Warden",
+   "cond": {
+    "families": [
+     "duelist",
+     "warden"
+    ]
+   },
+   "mods": {
+    "dmg_boss": 0.25
+   }
+  },
+  {
+   "id": "SYN-12",
+   "name": "Two Roads",
+   "text": "Fighters in 2 lanes",
+   "cond": {
+    "lanes_manned": 2
+   },
+   "mods": {
+    "lane_dmg": 0.15
+   }
+  },
+  {
+   "id": "SYN-13",
+   "name": "Mosswood Kin",
+   "text": "3 fighters from the same origin: Mosswood Kin",
+   "cond": {
+    "faction": "mosswood",
+    "n": 3
+   },
+   "mods": {
+    "hp:all": 0.1,
+    "heal_power": 0.15
+   }
+  },
+  {
+   "id": "SYN-14",
+   "name": "Harbour Guild",
+   "text": "3 fighters from the same origin: Harbour Guild",
+   "cond": {
+    "faction": "harbour",
+    "n": 3
+   },
+   "mods": {
+    "dmg:ranged": 0.1,
+    "range:all": 0.05
+   }
+  },
+  {
+   "id": "SYN-15",
+   "name": "Sunmeadow Farms",
+   "text": "3 fighters from the same origin: Sunmeadow Farms",
+   "cond": {
+    "faction": "sunmeadow",
+    "n": 3
+   },
+   "mods": {
+    "hp:all": 0.12
+   }
+  },
+  {
+   "id": "SYN-16",
+   "name": "Emberforge",
+   "text": "3 fighters from the same origin: Emberforge",
+   "cond": {
+    "faction": "emberforge",
+    "n": 3
+   },
+   "mods": {
+    "burn_power": 0.25
+   }
+  },
+  {
+   "id": "SYN-17",
+   "name": "Frosthollow",
+   "text": "3 fighters from the same origin: Frosthollow",
+   "cond": {
+    "faction": "frosthollow",
+    "n": 3
+   },
+   "mods": {
+    "chill_power": 0.15,
+    "status_dur": 0.1
+   }
+  },
+  {
+   "id": "SYN-18",
+   "name": "Brasswright Union",
+   "text": "3 fighters from the same origin: Brasswright Union",
+   "cond": {
+    "faction": "brasswright",
+    "n": 3
+   },
+   "mods": {
+    "device_power": 0.3,
+    "sdmg:all": 0.12
+   }
+  },
+  {
+   "id": "SYN-19",
+   "name": "Night Market",
+   "text": "3 fighters from the same origin: Night Market",
+   "cond": {
+    "faction": "nightmarket",
+    "n": 3
+   },
+   "mods": {
+    "critdmg:all": 0.25
+   }
+  },
+  {
+   "id": "SYN-20",
+   "name": "Skyreach Riders",
+   "text": "3 fighters from the same origin: Skyreach Riders",
+   "cond": {
+    "faction": "skyreach",
+    "n": 3
+   },
+   "mods": {
+    "aspd:all": 0.08
+   }
+  },
+  {
+   "id": "SYN-21",
+   "name": "Dune Caravan",
+   "text": "3 fighters from the same origin: Dune Caravan",
+   "cond": {
+    "faction": "dune",
+    "n": 3
+   },
+   "mods": {
+    "dmg_boss": 0.15
+   }
+  },
+  {
+   "id": "SYN-22",
+   "name": "Lantern Order",
+   "text": "3 fighters from the same origin: Lantern Order",
+   "cond": {
+    "faction": "lantern",
+    "n": 3
+   },
+   "mods": {
+    "heal_power": 0.3
+   }
+  },
+  {
+   "id": "SYN-23",
+   "name": "Reedmarsh",
+   "text": "3 fighters from the same origin: Reedmarsh",
+   "cond": {
+    "faction": "reedmarsh",
+    "n": 3
+   },
+   "mods": {
+    "debuff_power": 0.2
+   }
+  },
+  {
+   "id": "SYN-24",
+   "name": "Stonefold Clans",
+   "text": "3 fighters from the same origin: Stonefold Clans",
+   "cond": {
+    "faction": "stonefold",
+    "n": 3
+   },
+   "mods": {
+    "guard:all": 0.05
+   }
+  },
+  {
+   "id": "SYN-25",
+   "name": "Inkwell Academy",
+   "text": "3 fighters from the same origin: Inkwell Academy",
+   "cond": {
+    "faction": "inkwell",
+    "n": 3
+   },
+   "mods": {
+    "ability:all": 0.12
+   }
+  },
+  {
+   "id": "SYN-26",
+   "name": "Carnival of Echoes",
+   "text": "3 fighters from the same origin: Carnival of Echoes",
+   "cond": {
+    "faction": "carnival",
+    "n": 3
+   },
+   "mods": {
+    "buff_power": 0.2
+   }
+  },
+  {
+   "id": "SYN-27",
+   "name": "Moonwell Court",
+   "text": "3 fighters from the same origin: Moonwell Court",
+   "cond": {
+    "faction": "moonwell",
+    "n": 3
+   },
+   "mods": {
+    "cdr:all": 0.05
+   }
+  },
+  {
+   "id": "SYN-28",
+   "name": "Fungal Deep",
+   "text": "3 fighters from the same origin: Fungal Deep",
+   "cond": {
+    "faction": "fungal",
+    "n": 3
+   },
+   "mods": {
+    "summon_power": 0.3
+   }
+  },
+  {
+   "id": "SYN-29",
+   "name": "Coral Throne",
+   "text": "3 fighters from the same origin: Coral Throne",
+   "cond": {
+    "faction": "coral",
+    "n": 3
+   },
+   "mods": {
+    "dmg:elemental": 0.12
+   }
+  },
+  {
+   "id": "SYN-30",
+   "name": "Clockwork Citadel",
+   "text": "3 fighters from the same origin: Clockwork Citadel",
+   "cond": {
+    "faction": "clockwork",
+    "n": 3
+   },
+   "mods": {
+    "cdr:all": 0.06
+   }
+  },
+  {
+   "id": "SYN-31",
+   "name": "Rift Wanderers",
+   "text": "3 fighters from the same origin: Rift Wanderers",
+   "cond": {
+    "faction": "rift",
+    "n": 3
+   },
+   "mods": {
+    "dmg_opener": 0.2
+   }
+  },
+  {
+   "id": "SYN-32",
+   "name": "Starfall Host",
+   "text": "3 fighters from the same origin: Starfall Host",
+   "cond": {
+    "faction": "starfall",
+    "n": 3
+   },
+   "mods": {
+    "crit:all": 0.05
+   }
+  },
+  {
+   "id": "SYN-33",
+   "name": "The Unwritten",
+   "text": "3 fighters from the same origin: The Unwritten",
+   "cond": {
+    "faction": "unwritten",
+    "n": 3
+   },
+   "mods": {
+    "dmg:all": 0.12
+   }
+  }
+ ]
+}

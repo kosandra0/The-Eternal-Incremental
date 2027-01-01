@@ -1,0 +1,871 @@
+{
+ "id": "masquerade",
+ "format": 1,
+ "mods": {
+  "x:dmg:all": 0.2,
+  "x:crit_hit": 0.15,
+  "x:summon_power": 0.3
+ },
+ "theme": {
+  "name": "Moonsilk",
+  "text": "Violet silk, silver thread and very little light.",
+  "dark": true,
+  "colours": {
+   "paper": "#261f38",
+   "card": "#322848",
+   "deep": "#1b152a",
+   "ink": "#f8f0ff",
+   "soft": "#c6b6dc",
+   "line": "#655488",
+   "brown": "#d0b0f0",
+   "green": "#98d8a8",
+   "terra": "#f0a0c0",
+   "gold": "#f2d48a",
+   "blue": "#a0b8ff",
+   "red": "#ff8ca0",
+   "green_b": "#47754e",
+   "terra_b": "#8a3f78",
+   "good": "#344a48",
+   "warm": "#52405c"
+  },
+  "field": {
+   "sun": "#d4c8f4",
+   "sun_e": 0.78,
+   "amb": "#9a8cc8",
+   "amb_e": 0.88,
+   "fog": "#4c3c78"
+  },
+  "id": "pack_masquerade",
+  "unlock": {
+   "pack": "masquerade"
+  }
+ },
+ "button": {
+  "name": "Halo",
+  "text": "A thin line and a glow. Very mysterious.",
+  "radius": [
+   12,
+   12,
+   12,
+   12
+  ],
+  "border": 1,
+  "bottom": 1,
+  "glow": 7,
+  "id": "pack_masquerade"
+ },
+ "scenery": {
+  "name": "The Midnight Garden",
+  "text": "Moon gates, tall mushrooms and hedges with opinions.",
+  "kit": "moon",
+  "weather": "motes",
+  "ambience": "mystic",
+  "ground": "#5c6488",
+  "ground2": "#707a9c",
+  "path": "#b4a8c0",
+  "edge": "#6a5a94",
+  "rock": "#7a74a4",
+  "foliage": [
+   "#4a5a94",
+   "#6050a0",
+   "#3f6a8c"
+  ],
+  "accent": [
+   "#e8b0f0",
+   "#b0e0ff",
+   "#ffe0a0"
+  ],
+  "sun": "#dcd4fa",
+  "sun_e": 0.86,
+  "amb": "#9c90cc",
+  "amb_e": 0.8,
+  "fog": "#7466b0",
+  "life": "quiet",
+  "id": "pack_masquerade"
+ },
+ "track": {
+  "name": "Everyone Else's Face",
+  "bpm": 100,
+  "prog": [
+   "Am",
+   "Em",
+   "F",
+   "C",
+   "Dm",
+   "Am",
+   "B",
+   "Em"
+  ],
+  "scale": [
+   0,
+   2,
+   3,
+   5,
+   7,
+   8,
+   11
+  ],
+  "seed": 523,
+  "style": "field",
+  "id": "pack_masquerade"
+ },
+ "faction": {
+  "id": "pack_masquerade",
+  "name": "The Uninvited",
+  "text": "They come to every ball. Nobody remembers sending the letters.",
+  "emblem": "moon",
+  "pack": "masquerade"
+ },
+ "fighters": [
+  {
+   "id": "FTR-9501",
+   "name": "Lady Nocturne",
+   "role": "Dancer",
+   "families": [
+    "bard",
+    "dancer"
+   ],
+   "faction": "pack_masquerade",
+   "element": "Arcane",
+   "rarity": "Common",
+   "row": "mid",
+   "wave": 1000,
+   "pack": "masquerade",
+   "catalogue": true,
+   "hp": 1.2,
+   "interval": 0.73,
+   "range": 8.6,
+   "armour": 5,
+   "crit": 0.15,
+   "shot": "dagger",
+   "attack": {
+    "kind": "bounce",
+    "coef": 0.5
+   },
+   "policy": "nearest",
+   "passive": {
+    "text": "Attacks bounce to a second enemy and back for 50% each time. Deals 53% more damage to enemies below 35% health.",
+    "when": [
+     [
+      "wounded",
+      0.53,
+      0
+     ]
+    ]
+   },
+   "abilities": [
+    {
+     "name": "Rune Prompt",
+     "cd": 20,
+     "text": "Every other fighter's abilities are ready 2 seconds sooner.",
+     "fx": [
+      {
+       "type": "refund",
+       "seconds": 2
+      }
+     ]
+    },
+    {
+     "name": "Mystic Ground",
+     "cd": 15,
+     "text": "Marks the ground for 4 seconds: 55% damage every second to all inside.",
+     "fx": [
+      {
+       "type": "field",
+       "radius": 2.4,
+       "dur": 4,
+       "coef": 0.55
+      }
+     ]
+    }
+   ],
+   "atk": 0.389,
+   "lore": "Has danced with every host and thanked none. Was told to stay home by the outpost cook. Did not.",
+   "evolution": "A cleaner line, a brighter bell staff, the same stubborn look.",
+   "look": {
+    "build": "standard",
+    "race": "crowkin",
+    "pal": [
+     "#784992",
+     "#e3b8e4",
+     "#e9e1f2",
+     "#b8a8d0",
+     "#3a2c50",
+     "#f0b0ff"
+    ],
+    "skin": "#6a6070",
+    "outfit": "dress",
+    "legs": "fitted",
+    "leg_col": "#402752",
+    "boots": "boots",
+    "hat": "top_hat",
+    "hat_col": "#784992",
+    "hair_front": "none",
+    "hair_back": "none",
+    "hair_col": "#6a6070",
+    "fur2": "#f4e4c8",
+    "eye_col": "#c4632a",
+    "mouth": "firm",
+    "sleeve": "puff",
+    "back": "cape",
+    "back_col": "#784992",
+    "weapon": "bell_staff",
+    "off": "fan",
+    "pet": "moth",
+    "pet_col": "#e9e1f2",
+    "pet_col2": "#f6ead4",
+    "emblem": "moon",
+    "aura": "runes"
+   }
+  },
+  {
+   "id": "FTR-9502",
+   "name": "The Second Guest",
+   "role": "Shadow Dancer",
+   "families": [
+    "shadow_dancer",
+    "assassin"
+   ],
+   "faction": "pack_masquerade",
+   "element": "Arcane",
+   "rarity": "Uncommon",
+   "row": "mid",
+   "wave": 1350,
+   "pack": "masquerade",
+   "catalogue": true,
+   "hp": 1.11,
+   "interval": 0.67,
+   "range": 7.0,
+   "armour": 5,
+   "crit": 0.17,
+   "shot": "dagger",
+   "attack": {
+    "kind": "drain",
+    "share": 0.01
+   },
+   "policy": "strongest",
+   "passive": {
+    "text": "Every attack restores 1% of own health. Deals 37% more damage to an enemy that stands alone.",
+    "when": [
+     [
+      "lonely",
+      0.37,
+      0
+     ]
+    ]
+   },
+   "abilities": [
+    {
+     "name": "Mystic Vow",
+     "cd": 17,
+     "text": "Deals 55% more damage for 4 seconds.",
+     "fx": [
+      {
+       "type": "dmgbuff",
+       "amount": 0.55,
+       "dur": 4,
+       "scope": "self"
+      }
+     ]
+    },
+    {
+     "name": "Prism Cloud",
+     "cd": 12,
+     "text": "Bursts for 100% damage and applies Vulnerability to everyone hit.",
+     "fx": [
+      {
+       "type": "aoe",
+       "coef": 1.0,
+       "radius": 3.0,
+       "max": 8
+      },
+      {
+       "type": "status",
+       "id": "vulnerability",
+       "power": 0.2,
+       "dur": 5.0,
+       "radius": 3.0,
+       "max": 8
+      }
+     ]
+    }
+   ],
+   "atk": 1.438,
+   "lore": "Wears a mask under the mask. Fixes teaspoons for free if you listen to the story.",
+   "evolution": "The outfit is recut for speed; the crescent is balanced anew.",
+   "look": {
+    "build": "tall",
+    "race": "crowkin",
+    "pal": [
+     "#855ba0",
+     "#f6cef7",
+     "#efe8f7",
+     "#b8a8d0",
+     "#3a2c50",
+     "#f0b0ff"
+    ],
+    "skin": "#4a4458",
+    "outfit": "coat",
+    "legs": "baggy",
+    "leg_col": "#31254c",
+    "boots": "sandals",
+    "hat": "top_hat",
+    "hat_col": "#855ba0",
+    "hair_front": "none",
+    "hair_back": "none",
+    "hair_col": "#4a4458",
+    "fur2": "#e8e4e0",
+    "eye_col": "#3f8f6a",
+    "mood": "fierce",
+    "mouth": "firm",
+    "sleeve": "fitted",
+    "shoulders": "feather",
+    "back": "short_cape",
+    "back_col": "#efe8f7",
+    "weapon": "crescent",
+    "off": "fan",
+    "pet": "ghost",
+    "pet_col": "#c8b090",
+    "pet_col2": "#f6ead4",
+    "emblem": "moon",
+    "aura": "runes"
+   }
+  },
+  {
+   "id": "FTR-9503",
+   "name": "Harlequin Vesper",
+   "role": "Puppeteer",
+   "families": [
+    "summoner",
+    "puppeteer"
+   ],
+   "faction": "pack_masquerade",
+   "element": "Shadow",
+   "rarity": "Rare",
+   "row": "mid",
+   "wave": 1900,
+   "pack": "masquerade",
+   "catalogue": true,
+   "hp": 1.08,
+   "interval": 1.14,
+   "range": 9.6,
+   "armour": 3,
+   "crit": 0.06,
+   "shot": "orb",
+   "chain": 1,
+   "policy": "weakest",
+   "passive": {
+    "text": "Attacks leap to 1 more enemy. After a kill, deals 48% more damage for 5 seconds.",
+    "on_kill": {
+     "type": "damage",
+     "amount": 0.48,
+     "dur": 5
+    }
+   },
+   "abilities": [
+    {
+     "name": "Gloom Company",
+     "cd": 11,
+     "text": "Calls a giant bee for 14 seconds. Up to 3 at once.",
+     "fx": [
+      {
+       "type": "summon",
+       "kind": "bee",
+       "coef": 0.71,
+       "interval": 1.0,
+       "life": 14,
+       "cap": 3,
+       "range": 8
+      }
+     ]
+    },
+    {
+     "name": "Hollow Combo",
+     "cd": 9,
+     "text": "5 quick strikes for 260% damage in all.",
+     "fx": [
+      {
+       "type": "hit",
+       "coef": 0.52,
+       "count": 5
+      }
+     ]
+    }
+   ],
+   "atk": 0.537,
+   "lore": "Arrives at midnight and leaves before it. Smiles before the first blow and after the last.",
+   "evolution": "Trim and emblem gain a second colour; the fan grows heavier.",
+   "look": {
+    "build": "tall",
+    "race": "foxkin",
+    "pal": [
+     "#923e82",
+     "#a9cef7",
+     "#f7e8f0",
+     "#c0a0b8",
+     "#402840",
+     "#ffc0e8"
+    ],
+    "skin": "#8a8f9c",
+    "outfit": "tunic",
+    "legs": "bare",
+    "leg_col": "#a9cef7",
+    "boots": "sandals",
+    "hat": "top_hat",
+    "hat_col": "#a9cef7",
+    "hair_front": "none",
+    "hair_back": "none",
+    "hair_col": "#8a8f9c",
+    "fur2": "#f4e4c8",
+    "eye_col": "#3f8f6a",
+    "mouth": "smile",
+    "sleeve": "bare",
+    "gloves": "on",
+    "shoulders": "feather",
+    "back": "fairy",
+    "back_col": "#a9cef7",
+    "weapon": "fan",
+    "pet": "ghost",
+    "pet_col": "#923e82",
+    "pet_col2": "#f6ead4",
+    "belt": "pouches",
+    "emblem": "moon",
+    "aura": "runes"
+   }
+  },
+  {
+   "id": "FTR-9504",
+   "name": "Count Lantern",
+   "role": "Spellblade",
+   "families": [
+    "mage",
+    "duelist",
+    "spellblade"
+   ],
+   "faction": "pack_masquerade",
+   "element": "Arcane",
+   "rarity": "Epic",
+   "row": "mid",
+   "wave": 2800,
+   "pack": "masquerade",
+   "catalogue": true,
+   "hp": 1.6,
+   "interval": 0.89,
+   "range": 5.3,
+   "armour": 8,
+   "crit": 0.12,
+   "shot": "rune",
+   "attack": {
+    "kind": "bounce",
+    "coef": 0.4
+   },
+   "policy": "first",
+   "passive": {
+    "text": "Attacks bounce to a second enemy and back for 40% each time. Deals 25% more damage to bosses and elites.",
+    "vs_boss": 0.25
+   },
+   "abilities": [
+    {
+     "name": "Sigil Focus",
+     "cd": 13,
+     "text": "Deals 45% more damage for 5 seconds.",
+     "fx": [
+      {
+       "type": "dmgbuff",
+       "amount": 0.45,
+       "dur": 5,
+       "scope": "self"
+      }
+     ]
+    },
+    {
+     "name": "Astral Combo",
+     "cd": 8,
+     "text": "5 quick strikes for 270% damage in all.",
+     "fx": [
+      {
+       "type": "hit",
+       "coef": 0.54,
+       "count": 5
+      }
+     ]
+    }
+   ],
+   "atk": 0.979,
+   "lore": "Has danced with every host and thanked none. Never late, never early, never asked about mirrors after dark.",
+   "evolution": "Small lights gather around the sword.",
+   "look": {
+    "build": "tall",
+    "pal": [
+     "#8c3891",
+     "#a4d8f7",
+     "#f7e7f1",
+     "#c0a0b8",
+     "#402840",
+     "#ffc0e8"
+    ],
+    "skin": 5,
+    "outfit": "coat",
+    "legs": "fitted",
+    "leg_col": "#462b45",
+    "boots": "tall",
+    "hat": "tricorn",
+    "hat_col": "#8c3891",
+    "hair_front": "one_eye",
+    "hair_back": "bob",
+    "hair_col": "#a8652f",
+    "eye_col": "#6b8f3a",
+    "mood": "calm",
+    "mouth": "smile",
+    "sleeve": "wraps",
+    "shoulders": "feather",
+    "back": "short_cape",
+    "back_col": "#f7e7f1",
+    "weapon": "sword",
+    "off": "orb_off",
+    "pet": "cat",
+    "pet_col": "#c8b090",
+    "pet_col2": "#f6ead4",
+    "belt": "pouches",
+    "emblem": "moon",
+    "aura": "runes"
+   }
+  },
+  {
+   "id": "FTR-9505",
+   "name": "Mira Halfmoon",
+   "role": "Rune Scribe",
+   "families": [
+    "rune_scribe",
+    "mage",
+    "ranged"
+   ],
+   "faction": "pack_masquerade",
+   "element": "Arcane",
+   "rarity": "Epic",
+   "row": "back",
+   "wave": 4500,
+   "pack": "masquerade",
+   "catalogue": true,
+   "hp": 1.18,
+   "interval": 1.46,
+   "range": 11.7,
+   "armour": 2,
+   "crit": 0.08,
+   "shot": "rune",
+   "attack": {
+    "kind": "heavy",
+    "every": 3,
+    "coef": 2.8
+   },
+   "policy": "first",
+   "passive": {
+    "text": "Every third attack hits for 280%. Deals 36% more damage to poisoned enemies.",
+    "when": [
+     [
+      "poisoned",
+      0.36,
+      0
+     ]
+    ]
+   },
+   "abilities": [
+    {
+     "name": "Rune Order",
+     "cd": 20,
+     "text": "The lane deals 30% more damage for 7 seconds.",
+     "fx": [
+      {
+       "type": "dmgbuff",
+       "amount": 0.3,
+       "dur": 7,
+       "scope": "lane"
+      }
+     ]
+    },
+    {
+     "name": "Cipher Cloud",
+     "cd": 9,
+     "text": "Bursts for 120% damage and applies Vulnerability to everyone hit.",
+     "fx": [
+      {
+       "type": "aoe",
+       "coef": 1.2,
+       "radius": 3.2,
+       "max": 8
+      },
+      {
+       "type": "status",
+       "id": "vulnerability",
+       "power": 0.15,
+       "dur": 8.0,
+       "radius": 3.2,
+       "max": 8
+      }
+     ]
+    }
+   ],
+   "atk": 1.351,
+   "lore": "Wears a mask under the mask. Laughs at the wrong moment, every Tuesday.",
+   "evolution": "Small lights gather around the paintbrush.",
+   "look": {
+    "build": "slim",
+    "race": "elf",
+    "pal": [
+     "#39367d",
+     "#dacc76",
+     "#d8d3e8",
+     "#a0a0c8",
+     "#2c2c48",
+     "#c0d0ff"
+    ],
+    "skin": 0,
+    "outfit": "robe",
+    "legs": "fitted",
+    "leg_col": "#dacc76",
+    "boots": "shoes",
+    "hat": "mask_half",
+    "hat_col": "#dacc76",
+    "hair_front": "curls",
+    "hair_back": "bob",
+    "hair_col": "#b2492f",
+    "eye_col": "#8a5a2c",
+    "mouth": "smile",
+    "sleeve": "bell",
+    "gloves": "on",
+    "shoulders": "feather",
+    "back": "short_cape",
+    "back_col": "#39367d",
+    "weapon": "paintbrush",
+    "off": "map",
+    "pet": "cat",
+    "pet_col": "#d8d3e8",
+    "pet_col2": "#f6ead4",
+    "belt": "pouches",
+    "emblem": "moon",
+    "aura": "runes"
+   }
+  },
+  {
+   "id": "FTR-9506",
+   "name": "Nobody in Particular",
+   "role": "Summoner",
+   "families": [
+    "summoner"
+   ],
+   "faction": "pack_masquerade",
+   "element": "Shadow",
+   "rarity": "Legendary",
+   "row": "back",
+   "wave": 8000,
+   "pack": "masquerade",
+   "catalogue": true,
+   "hp": 1.26,
+   "interval": 1.25,
+   "range": 10.4,
+   "armour": 2,
+   "crit": 0.05,
+   "shot": "orb",
+   "policy": "nearest",
+   "passive": {
+    "text": "When falling, heals the squad by 12%.",
+    "on_down": {
+     "type": "heal_team",
+     "amount": 0.12
+    }
+   },
+   "abilities": [
+    {
+     "name": "Black Pack",
+     "cd": 8,
+     "text": "Calls a owl for 10 seconds. Up to 2 at once.",
+     "fx": [
+      {
+       "type": "summon",
+       "kind": "owl",
+       "coef": 0.93,
+       "interval": 0.8,
+       "life": 10,
+       "cap": 2,
+       "range": 9
+      }
+     ]
+    },
+    {
+     "name": "Dusk Aegis",
+     "cd": 19,
+     "text": "Shields the front row for 36% of own health.",
+     "fx": [
+      {
+       "type": "shield",
+       "coef": 0.36,
+       "dur": 7,
+       "scope": "front"
+      }
+     ]
+    }
+   ],
+   "atk": 0.809,
+   "lore": "Arrives at midnight and leaves before it. Has read one book eleven times. It is about warm bread.",
+   "evolution": "The colours deepen and the branch staff is bound in metal.",
+   "look": {
+    "build": "slim",
+    "race": "foxkin",
+    "pal": [
+     "#343793",
+     "#f7e077",
+     "#e4def7",
+     "#a0a0c8",
+     "#2c2c48",
+     "#c0d0ff"
+    ],
+    "skin": "#e0a060",
+    "outfit": "mantle",
+    "legs": "baggy",
+    "leg_col": "#f7e077",
+    "boots": "tall",
+    "hat": "veil",
+    "hat_col": "#f7e077",
+    "hair_front": "none",
+    "hair_back": "none",
+    "hair_col": "#e0a060",
+    "fur2": "#fff1dc",
+    "eye_col": "#c4632a",
+    "mood": "fierce",
+    "mouth": "grin",
+    "sleeve": "bell",
+    "gloves": "on",
+    "shoulders": "epaulette",
+    "back": "cape",
+    "back_col": "#e4def7",
+    "weapon": "branch_staff",
+    "off": "seedling",
+    "pet": "ghost",
+    "pet_col": "#d98a4a",
+    "pet_col2": "#f6ead4",
+    "belt": "pouches",
+    "emblem": "moon",
+    "aura": "runes"
+   }
+  }
+ ],
+ "synergy": {
+  "id": "SYN-P5",
+  "name": "The Last Dance",
+  "text": "3 fighters from the same origin: The Uninvited",
+  "cond": {
+   "faction": "pack_masquerade",
+   "n": 3
+  },
+  "mods": {
+   "critdmg:all": 0.25
+  }
+ },
+ "relic": {
+  "name": "Porcelain Smile",
+  "text": "Every tenth enemy defeated in a lane makes that lane 35% faster for 3 seconds. Healing −10%.",
+  "mods": {
+   "heal_power": -0.1,
+   "critdmg:all": 0.2
+  },
+  "rule": {
+   "type": "drum",
+   "amount": 0.35,
+   "cap": 0.8
+  },
+  "id": "REL-P5",
+  "wave": 1000,
+  "pack": "masquerade"
+ },
+ "plan": {
+  "name": "The Masked Ball",
+  "icon": "g_moon",
+  "text": "Every guest who falls gets up again, on our side.",
+  "who": "Fighter",
+  "dmg": 1.2,
+  "others": 1.0,
+  "mods": {
+   "x:summon_power": 0.5
+  },
+  "price": {
+   "x:hp:all": -0.1
+  },
+  "rule": {
+   "type": "masque",
+   "every": 6,
+   "coef": 1.1,
+   "life": 9.0
+  },
+  "rule_text": "Every sixth enemy that falls rises as a ghost and fights 9 seconds for whoever defeated it.",
+  "id": "pack_masquerade",
+  "wave": 1000,
+  "pack": "masquerade",
+  "for": {}
+ },
+ "tale": {
+  "name": "The Host",
+  "text": "Everybody at the ball is a guest. That is the problem.",
+  "bonus": {
+   "x:crit_hit": 0.06
+  },
+  "chapters": [
+   {
+    "id": "masquerade1",
+    "name": "The cloakroom",
+    "text": "At most five fighters may take part.",
+    "rules": {
+     "max_fighters": 5
+    },
+    "waves": 5,
+    "pay": 0,
+    "ease": 2.2
+   },
+   {
+    "id": "masquerade2",
+    "name": "Quadrille",
+    "text": "Enemies walk much faster.",
+    "rules": {
+     "enemy_speed": 1.6
+    },
+    "waves": 5,
+    "pay": 0,
+    "ease": 0.9
+   },
+   {
+    "id": "masquerade3",
+    "name": "Whispers",
+    "text": "Abilities do not recharge.",
+    "rules": {
+     "silence": 1
+    },
+    "waves": 5,
+    "pay": 0,
+    "ease": 1.105
+   },
+   {
+    "id": "masquerade4",
+    "name": "Unmasking",
+    "text": "Twice as many enemies.",
+    "rules": {
+     "budget": 2.0,
+     "enemy_hp": 0.9
+    },
+    "waves": 5,
+    "pay": 0,
+    "ease": 0.8
+   },
+   {
+    "id": "masquerade5",
+    "name": "Midnight, again",
+    "text": "Fallen fighters stay down and structures stay cold.",
+    "rules": {
+     "no_revive": 1,
+     "no_structures": 1
+    },
+    "waves": 6,
+    "pay": 0,
+    "ease": 0.75
+   }
+  ]
+ }
+}

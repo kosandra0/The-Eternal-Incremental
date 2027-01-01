@@ -1,0 +1,995 @@
+{
+ "version": 1,
+ "branches": [
+  {
+   "id": "combat",
+   "name": "Combat Mathematics",
+   "nodes": [
+    {
+     "id": "RES-COM-01",
+     "name": "Even Footing",
+     "text": "All damage +6% per level.",
+     "mods": {
+      "dmg:all": 0.06
+     },
+     "max": 10,
+     "cost": 6,
+     "cost_growth": 1.55,
+     "time": 120,
+     "time_growth": 1.28,
+     "wave": 1,
+     "requires": null
+    },
+    {
+     "id": "RES-COM-02",
+     "name": "Weak Points",
+     "text": "Critical damage +8% per level.",
+     "mods": {
+      "critdmg:all": 0.08
+     },
+     "max": 10,
+     "cost": 10,
+     "cost_growth": 1.55,
+     "time": 240,
+     "time_growth": 1.28,
+     "wave": 12,
+     "requires": "RES-COM-01"
+    },
+    {
+     "id": "RES-COM-03",
+     "name": "Angle of Entry",
+     "text": "Ignores 2% of armour per level.",
+     "mods": {
+      "pen:all": 0.02
+     },
+     "max": 10,
+     "cost": 16,
+     "cost_growth": 1.55,
+     "time": 420,
+     "time_growth": 1.28,
+     "wave": 20,
+     "requires": "RES-COM-02"
+    },
+    {
+     "id": "RES-COM-04",
+     "name": "Opening Volley",
+     "text": "Damage to enemies above 80% health +8% per level.",
+     "mods": {
+      "dmg_opener": 0.08
+     },
+     "max": 8,
+     "cost": 30,
+     "cost_growth": 1.55,
+     "time": 900,
+     "time_growth": 1.28,
+     "wave": 34,
+     "requires": "RES-COM-03"
+    },
+    {
+     "id": "RES-COM-05",
+     "name": "Finishing Proof",
+     "text": "Damage to enemies below 30% health +10% per level.",
+     "mods": {
+      "dmg_finisher": 0.1
+     },
+     "max": 8,
+     "cost": 60,
+     "cost_growth": 1.55,
+     "time": 1800,
+     "time_growth": 1.28,
+     "wave": 52,
+     "requires": "RES-COM-04"
+    },
+    {
+     "id": "RES-COM-06",
+     "name": "Compound Force",
+     "text": "Multiplies all damage by 1.15 per level.",
+     "mods": {
+      "x:dmg:all": 0.15
+     },
+     "max": 12,
+     "cost": 160,
+     "cost_growth": 1.55,
+     "time": 5400,
+     "time_growth": 1.28,
+     "wave": 80,
+     "requires": "RES-COM-05"
+    }
+   ]
+  },
+  {
+   "id": "training",
+   "name": "Fighter Training",
+   "nodes": [
+    {
+     "id": "RES-TRA-01",
+     "name": "Morning Drills",
+     "text": "Fighter level costs −2% per level.",
+     "mods": {
+      "cost:level": 0.02
+     },
+     "max": 10,
+     "cost": 6,
+     "cost_growth": 1.55,
+     "time": 150,
+     "time_growth": 1.28,
+     "wave": 10,
+     "requires": null
+    },
+    {
+     "id": "RES-TRA-02",
+     "name": "Endurance",
+     "text": "Fighter health +8% per level.",
+     "mods": {
+      "hp:all": 0.08
+     },
+     "max": 12,
+     "cost": 8,
+     "cost_growth": 1.55,
+     "time": 200,
+     "time_growth": 1.28,
+     "wave": 12,
+     "requires": "RES-TRA-01"
+    },
+    {
+     "id": "RES-TRA-03",
+     "name": "Shared Lessons",
+     "text": "Fighter XP +8% per level.",
+     "mods": {
+      "xp_gain": 0.08
+     },
+     "max": 10,
+     "cost": 14,
+     "cost_growth": 1.55,
+     "time": 360,
+     "time_growth": 1.28,
+     "wave": 18,
+     "requires": "RES-TRA-02"
+    },
+    {
+     "id": "RES-TRA-04",
+     "name": "Second Wind",
+     "text": "Fallen fighters return 6% sooner per level.",
+     "mods": {
+      "revive_speed": 0.06
+     },
+     "max": 8,
+     "cost": 20,
+     "cost_growth": 1.55,
+     "time": 600,
+     "time_growth": 1.28,
+     "wave": 25,
+     "requires": "RES-TRA-03"
+    },
+    {
+     "id": "RES-TRA-05",
+     "name": "Deep Practice",
+     "text": "Mastery gain +10% per level.",
+     "mods": {
+      "mastery_gain": 0.1
+     },
+     "max": 10,
+     "cost": 45,
+     "cost_growth": 1.55,
+     "time": 1500,
+     "time_growth": 1.28,
+     "wave": 45,
+     "requires": "RES-TRA-04"
+    },
+    {
+     "id": "RES-TRA-06",
+     "name": "Echo Studies",
+     "text": "Echoes from bosses +15% per level.",
+     "mods": {
+      "echo_gain": 0.15
+     },
+     "max": 8,
+     "cost": 90,
+     "cost_growth": 1.55,
+     "time": 3600,
+     "time_growth": 1.28,
+     "wave": 70,
+     "requires": "RES-TRA-05"
+    }
+   ]
+  },
+  {
+   "id": "engineering",
+   "name": "Defensive Engineering",
+   "nodes": [
+    {
+     "id": "RES-ENG-01",
+     "name": "Braced Frames",
+     "text": "Structure damage +8% per level.",
+     "mods": {
+      "sdmg:all": 0.08
+     },
+     "max": 12,
+     "cost": 8,
+     "cost_growth": 1.55,
+     "time": 200,
+     "time_growth": 1.28,
+     "wave": 13,
+     "requires": null
+    },
+    {
+     "id": "RES-ENG-02",
+     "name": "Thicker Gate",
+     "text": "Gate health +10% per level.",
+     "mods": {
+      "gate_hp": 0.1
+     },
+     "max": 12,
+     "cost": 8,
+     "cost_growth": 1.55,
+     "time": 180,
+     "time_growth": 1.28,
+     "wave": 12,
+     "requires": "RES-ENG-01"
+    },
+    {
+     "id": "RES-ENG-03",
+     "name": "Standard Parts",
+     "text": "Structure costs −2% per level.",
+     "mods": {
+      "cost:structure": 0.02
+     },
+     "max": 10,
+     "cost": 18,
+     "cost_growth": 1.55,
+     "time": 480,
+     "time_growth": 1.28,
+     "wave": 22,
+     "requires": "RES-ENG-02"
+    },
+    {
+     "id": "RES-ENG-04",
+     "name": "Mortar and Lime",
+     "text": "The gate regenerates 0.2% per second per level.",
+     "mods": {
+      "gate_regen_pct": 0.002
+     },
+     "max": 5,
+     "cost": 40,
+     "cost_growth": 1.55,
+     "time": 1200,
+     "time_growth": 1.28,
+     "wave": 36,
+     "requires": "RES-ENG-03"
+    },
+    {
+     "id": "RES-ENG-05",
+     "name": "Fifth Plot",
+     "text": "Each lane gains one more structure plot.",
+     "mods": {
+      "extra_plot": 1
+     },
+     "max": 1,
+     "cost": 150,
+     "cost_growth": 1.55,
+     "time": 7200,
+     "time_growth": 1.28,
+     "wave": 60,
+     "requires": "RES-ENG-04"
+    },
+    {
+     "id": "RES-ENG-06",
+     "name": "Resonant Works",
+     "text": "Multiplies structure damage by 1.2 per level.",
+     "mods": {
+      "x:sdmg:all": 0.2
+     },
+     "max": 10,
+     "cost": 180,
+     "cost_growth": 1.55,
+     "time": 6000,
+     "time_growth": 1.28,
+     "wave": 85,
+     "requires": "RES-ENG-05"
+    }
+   ]
+  },
+  {
+   "id": "harvest",
+   "name": "Resource Harvesting",
+   "nodes": [
+    {
+     "id": "RES-HAR-01",
+     "name": "Fair Shares",
+     "text": "Coins +6% per level.",
+     "mods": {
+      "coin_gain": 0.06
+     },
+     "max": 12,
+     "cost": 6,
+     "cost_growth": 1.55,
+     "time": 150,
+     "time_growth": 1.28,
+     "wave": 10,
+     "requires": null
+    },
+    {
+     "id": "RES-HAR-02",
+     "name": "Careful Hands",
+     "text": "Materials +6% per level.",
+     "mods": {
+      "material_gain": 0.06
+     },
+     "max": 12,
+     "cost": 8,
+     "cost_growth": 1.55,
+     "time": 240,
+     "time_growth": 1.28,
+     "wave": 14,
+     "requires": "RES-HAR-01"
+    },
+    {
+     "id": "RES-HAR-03",
+     "name": "Deep Seams",
+     "text": "Mining output +10% per level.",
+     "mods": {
+      "mining_output": 0.1
+     },
+     "max": 10,
+     "cost": 14,
+     "cost_growth": 1.55,
+     "time": 420,
+     "time_growth": 1.28,
+     "wave": 20,
+     "requires": "RES-HAR-02"
+    },
+    {
+     "id": "RES-HAR-04",
+     "name": "Fourth Worker",
+     "text": "One more mining worker per level.",
+     "mods": {
+      "mining_workers": 1
+     },
+     "max": 4,
+     "cost": 40,
+     "cost_growth": 1.55,
+     "time": 1800,
+     "time_growth": 1.28,
+     "wave": 32,
+     "requires": "RES-HAR-03"
+    },
+    {
+     "id": "RES-HAR-05",
+     "name": "Tidy Ledgers",
+     "text": "Wave bonus +12% per level.",
+     "mods": {
+      "wave_bonus": 0.12
+     },
+     "max": 10,
+     "cost": 50,
+     "cost_growth": 1.55,
+     "time": 1500,
+     "time_growth": 1.28,
+     "wave": 48,
+     "requires": "RES-HAR-04"
+    },
+    {
+     "id": "RES-HAR-06",
+     "name": "Golden Season",
+     "text": "Multiplies coins by 1.15 per level.",
+     "mods": {
+      "x:coin_gain": 0.15
+     },
+     "max": 12,
+     "cost": 170,
+     "cost_growth": 1.55,
+     "time": 5400,
+     "time_growth": 1.28,
+     "wave": 82,
+     "requires": "RES-HAR-05"
+    }
+   ]
+  },
+  {
+   "id": "elements",
+   "name": "Elemental Studies",
+   "nodes": [
+    {
+     "id": "RES-ELE-01",
+     "name": "First Principles",
+     "text": "Elemental damage +7% per level.",
+     "mods": {
+      "dmg:elemental": 0.07
+     },
+     "max": 12,
+     "cost": 10,
+     "cost_growth": 1.55,
+     "time": 240,
+     "time_growth": 1.28,
+     "wave": 20,
+     "requires": null
+    },
+    {
+     "id": "RES-ELE-02",
+     "name": "Kindling",
+     "text": "Burn and Poison +10% per level.",
+     "mods": {
+      "burn_power": 0.1
+     },
+     "max": 10,
+     "cost": 16,
+     "cost_growth": 1.55,
+     "time": 480,
+     "time_growth": 1.28,
+     "wave": 25,
+     "requires": "RES-ELE-01"
+    },
+    {
+     "id": "RES-ELE-03",
+     "name": "Cold Logic",
+     "text": "Chill strength +4% per level.",
+     "mods": {
+      "chill_power": 0.04
+     },
+     "max": 8,
+     "cost": 20,
+     "cost_growth": 1.55,
+     "time": 600,
+     "time_growth": 1.28,
+     "wave": 28,
+     "requires": "RES-ELE-02"
+    },
+    {
+     "id": "RES-ELE-04",
+     "name": "Grounding",
+     "text": "Ignores 2% of elemental resistance per level.",
+     "mods": {
+      "resist_pen": 0.02
+     },
+     "max": 10,
+     "cost": 36,
+     "cost_growth": 1.55,
+     "time": 1200,
+     "time_growth": 1.28,
+     "wave": 42,
+     "requires": "RES-ELE-03"
+    },
+    {
+     "id": "RES-ELE-05",
+     "name": "Conductors",
+     "text": "Status effects last 5% longer per level.",
+     "mods": {
+      "status_dur": 0.05
+     },
+     "max": 8,
+     "cost": 60,
+     "cost_growth": 1.55,
+     "time": 2400,
+     "time_growth": 1.28,
+     "wave": 58,
+     "requires": "RES-ELE-04"
+    },
+    {
+     "id": "RES-ELE-06",
+     "name": "Unified Theory",
+     "text": "Multiplies elemental damage by 1.18 per level.",
+     "mods": {
+      "x:dmg:elemental": 0.18
+     },
+     "max": 10,
+     "cost": 190,
+     "cost_growth": 1.55,
+     "time": 6600,
+     "time_growth": 1.28,
+     "wave": 90,
+     "requires": "RES-ELE-05"
+    }
+   ]
+  },
+  {
+   "id": "logistics",
+   "name": "Expedition Logistics",
+   "nodes": [
+    {
+     "id": "RES-LOG-01",
+     "name": "Packed Lunches",
+     "text": "Expedition rewards +8% per level.",
+     "mods": {
+      "expedition_reward": 0.08
+     },
+     "max": 10,
+     "cost": 14,
+     "cost_growth": 1.55,
+     "time": 360,
+     "time_growth": 1.28,
+     "wave": 24,
+     "requires": null
+    },
+    {
+     "id": "RES-LOG-02",
+     "name": "Better Maps",
+     "text": "Expeditions finish 3% faster per level.",
+     "mods": {
+      "expedition_speed": 0.03
+     },
+     "max": 10,
+     "cost": 20,
+     "cost_growth": 1.55,
+     "time": 600,
+     "time_growth": 1.28,
+     "wave": 28,
+     "requires": "RES-LOG-01"
+    },
+    {
+     "id": "RES-LOG-03",
+     "name": "Lucky Finds",
+     "text": "Equipment finds +6% per level.",
+     "mods": {
+      "drop_rate": 0.06
+     },
+     "max": 8,
+     "cost": 36,
+     "cost_growth": 1.55,
+     "time": 1200,
+     "time_growth": 1.28,
+     "wave": 38,
+     "requires": "RES-LOG-02"
+    },
+    {
+     "id": "RES-LOG-04",
+     "name": "Extra Team",
+     "text": "One more expedition team.",
+     "mods": {
+      "expedition_teams": 1
+     },
+     "max": 1,
+     "cost": 120,
+     "cost_growth": 1.55,
+     "time": 5400,
+     "time_growth": 1.28,
+     "wave": 55,
+     "requires": "RES-LOG-03"
+    },
+    {
+     "id": "RES-LOG-05",
+     "name": "Field Notes",
+     "text": "Expeditions also grant Fighter XP; +15% per level.",
+     "mods": {
+      "expedition_xp": 0.15
+     },
+     "max": 6,
+     "cost": 70,
+     "cost_growth": 1.55,
+     "time": 3000,
+     "time_growth": 1.28,
+     "wave": 64,
+     "requires": "RES-LOG-04"
+    },
+    {
+     "id": "RES-LOG-06",
+     "name": "Safe Roads",
+     "text": "Dangers on expeditions fail to harm the team 4% more often per level.",
+     "mods": {
+      "expedition_safety": 0.04
+     },
+     "max": 8,
+     "cost": 95,
+     "cost_growth": 1.55,
+     "time": 3600,
+     "time_growth": 1.28,
+     "wave": 80,
+     "requires": "RES-LOG-05"
+    },
+    {
+     "id": "RES-LOG-07",
+     "name": "Keen Eyes",
+     "text": "Expeditions bring home finds 8% more often per level.",
+     "mods": {
+      "expedition_finds": 0.08
+     },
+     "max": 10,
+     "cost": 130,
+     "cost_growth": 1.55,
+     "time": 4800,
+     "time_growth": 1.28,
+     "wave": 105,
+     "requires": "RES-LOG-06"
+    },
+    {
+     "id": "RES-LOG-08",
+     "name": "Bigger Packs",
+     "text": "One more traveller in every team.",
+     "mods": {
+      "expedition_size": 1
+     },
+     "max": 1,
+     "cost": 420,
+     "cost_growth": 1.55,
+     "time": 10800,
+     "time_growth": 1.28,
+     "wave": 160,
+     "requires": "RES-LOG-07"
+    }
+   ]
+  },
+  {
+   "id": "offline",
+   "name": "Offline Operations",
+   "nodes": [
+    {
+     "id": "RES-OFF-01",
+     "name": "Night Watch",
+     "text": "Offline efficiency +2% per level.",
+     "mods": {
+      "offline_eff": 0.02
+     },
+     "max": 10,
+     "cost": 10,
+     "cost_growth": 1.55,
+     "time": 300,
+     "time_growth": 1.28,
+     "wave": 16,
+     "requires": null
+    },
+    {
+     "id": "RES-OFF-02",
+     "name": "Long Shift",
+     "text": "Offline limit +1 hour per level.",
+     "mods": {
+      "offline_cap": 1
+     },
+     "max": 12,
+     "cost": 16,
+     "cost_growth": 1.55,
+     "time": 600,
+     "time_growth": 1.28,
+     "wave": 22,
+     "requires": "RES-OFF-01"
+    },
+    {
+     "id": "RES-OFF-03",
+     "name": "Warm Kettles",
+     "text": "Offline materials +8% per level.",
+     "mods": {
+      "offline_materials": 0.08
+     },
+     "max": 8,
+     "cost": 30,
+     "cost_growth": 1.55,
+     "time": 1200,
+     "time_growth": 1.28,
+     "wave": 36,
+     "requires": "RES-OFF-02"
+    },
+    {
+     "id": "RES-OFF-04",
+     "name": "Standing Orders",
+     "text": "Offline Fighter XP +10% per level.",
+     "mods": {
+      "offline_xp": 0.1
+     },
+     "max": 8,
+     "cost": 50,
+     "cost_growth": 1.55,
+     "time": 2400,
+     "time_growth": 1.28,
+     "wave": 50,
+     "requires": "RES-OFF-03"
+    }
+   ]
+  },
+  {
+   "id": "automation",
+   "name": "Automation",
+   "nodes": [
+    {
+     "id": "RES-AUT-01",
+     "name": "Quartermaster",
+     "text": "Unlocks automatic upgrade buying.",
+     "mods": {
+      "auto_upgrades": 1
+     },
+     "max": 1,
+     "cost": 12,
+     "cost_growth": 1.55,
+     "time": 300,
+     "time_growth": 1.28,
+     "wave": 12,
+     "requires": null
+    },
+    {
+     "id": "RES-AUT-02",
+     "name": "Drill Sergeant",
+     "text": "Unlocks automatic fighter levelling.",
+     "mods": {
+      "auto_levels": 1
+     },
+     "max": 1,
+     "cost": 18,
+     "cost_growth": 1.55,
+     "time": 480,
+     "time_growth": 1.28,
+     "wave": 16,
+     "requires": "RES-AUT-01"
+    },
+    {
+     "id": "RES-AUT-03",
+     "name": "Second Attempt",
+     "text": "After a defeat, automatically tries again.",
+     "mods": {
+      "auto_retry": 1
+     },
+     "max": 1,
+     "cost": 24,
+     "cost_growth": 1.55,
+     "time": 600,
+     "time_growth": 1.28,
+     "wave": 20,
+     "requires": "RES-AUT-02"
+    },
+    {
+     "id": "RES-AUT-04",
+     "name": "Trail Office",
+     "text": "Unlocks automatic expedition restarts.",
+     "mods": {
+      "auto_expeditions": 1
+     },
+     "max": 1,
+     "cost": 50,
+     "cost_growth": 1.55,
+     "time": 1800,
+     "time_growth": 1.28,
+     "wave": 40,
+     "requires": "RES-AUT-03"
+    },
+    {
+     "id": "RES-AUT-05",
+     "name": "Sorting Table",
+     "text": "Unlocks opt-in salvage of Common items.",
+     "mods": {
+      "auto_salvage": 1
+     },
+     "max": 1,
+     "cost": 60,
+     "cost_growth": 1.55,
+     "time": 2400,
+     "time_growth": 1.28,
+     "wave": 44,
+     "requires": "RES-AUT-04"
+    },
+    {
+     "id": "RES-AUT-06",
+     "name": "Head Start",
+     "text": "After a Rebirth, begin 3 waves later per level.",
+     "mods": {
+      "start_wave": 3
+     },
+     "max": 10,
+     "cost": 90,
+     "cost_growth": 1.55,
+     "time": 3600,
+     "time_growth": 1.28,
+     "wave": 60,
+     "requires": "RES-AUT-05"
+    },
+    {
+     "id": "RES-AUT-07",
+     "name": "Master Builder",
+     "text": "Raises the gate and your structures while the reserve allows it.",
+     "mods": {
+      "auto_build": 1
+     },
+     "max": 1,
+     "cost": 2500,
+     "cost_growth": 1.55,
+     "time": 5400,
+     "time_growth": 1.28,
+     "wave": 501,
+     "requires": "RES-AUT-06"
+    },
+    {
+     "id": "RES-AUT-08",
+     "name": "Rite Keeper",
+     "text": "Evolves and ascends deployed fighters as soon as they are ready. Locked fighters are left alone.",
+     "mods": {
+      "auto_evolve": 1
+     },
+     "max": 1,
+     "cost": 5000,
+     "cost_growth": 1.55,
+     "time": 7200,
+     "time_growth": 1.28,
+     "wave": 1001,
+     "requires": "RES-AUT-07"
+    },
+    {
+     "id": "RES-AUT-09",
+     "name": "Night Smith",
+     "text": "Improves worn gear with spare Essence.",
+     "mods": {
+      "auto_forge": 1
+     },
+     "max": 1,
+     "cost": 9000,
+     "cost_growth": 1.55,
+     "time": 9000,
+     "time_growth": 1.28,
+     "wave": 2001,
+     "requires": "RES-AUT-08"
+    },
+    {
+     "id": "RES-AUT-10",
+     "name": "Archivist",
+     "text": "Starts the cheapest open research when a desk is free.",
+     "mods": {
+      "auto_research": 1
+     },
+     "max": 1,
+     "cost": 16000,
+     "cost_growth": 1.55,
+     "time": 10800,
+     "time_growth": 1.28,
+     "wave": 4001,
+     "requires": "RES-AUT-09"
+    },
+    {
+     "id": "RES-AUT-11",
+     "name": "Standing Policy",
+     "text": "A separate reserve for every currency.",
+     "mods": {
+      "auto_policy": 1
+     },
+     "max": 1,
+     "cost": 30000,
+     "cost_growth": 1.55,
+     "time": 14400,
+     "time_growth": 1.28,
+     "wave": 7501,
+     "requires": "RES-AUT-10"
+    }
+   ]
+  },
+  {
+   "id": "prestige",
+   "name": "Prestige Theory",
+   "nodes": [
+    {
+     "id": "RES-PRE-01",
+     "name": "Seed Saving",
+     "text": "Renewal Seeds +5% per level.",
+     "mods": {
+      "seed_gain": 0.05
+     },
+     "max": 12,
+     "cost": 60,
+     "cost_growth": 1.55,
+     "time": 2400,
+     "time_growth": 1.28,
+     "wave": 45,
+     "requires": null
+    },
+    {
+     "id": "RES-PRE-02",
+     "name": "Remembered Drills",
+     "text": "Start each Rebirth with fighters at +2 levels per level.",
+     "mods": {
+      "start_levels": 2
+     },
+     "max": 10,
+     "cost": 80,
+     "cost_growth": 1.55,
+     "time": 3600,
+     "time_growth": 1.28,
+     "wave": 55,
+     "requires": "RES-PRE-01"
+    },
+    {
+     "id": "RES-PRE-03",
+     "name": "Old Roots",
+     "text": "Earned seeds strengthen damage 4% more per level.",
+     "mods": {
+      "seed_power": 0.04
+     },
+     "max": 10,
+     "cost": 140,
+     "cost_growth": 1.55,
+     "time": 6000,
+     "time_growth": 1.28,
+     "wave": 75,
+     "requires": "RES-PRE-02"
+    },
+    {
+     "id": "RES-PRE-04",
+     "name": "Ancient Echo",
+     "text": "Ancient Sigils +5% per level.",
+     "mods": {
+      "sigil_gain": 0.05
+     },
+     "max": 10,
+     "cost": 320,
+     "cost_growth": 1.55,
+     "time": 14400,
+     "time_growth": 1.28,
+     "wave": 130,
+     "requires": "RES-PRE-03"
+    }
+   ]
+  },
+  {
+   "id": "restoration",
+   "name": "Realm Restoration",
+   "nodes": [
+    {
+     "id": "RES-RES-01",
+     "name": "Waymarkers",
+     "text": "Fighter range +1.5% per level.",
+     "mods": {
+      "range:all": 0.015
+     },
+     "max": 8,
+     "cost": 30,
+     "cost_growth": 1.55,
+     "time": 900,
+     "time_growth": 1.28,
+     "wave": 30,
+     "requires": null
+    },
+    {
+     "id": "RES-RES-02",
+     "name": "Mended Roads",
+     "text": "Coins from realms already cleared +5% per level.",
+     "mods": {
+      "coin_gain": 0.05
+     },
+     "max": 10,
+     "cost": 45,
+     "cost_growth": 1.55,
+     "time": 1800,
+     "time_growth": 1.28,
+     "wave": 44,
+     "requires": "RES-RES-01"
+    },
+    {
+     "id": "RES-RES-03",
+     "name": "Second Lane Survey",
+     "text": "Lane damage +6% per level.",
+     "mods": {
+      "lane_dmg": 0.06
+     },
+     "max": 10,
+     "cost": 60,
+     "cost_growth": 1.55,
+     "time": 2400,
+     "time_growth": 1.28,
+     "wave": 50,
+     "requires": "RES-RES-02"
+    },
+    {
+     "id": "RES-RES-04",
+     "name": "Boss Studies",
+     "text": "Damage to bosses +6% per level.",
+     "mods": {
+      "dmg_boss": 0.06
+     },
+     "max": 10,
+     "cost": 80,
+     "cost_growth": 1.55,
+     "time": 3000,
+     "time_growth": 1.28,
+     "wave": 62,
+     "requires": "RES-RES-03"
+    },
+    {
+     "id": "RES-RES-05",
+     "name": "Living Realm",
+     "text": "Multiplies fighter health by 1.15 per level.",
+     "mods": {
+      "x:hp:all": 0.15
+     },
+     "max": 10,
+     "cost": 170,
+     "cost_growth": 1.55,
+     "time": 6000,
+     "time_growth": 1.28,
+     "wave": 88,
+     "requires": "RES-RES-04"
+    }
+   ]
+  }
+ ]
+}

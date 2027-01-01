@@ -1,0 +1,833 @@
+{
+ "id": "clockwork",
+ "format": 1,
+ "mods": {
+  "x:tower_dmg": 0.5,
+  "x:dmg:all": 0.1,
+  "device_power": 0.15
+ },
+ "theme": {
+  "name": "Brasswork",
+  "text": "Polished brass, oiled wood and one red curtain.",
+  "dark": false,
+  "colours": {
+   "paper": "#efe2c6",
+   "card": "#f9f0da",
+   "deep": "#dccaa2",
+   "ink": "#33241a",
+   "soft": "#6a5340",
+   "line": "#b08a4c",
+   "brown": "#7c4a1e",
+   "green": "#4d6e3a",
+   "terra": "#a03a2e",
+   "gold": "#8f5d10",
+   "blue": "#3a6a86",
+   "red": "#a02c28",
+   "green_b": "#4d6e3a",
+   "terra_b": "#a03a2e",
+   "good": "#dbe3c2",
+   "warm": "#f4dca0"
+  },
+  "field": {
+   "sun": "#ffdca0",
+   "sun_e": 1.05,
+   "amb": "#d8c0a0",
+   "amb_e": 0.95,
+   "fog": "#e6cf9e"
+  },
+  "id": "pack_clockwork",
+  "unlock": {
+   "pack": "clockwork"
+  }
+ },
+ "button": {
+  "name": "Plate",
+  "text": "Cut corners, two rivets short of a machine.",
+  "radius": [
+   8,
+   8,
+   8,
+   8
+  ],
+  "detail": 1,
+  "border": 3,
+  "bottom": 5,
+  "id": "pack_clockwork"
+ },
+ "scenery": {
+  "name": "The Fairground",
+  "text": "Striped tents, a wheel that never stops and prizes nobody can win.",
+  "kit": "carnival",
+  "weather": "petals",
+  "ambience": "meadow",
+  "ground": "#8f9a56",
+  "ground2": "#a8ac62",
+  "path": "#d2ab74",
+  "edge": "#9a7448",
+  "rock": "#9a8c78",
+  "foliage": [
+   "#7a8a44",
+   "#95a050",
+   "#66763c"
+  ],
+  "accent": [
+   "#c8443a",
+   "#f0c050",
+   "#3f7f94"
+  ],
+  "sun": "#ffe6b4",
+  "sun_e": 1.08,
+  "amb": "#c8b89c",
+  "amb_e": 0.64,
+  "fog": "#e6d3a4",
+  "life": "meadow",
+  "id": "pack_clockwork"
+ },
+ "track": {
+  "name": "The Winding Waltz",
+  "bpm": 112,
+  "prog": [
+   "G",
+   "D",
+   "Em",
+   "C",
+   "G",
+   "B",
+   "C",
+   "D"
+  ],
+  "scale": [
+   0,
+   2,
+   4,
+   7,
+   9
+  ],
+  "seed": 212,
+  "style": "field",
+  "id": "pack_clockwork"
+ },
+ "faction": {
+  "id": "pack_clockwork",
+  "name": "The Winders",
+  "text": "Fairground engineers. Every one of them carries a key and none will say for what.",
+  "emblem": "gear",
+  "pack": "clockwork"
+ },
+ "fighters": [
+  {
+   "id": "FTR-9201",
+   "name": "Barker Tock",
+   "role": "Bard",
+   "families": [
+    "bard"
+   ],
+   "faction": "pack_clockwork",
+   "element": "Mechanical",
+   "rarity": "Common",
+   "row": "mid",
+   "wave": 80,
+   "pack": "clockwork",
+   "catalogue": true,
+   "hp": 1.19,
+   "interval": 0.93,
+   "range": 9.4,
+   "armour": 4,
+   "crit": 0.06,
+   "shot": "note",
+   "attack": {
+    "kind": "multi",
+    "n": 3,
+    "coef": 0.6
+   },
+   "policy": "nearest",
+   "passive": {
+    "text": "Attacks 3 more enemies in range at once for 60%. Repairs 0.4% of the gate every second.",
+    "gate_regen": 0.004
+   },
+   "abilities": [
+    {
+     "name": "Gear Refrain",
+     "cd": 17,
+     "text": "Repeats the squad's last ability at 65% strength.",
+     "fx": [
+      {
+       "type": "echo",
+       "coef": 0.65
+      }
+     ]
+    },
+    {
+     "name": "Copper Whisper",
+     "cd": 12,
+     "text": "Applies Armour Break to up to 12 enemies for 7 seconds.",
+     "fx": [
+      {
+       "type": "status",
+       "id": "armour_break",
+       "power": 0.3,
+       "dur": 7.0,
+       "radius": 5,
+       "max": 12
+      }
+     ]
+    }
+   ],
+   "atk": 0.535,
+   "lore": "Sold tickets to a ride that was never built. Walked nineteen days for a rumour about fried mushrooms.",
+   "evolution": "Small lights gather around the horn.",
+   "look": {
+    "build": "standard",
+    "race": "mousekin",
+    "pal": [
+     "#6c2e2d",
+     "#be9c40",
+     "#d3c8ac",
+     "#a89878",
+     "#403030",
+     "#ffe08a"
+    ],
+    "skin": "#d8c8b0",
+    "outfit": "machine",
+    "legs": "armour",
+    "leg_col": "#453333",
+    "boots": "sabatons",
+    "hat": "top_hat",
+    "hat_col": "#6c2e2d",
+    "hair_front": "none",
+    "hair_back": "none",
+    "hair_col": "#d8c8b0",
+    "fur2": "#f4e4c8",
+    "eye_col": "#6b8f3a",
+    "mouth": "firm",
+    "sleeve": "armour",
+    "shoulders": "gear",
+    "back": "gear",
+    "back_col": "#d3c8ac",
+    "weapon": "horn",
+    "emblem": "gear",
+    "aura": "gears"
+   }
+  },
+  {
+   "id": "FTR-9202",
+   "name": "Madame Escapement",
+   "role": "Chronomancer",
+   "families": [
+    "chronomancer",
+    "mage",
+    "ranged"
+   ],
+   "faction": "pack_clockwork",
+   "element": "Lightning",
+   "rarity": "Uncommon",
+   "row": "back",
+   "wave": 110,
+   "pack": "clockwork",
+   "catalogue": true,
+   "hp": 1.01,
+   "interval": 1.37,
+   "range": 10.6,
+   "armour": 2,
+   "crit": 0.07,
+   "shot": "spark",
+   "chain": 1,
+   "policy": "strongest",
+   "passive": {
+    "text": "Attacks leap to 1 more enemy. 4% more damage for every metre of distance, up to 30%.",
+    "when": [
+     [
+      "far",
+      0.04,
+      0.3
+     ]
+    ]
+   },
+   "abilities": [
+    {
+     "name": "Charged Bubble",
+     "cd": 15,
+     "text": "Shields the lane for 18% of own health.",
+     "fx": [
+      {
+       "type": "shield",
+       "coef": 0.18,
+       "dur": 7,
+       "scope": "lane"
+      }
+     ]
+    },
+    {
+     "name": "Volt Audit",
+     "cd": 11,
+     "text": "150% damage, plus 70% for every ailment on the target.",
+     "fx": [
+      {
+       "type": "judge",
+       "coef": 1.5,
+       "each": 0.7
+      }
+     ]
+    }
+   ],
+   "atk": 1.306,
+   "lore": "Repairs carousels and holds grudges. Plants something wherever the squad stops.",
+   "evolution": "The staff starts to glow along its edge.",
+   "look": {
+    "build": "slim",
+    "race": "mousekin",
+    "pal": [
+     "#368c91",
+     "#c42c33",
+     "#efd8af",
+     "#b89868",
+     "#4a3830",
+     "#ffc060"
+    ],
+    "skin": "#b8a898",
+    "outfit": "machine",
+    "legs": "armour",
+    "leg_col": "#c42c33",
+    "boots": "sabatons",
+    "hat": "cap",
+    "hat_col": "#368c91",
+    "hair_front": "none",
+    "hair_back": "none",
+    "hair_col": "#b8a898",
+    "fur2": "#f4e4c8",
+    "eye_col": "#6b8f3a",
+    "mouth": "grin",
+    "sleeve": "armour",
+    "gloves": "on",
+    "shoulders": "epaulette",
+    "back": "backpack",
+    "back_col": "#efd8af",
+    "weapon": "staff",
+    "pet": "cat",
+    "pet_col": "#efd8af",
+    "pet_col2": "#f6ead4",
+    "emblem": "gear",
+    "aura": "gears"
+   }
+  },
+  {
+   "id": "FTR-9203",
+   "name": "Rivet the Strong",
+   "role": "Brawler",
+   "families": [
+    "vanguard",
+    "brawler"
+   ],
+   "faction": "pack_clockwork",
+   "element": "Fire",
+   "rarity": "Rare",
+   "row": "front",
+   "wave": 150,
+   "pack": "clockwork",
+   "catalogue": true,
+   "hp": 2.56,
+   "interval": 0.84,
+   "range": 2.3,
+   "armour": 9,
+   "crit": 0.11,
+   "shot": "melee",
+   "attack": {
+    "kind": "heavy",
+    "every": 6,
+    "coef": 3.0,
+    "id": "burn",
+    "power": 0.7,
+    "dur": 3.6
+   },
+   "policy": "nearest",
+   "passive": {
+    "text": "Every sixth attack hits for 300% and applies Burn. Deals 31% more damage to shocked enemies.",
+    "when": [
+     [
+      "shocked",
+      0.31,
+      0
+     ]
+    ]
+   },
+   "abilities": [
+    {
+     "name": "Blaze Blessing",
+     "cd": 17,
+     "text": "The next 3 blows against the lane do nothing.",
+     "fx": [
+      {
+       "type": "ward",
+       "scope": "lane",
+       "count": 3
+      }
+     ]
+    },
+    {
+     "name": "Ember Hammer",
+     "cd": 9,
+     "text": "One mighty strike for 260% damage.",
+     "fx": [
+      {
+       "type": "hit",
+       "coef": 2.6,
+       "count": 1
+      }
+     ]
+    }
+   ],
+   "atk": 0.957,
+   "lore": "Was wound up in spring and is still going. Knows five words for rain and uses the rude ones.",
+   "evolution": "New plates over old scars; the club is remade.",
+   "look": {
+    "build": "hulk",
+    "pal": [
+     "#ab9026",
+     "#772121",
+     "#ead79e",
+     "#c8b088",
+     "#5a3c28",
+     "#ffd070"
+    ],
+    "skin": 5,
+    "outfit": "coat",
+    "legs": "baggy",
+    "leg_col": "#623422",
+    "boots": "shoes",
+    "hat": "goggles",
+    "hat_col": "#772121",
+    "hair_front": "spiky",
+    "hair_back": "braid",
+    "hair_col": "#7a4a2a",
+    "eye_col": "#5a7ab8",
+    "mood": "fierce",
+    "mouth": "smile",
+    "sleeve": "puff",
+    "shoulders": "gear",
+    "back": "gear",
+    "back_col": "#772121",
+    "weapon": "club",
+    "belt": "pouches",
+    "emblem": "gear",
+    "aura": "gears"
+   }
+  },
+  {
+   "id": "FTR-9204",
+   "name": "Penny Mainspring",
+   "role": "Engineer",
+   "families": [
+    "engineer",
+    "ranged"
+   ],
+   "faction": "pack_clockwork",
+   "element": "Mechanical",
+   "rarity": "Epic",
+   "row": "mid",
+   "wave": 220,
+   "pack": "clockwork",
+   "catalogue": true,
+   "hp": 1.52,
+   "interval": 1.1,
+   "range": 9.4,
+   "armour": 8,
+   "crit": 0.07,
+   "shot": "bolt",
+   "policy": "nearest",
+   "passive": {
+    "text": "Critical hits deal 53% more damage.",
+    "critdmg": 0.53
+   },
+   "abilities": [
+    {
+     "name": "Brass Nest",
+     "cd": 8,
+     "text": "Calls a small turret for 12 seconds. Up to 2 at once.",
+     "fx": [
+      {
+       "type": "summon",
+       "kind": "turret",
+       "coef": 0.8,
+       "interval": 0.9,
+       "life": 12,
+       "cap": 2,
+       "range": 7
+      }
+     ]
+    },
+    {
+     "name": "Copper Maze",
+     "cd": 12,
+     "text": "Ground that keeps Shock on every enemy inside for 4 seconds.",
+     "fx": [
+      {
+       "type": "field",
+       "radius": 3.0,
+       "dur": 4,
+       "coef": 0.2,
+       "id": "shock",
+       "power": 0.15
+      }
+     ]
+    }
+   ],
+   "atk": 0.693,
+   "lore": "Sold tickets to a ride that was never built. Never late, never early, never asked about loud chewing.",
+   "evolution": "The colours deepen and the gear staff is bound in metal.",
+   "look": {
+    "build": "stout",
+    "race": "catkin",
+    "pal": [
+     "#446899",
+     "#cf6742",
+     "#f7ebbd",
+     "#b89868",
+     "#4a3830",
+     "#ffc060"
+    ],
+    "skin": "#4a4656",
+    "outfit": "tunic",
+    "legs": "fitted",
+    "leg_col": "#cf6742",
+    "boots": "sandals",
+    "hat": "cap",
+    "hat_col": "#cf6742",
+    "hair_front": "none",
+    "hair_back": "none",
+    "hair_col": "#4a4656",
+    "fur2": "#f4e4c8",
+    "eye_col": "#8a5ab0",
+    "mood": "fierce",
+    "mouth": "open",
+    "sleeve": "rolled",
+    "gloves": "on",
+    "back": "tanks",
+    "back_col": "#f7ebbd",
+    "weapon": "gear_staff",
+    "off": "bomb",
+    "pet": "drone",
+    "pet_col": "#7fa8b8",
+    "pet_col2": "#f6ead4",
+    "emblem": "gear",
+    "aura": "gears"
+   }
+  },
+  {
+   "id": "FTR-9205",
+   "name": "The Ticket Taker",
+   "role": "Gunslinger",
+   "families": [
+    "crossbow",
+    "gunslinger",
+    "ranged"
+   ],
+   "faction": "pack_clockwork",
+   "element": "Physical",
+   "rarity": "Epic",
+   "row": "mid",
+   "wave": 360,
+   "pack": "clockwork",
+   "catalogue": true,
+   "hp": 1.31,
+   "interval": 0.73,
+   "range": 10.0,
+   "armour": 5,
+   "crit": 0.18,
+   "shot": "bolt",
+   "attack": {
+    "kind": "multi",
+    "n": 2,
+    "coef": 0.6
+   },
+   "policy": "boss",
+   "passive": {
+    "text": "Attacks 2 more enemies in range at once for 60%. Critical hits ready both abilities 0.8 seconds sooner.",
+    "on_crit": {
+     "type": "ready",
+     "amount": 0.8
+    }
+   },
+   "abilities": [
+    {
+     "name": "Quick Barrage",
+     "cd": 16,
+     "text": "4 impacts fall around the target for 85% damage each.",
+     "fx": [
+      {
+       "type": "rain",
+       "coef": 0.85,
+       "count": 4,
+       "radius": 1.6,
+       "spread": 2.6
+      }
+     ]
+    },
+    {
+     "name": "Honest Smash",
+     "cd": 10,
+     "text": "One mighty strike for 380% damage.",
+     "fx": [
+      {
+       "type": "hit",
+       "coef": 3.8,
+       "count": 1
+      }
+     ]
+    }
+   ],
+   "atk": 1.077,
+   "lore": "Repairs carousels and holds grudges. Writes to the outpost cook every harvest.",
+   "evolution": "Small lights gather around the blunderbuss.",
+   "look": {
+    "build": "standard",
+    "race": "catkin",
+    "pal": [
+     "#507d9b",
+     "#d26854",
+     "#f7eac4",
+     "#b89868",
+     "#4a3830",
+     "#ffc060"
+    ],
+    "skin": "#8a8478",
+    "outfit": "coat",
+    "legs": "baggy",
+    "leg_col": "#4f3631",
+    "boots": "shoes",
+    "hat": "top_hat",
+    "hat_col": "#d26854",
+    "hair_front": "none",
+    "hair_back": "none",
+    "hair_col": "#8a8478",
+    "fur2": "#f4e4c8",
+    "eye_col": "#3f8f6a",
+    "mood": "fierce",
+    "mouth": "smile",
+    "sleeve": "puff",
+    "gloves": "on",
+    "shoulders": "gear",
+    "back": "clock",
+    "back_col": "#507d9b",
+    "weapon": "blunderbuss",
+    "belt": "pouches",
+    "emblem": "gear",
+    "aura": "gears"
+   }
+  },
+  {
+   "id": "FTR-9206",
+   "name": "Old Automaton Nine",
+   "role": "Shieldbearer",
+   "families": [
+    "guardian",
+    "vanguard"
+   ],
+   "faction": "pack_clockwork",
+   "element": "Mechanical",
+   "rarity": "Legendary",
+   "row": "front",
+   "wave": 640,
+   "pack": "clockwork",
+   "catalogue": true,
+   "hp": 4.0,
+   "interval": 1.45,
+   "range": 2.5,
+   "armour": 38,
+   "crit": 0.03,
+   "shot": "melee",
+   "attack": {
+    "kind": "drain",
+    "share": 0.025
+   },
+   "policy": "first",
+   "passive": {
+    "text": "Every attack restores 2.5% of own health. Once per wave, a deadly blow leaves 36% health instead.",
+    "last_stand": 0.36
+   },
+   "abilities": [
+    {
+     "name": "Steam Feast",
+     "cd": 9,
+     "text": "200% damage and restores 8% of own health.",
+     "fx": [
+      {
+       "type": "lifestrike",
+       "coef": 2.0,
+       "share": 0.08
+      }
+     ]
+    },
+    {
+     "name": "Copper March",
+     "cd": 17,
+     "text": "The squad attacks 30% faster for 6 seconds.",
+     "fx": [
+      {
+       "type": "haste",
+       "amount": 0.3,
+       "dur": 6,
+       "scope": "team"
+      }
+     ]
+    }
+   ],
+   "atk": 1.233,
+   "lore": "Was wound up in spring and is still going. Has opinions about snail shells and time to share them.",
+   "evolution": "Shoulders broaden and the club takes on faction ornaments.",
+   "look": {
+    "build": "round",
+    "pal": [
+     "#752c2d",
+     "#cfa43b",
+     "#e5d8b7",
+     "#a89878",
+     "#403030",
+     "#ffe08a"
+    ],
+    "skin": 1,
+    "outfit": "tunic",
+    "legs": "bare",
+    "leg_col": "#cfa43b",
+    "boots": "tall",
+    "hat": "antenna",
+    "hat_col": "#cfa43b",
+    "hair_front": "curtain",
+    "hair_back": "topknot",
+    "hair_col": "#7a4a2a",
+    "eye_col": "#8a5a2c",
+    "mood": "fierce",
+    "mouth": "firm",
+    "sleeve": "rolled",
+    "gloves": "on",
+    "back": "backpack",
+    "back_col": "#752c2d",
+    "weapon": "club",
+    "off": "tower",
+    "shield_col": "#cfa43b",
+    "pet": "beetle",
+    "pet_col": "#c8b090",
+    "pet_col2": "#f6ead4",
+    "belt": "pouches",
+    "emblem": "gear",
+    "aura": "gears"
+   }
+  }
+ ],
+ "synergy": {
+  "id": "SYN-P2",
+  "name": "In Good Order",
+  "text": "3 fighters from the same origin: The Winders",
+  "cond": {
+   "faction": "pack_clockwork",
+   "n": 3
+  },
+  "mods": {
+   "device_power": 0.12
+  }
+ },
+ "relic": {
+  "name": "Brass Ticket",
+  "text": "16% of hits land twice. Range −5%.",
+  "mods": {
+   "range:all": -0.05,
+   "device_power": 0.2
+  },
+  "rule": {
+   "type": "twin",
+   "amount": 0.16,
+   "cap": 0.4
+  },
+  "id": "REL-P2",
+  "wave": 80,
+  "pack": "clockwork"
+ },
+ "plan": {
+  "name": "Overwound",
+  "icon": "nav_buildings",
+  "text": "If it rattles, it works. If it hums, stand back.",
+  "who": "Fighter",
+  "dmg": 0.9,
+  "others": 0.9,
+  "mods": {
+   "x:tower_dmg": 3.0,
+   "device_power": 0.3
+  },
+  "price": {},
+  "rule": {
+   "type": "overwind",
+   "secs": 0.7
+  },
+  "rule_text": "Every ability a fighter uses winds all attacking structures 0.7 seconds forward.",
+  "id": "pack_clockwork",
+  "wave": 80,
+  "pack": "clockwork",
+  "for": {}
+ },
+ "tale": {
+  "name": "The Owner of the Fair",
+  "text": "The fair has an owner. The owner has a list. You are on it.",
+  "bonus": {
+   "x:tower_dmg": 0.25
+  },
+  "chapters": [
+   {
+    "id": "clockwork1",
+    "name": "Ticket booth",
+    "text": "At most six fighters may take part.",
+    "rules": {
+     "max_fighters": 6
+    },
+    "waves": 5,
+    "pay": 0,
+    "ease": 2.2
+   },
+   {
+    "id": "clockwork2",
+    "name": "House of mirrors",
+    "text": "Many enemies, thin ones.",
+    "rules": {
+     "budget": 1.9,
+     "enemy_hp": 0.75
+    },
+    "waves": 5,
+    "pay": 0,
+    "ease": 0.9
+   },
+   {
+    "id": "clockwork3",
+    "name": "The strength test",
+    "text": "Few enemies, enormous ones.",
+    "rules": {
+     "budget": 0.5,
+     "enemy_hp": 2.4
+    },
+    "waves": 5,
+    "pay": 0,
+    "ease": 0.85
+   },
+   {
+    "id": "clockwork4",
+    "name": "Out of order",
+    "text": "Structures stay cold.",
+    "rules": {
+     "no_structures": 1
+    },
+    "waves": 5,
+    "pay": 0,
+    "ease": 0.8
+   },
+   {
+    "id": "clockwork5",
+    "name": "Closing time",
+    "text": "Everything hurries.",
+    "rules": {
+     "enemy_speed": 1.5,
+     "window": 0.6
+    },
+    "waves": 6,
+    "pay": 0,
+    "ease": 0.75
+   }
+  ]
+ }
+}

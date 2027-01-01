@@ -1,0 +1,328 @@
+{
+ "version": 1,
+ "note": "hp = growth of enemy strength in log10 per wave after the band starts. The curve is continuous. Damage, Coins and XP follow it by the ratios below. boss_every, realm_waves and stride (most waves one clear may count for) belong to the band.",
+ "dmg_ratio": 0.92,
+ "coin_ratio": 1.12,
+ "xp_ratio": 0.5,
+ "legacy_until": 200,
+ "known_stride": 10,
+ "bands": [
+  {
+   "id": "road",
+   "name": "The Old Road",
+   "from": 1,
+   "legacy": true,
+   "boss_every": 10,
+   "realm_waves": 20,
+   "stride": 1,
+   "variant": 0
+  },
+  {
+   "id": "veteran",
+   "name": "Veteran's Way",
+   "from": 101,
+   "legacy": true,
+   "boss_every": 10,
+   "realm_waves": 20,
+   "stride": 2,
+   "variant": 0
+  },
+  {
+   "id": "marches",
+   "name": "The Long Marches",
+   "from": 201,
+   "hp": 0.1,
+   "boss_every": 10,
+   "realm_waves": 25,
+   "stride": 3,
+   "variant": 1
+  },
+  {
+   "id": "rift",
+   "name": "Riftlands",
+   "from": 501,
+   "hp": 0.06,
+   "boss_every": 10,
+   "realm_waves": 25,
+   "stride": 4,
+   "variant": 2
+  },
+  {
+   "id": "delve",
+   "name": "The Deep Reaches",
+   "from": 1001,
+   "hp": 0.03,
+   "boss_every": 20,
+   "realm_waves": 50,
+   "stride": 5,
+   "variant": 3
+  },
+  {
+   "id": "unquiet",
+   "name": "Unquiet Realms",
+   "from": 2001,
+   "hp": 0.02,
+   "boss_every": 20,
+   "realm_waves": 50,
+   "stride": 6,
+   "variant": 4
+  },
+  {
+   "id": "mending",
+   "name": "The Mending",
+   "from": 4001,
+   "hp": 0.014,
+   "boss_every": 25,
+   "realm_waves": 100,
+   "stride": 8,
+   "variant": 5
+  },
+  {
+   "id": "chrono",
+   "name": "Hours Unwound",
+   "from": 10001,
+   "hp": 0.008,
+   "boss_every": 50,
+   "realm_waves": 250,
+   "stride": 12,
+   "variant": 6
+  },
+  {
+   "id": "celestial",
+   "name": "Under New Stars",
+   "from": 25001,
+   "hp": 0.005,
+   "boss_every": 100,
+   "realm_waves": 500,
+   "stride": 20,
+   "variant": 7
+  },
+  {
+   "id": "eternal",
+   "name": "The Eternal Reach",
+   "from": 60001,
+   "hp": 0.003,
+   "boss_every": 100,
+   "realm_waves": 1000,
+   "stride": 25,
+   "variant": 8
+  },
+  {
+   "id": "beyond",
+   "name": "Beyond the Archive",
+   "from": 100001,
+   "hp": 0.002,
+   "boss_every": 100,
+   "realm_waves": 1000,
+   "stride": 25,
+   "variant": 9
+  }
+ ],
+ "rules": [
+  {"id": "ironclad", "name": "Ironclad", "text": "Enemies carry 25 more armour.", "every": 7, "from": 120, "mods": {"enemy_armour": 25}},
+  {"id": "warded", "name": "Warded", "text": "Every enemy carries a shield worth 60% of its health. Elemental attacks break it twice as fast.", "every": 12, "from": 130, "mods": {"enemy_shield": 0.6}},
+  {"id": "swift", "name": "Tailwind", "text": "Enemies walk 30% faster.", "every": 9, "from": 150, "mods": {"enemy_speed": 1.3}},
+  {"id": "attuned", "name": "Attuned", "text": "Enemies shrug off {strong} and fear {weak}.", "every": 14, "from": 160, "mods": {"attuned": 1}},
+  {"id": "menders", "name": "Menders", "text": "Two more Lantern Healers walk with them. Fighters who aim at support enemies stop them first.", "every": 16, "from": 175, "mods": {"menders": 2}},
+  {"id": "crowd", "name": "Crowded Road", "text": "Many more enemies, each a little weaker.", "every": 11, "from": 205, "mods": {"budget": 1.5, "enemy_hp": 0.8}},
+  {"id": "frenzy", "name": "Frenzy", "text": "Below half of their health enemies move and strike 60% faster. Finish them quickly.", "every": 18, "from": 215, "mods": {"frenzy": 0.6}},
+  {"id": "spearhead", "name": "Spearhead", "text": "Two thirds of the enemies take the same lane.", "every": 21, "from": 240, "mods": {"spearhead": 0.67}},
+  {"id": "giants", "name": "Giants", "text": "Fewer enemies with far more health.", "every": 13, "from": 260, "mods": {"budget": 0.6, "enemy_hp": 1.9}},
+  {"id": "led", "name": "Led", "text": "A captain walks in front. While it stands, the others take 40% less damage.", "every": 22, "from": 280, "mods": {"led": 0.4}},
+  {"id": "ambush", "name": "Ambush", "text": "The whole wave arrives at once.", "every": 17, "from": 330, "mods": {"window": 0.25}},
+  {"id": "regrowth", "name": "Regrowth", "text": "Wounds close by 3% of health a second. Burning or poisoned enemies cannot heal.", "every": 26, "from": 350, "mods": {"regrowth": 0.03}},
+  {"id": "veiled", "name": "Veiled Might", "text": "Enemies hit 40% harder.", "every": 19, "from": 505, "mods": {"enemy_dmg": 1.4}},
+  {"id": "unstable", "name": "Unstable Ground", "text": "Faster, tougher and out of order.", "every": 23, "from": 2005, "mods": {"enemy_speed": 1.2, "enemy_hp": 1.25, "window": 0.6}},
+  {"id": "stampede", "name": "Stampede", "text": "Twice the crowd at a run.", "every": 29, "from": 4005, "mods": {"budget": 1.8, "enemy_speed": 1.35, "enemy_hp": 0.7}},
+  {"id": "convergence", "name": "Convergence", "text": "Enemies of every realm share one road.", "every": 31, "from": 7505, "mods": {"mixed": 1, "enemy_hp": 1.15}},
+  {"id": "timeless", "name": "Lost Hour", "text": "Half the enemies, twice the pace.", "every": 37, "from": 10005, "mods": {"budget": 0.6, "enemy_speed": 1.7, "enemy_hp": 1.3}},
+  {"id": "column", "name": "Iron Column", "text": "40 more armour, a slow march, and all at once.", "every": 41, "from": 15005, "mods": {"enemy_armour": 40, "enemy_speed": 0.8, "enemy_hp": 1.4, "window": 0.4}},
+  {"id": "starfall", "name": "Falling Stars", "text": "Fragile enemies that hit twice as hard.", "every": 43, "from": 25005, "mods": {"enemy_hp": 0.65, "enemy_dmg": 2.0, "budget": 1.2}},
+  {"id": "eternal_march", "name": "Endless March", "text": "A crowd from every realm at a run.", "every": 47, "from": 60005, "mods": {"mixed": 1, "budget": 1.7, "enemy_speed": 1.25, "enemy_hp": 0.85}}
+ ],
+ "boss_affixes": [
+  {
+   "id": "plated",
+   "name": "Plated",
+   "from": 210,
+   "text": "50 more armour.",
+   "mods": {
+    "enemy_armour": 50
+   }
+  },
+  {
+   "id": "hasty",
+   "name": "Hasty",
+   "from": 300,
+   "text": "Walks and strikes sooner.",
+   "mods": {
+    "enemy_speed": 1.35
+   }
+  },
+  {
+   "id": "towering",
+   "name": "Towering",
+   "from": 520,
+   "text": "60% more health.",
+   "mods": {
+    "enemy_hp": 1.6
+   }
+  },
+  {
+   "id": "wrathful",
+   "name": "Wrathful",
+   "from": 1010,
+   "text": "50% more damage.",
+   "mods": {
+    "enemy_dmg": 1.5
+   }
+  },
+  {
+   "id": "twinned",
+   "name": "Twinned",
+   "from": 2010,
+   "text": "Does not come alone.",
+   "mods": {
+    "double_boss": 1,
+    "enemy_hp": 0.8
+   }
+  },
+  {
+   "id": "escorted",
+   "name": "Escorted",
+   "from": 7510,
+   "text": "Brings a guard from every realm.",
+   "mods": {
+    "budget": 2.0,
+    "mixed": 1
+   }
+  },
+  {
+   "id": "fleeting",
+   "name": "Fleeting",
+   "from": 10010,
+   "text": "Walks 60% faster with a fifth less health.",
+   "mods": {
+    "enemy_speed": 1.6,
+    "enemy_hp": 0.8
+   }
+  },
+  {
+   "id": "starforged",
+   "name": "Starforged",
+   "from": 25010,
+   "text": "70 more armour and 30% more health.",
+   "mods": {
+    "enemy_armour": 70,
+    "enemy_hp": 1.3
+   }
+  },
+  {
+   "id": "eternal",
+   "name": "Eternal",
+   "from": 60020,
+   "text": "Double health, 30% more damage.",
+   "mods": {
+    "enemy_hp": 2.0,
+    "enemy_dmg": 1.3
+   }
+  }
+ ],
+ "variants": [
+  {
+   "name": "",
+   "fog": null,
+   "tint": "#ffffff",
+   "light": 1.0
+  },
+  {
+   "name": "Golden",
+   "tint": "#ffe2ae",
+   "light": 1.02
+  },
+  {
+   "name": "Violet",
+   "tint": "#dcc8ff",
+   "light": 0.92
+  },
+  {
+   "name": "Deep",
+   "tint": "#a9c8d8",
+   "light": 0.86
+  },
+  {
+   "name": "Ashen",
+   "tint": "#e0cdc0",
+   "light": 0.9
+  },
+  {
+   "name": "Mended",
+   "tint": "#e4f2cf",
+   "light": 1.05
+  },
+  {
+   "name": "Timeworn",
+   "tint": "#f1d7b4",
+   "light": 0.94
+  },
+  {
+   "name": "Starlit",
+   "tint": "#b9c4ff",
+   "light": 0.82
+  },
+  {
+   "name": "Eternal",
+   "tint": "#ffd9d0",
+   "light": 0.98
+  },
+  {
+   "name": "Archived",
+   "tint": "#e9e4d8",
+   "light": 0.95
+  }
+ ],
+ "instability": {
+  "from": 80001,
+  "every": 3,
+  "name": "Instability",
+  "text": "Two rules hold at the same time."
+ },
+ "pace_note": "Past `legacy_until` everything that multiplies strength follows enemy strength and not the wave number: upgrade tiers open every 1 / tiers_per_log orders of magnitude and cost what a wave pays there; Rebirth pays seeds_per_log orders per order. A fighter's own power grows by fighter_power_per_log and the gate by gate_per_log orders per order. Calibrated with tests/balance_bot --calc. `settle` takes a fixed number of orders off fighters and enemy damage over the first stretch past the measured road, where levels, evolution and lanes add up fastest. Perks that raise a value to a power count only its first power_reach orders of magnitude, so they stay a fixed gain on the long road. `hardening` adds orders to enemy health and damage that their pay does not show, by orders of magnitude past wave 200. Of the damage families of a fighter the strongest counts in full, every other at most `second_family_reach` orders. Tuned with a simulated robot (tests/balance_bot --start), not with people.",
+ "tiers_per_log": 0.055,
+ "seeds_per_log": 0.045,
+ "material_tier_growth": 25.0,
+ "fighter_power_per_log": 0.7,
+ "gate_per_log": 0.0,
+ "settle": {
+  "over": 60.0,
+  "fighter": 9.0,
+  "enemy_damage": 6.0
+ },
+ "power_reach": 40.0,
+ "second_family_reach": 1.0,
+ "family_lag": 1.5,
+ "structure_full": 3.0,
+ "structure_step": 0.25,
+ "structure_share": 0.001,
+ "hardening": {"hp": [[0, 0], [10, 0], [40, 2], [50, 4], [60, 8], [70, 17], [80, 22.5], [90, 23], [96, 22.8], [113, 21.7], [134, 19], [172, 19.5], [217, 23], [334, 34], [509, 48], [630, 50.5]],
+  "dmg": [[0, 0], [20, 0], [60, 2], [70, 4], [90, 5.5], [113, 5.5], [134, 4.5], [172, 5.5], [217, 8.5], [334, 15.5], [509, 21], [630, 22]]},
+ "titles": {
+  "note": "From `from` on most elites carry a title. The same wave always has the same one, so the preview can name it. Titled elites leave materials for two.",
+  "from": 220,
+  "share": 70,
+  "list": [
+   {"id":"ironclad","name":"Ironclad","from":220,"text":"40 more armour.","armour":40},
+   {"id":"swift","name":"Swift","from":220,"text":"Walks and strikes a third faster.","pace":1.33},
+   {"id":"hulking","name":"Hulking","from":220,"text":"Half as much health again.","hp":1.5},
+   {"id":"savage","name":"Savage","from":220,"text":"Half as much damage again.","dmg":1.5},
+   {"id":"gilded","name":"Gilded","from":260,"text":"A fifth more health, three times the Coins.","hp":1.2,"reward":3.0},
+   {"id":"warded","name":"Warded","from":260,"text":"Carries a shield worth 40% of its health.","shield":0.4},
+   {"id":"thirsting","name":"Thirsting","from":300,"text":"Heals itself with every blow it lands.","leech":0.03},
+   {"id":"volatile","name":"Volatile","from":300,"text":"Bursts when it falls. Finish it from a distance.","burst":2.5},
+   {"id":"steadfast","name":"Steadfast","from":400,"text":"Cannot be slowed, frozen, rooted or thrown back.","steady":1},
+   {"id":"commanding","name":"Commanding","from":500,"text":"Enemies near it take a quarter less damage.","cover":{"amount":0.25,"radius":6}},
+   {"id":"twiceborn","name":"Twice-born","from":800,"text":"Gets up once, unless it falls burning or poisoned.","rise":0.5},
+   {"id":"startouched","name":"Star-touched","from":2500,"text":"30 more armour, 30% more health and damage, twice the Coins.","armour":30,"hp":1.3,"dmg":1.3,"reward":2.0}
+  ]
+ }
+}

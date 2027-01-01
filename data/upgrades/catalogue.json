@@ -1,0 +1,1629 @@
+{
+ "version": 1,
+ "seed_rows": 4800,
+ "rank_growth": [
+  1.18,
+  1.18,
+  1.18,
+  1.22,
+  1.22,
+  1.22,
+  1.27,
+  1.27,
+  1.27,
+  1.31,
+  1.31,
+  1.31
+ ],
+ "families": [
+  {
+   "id": "ARC",
+   "name": "Archer Training",
+   "scope": "Fighter:Archer",
+   "effect": "physical_damage",
+   "curve": "weapon_power",
+   "synergy_name": "Ranged Discipline",
+   "intent": "Improve dependable ranged output without changing the fighter role.",
+   "category": "fighter",
+   "currency": "coins",
+   "base": 25,
+   "primary": "dmg:archer",
+   "primary_rank": 0.07,
+   "secondary": "crit:archer",
+   "secondary_rank": 0.008,
+   "combat": true,
+   "unlock": {
+    "fighter": "FTR-003"
+   },
+   "synergy": {
+    "row": "back",
+    "n": 3
+   }
+  },
+  {
+   "id": "CRB",
+   "name": "Crossbow Mechanics",
+   "scope": "Fighter:Crossbow",
+   "effect": "heavy_hit_damage",
+   "curve": "heavy_weapon",
+   "synergy_name": "Armour Break",
+   "intent": "Strengthen deliberate shots and reward careful target selection.",
+   "category": "fighter",
+   "currency": "coins",
+   "base": 400.0,
+   "primary": "dmg:crossbow",
+   "primary_rank": 0.07,
+   "secondary": "pen:crossbow",
+   "secondary_rank": 0.02,
+   "combat": true,
+   "unlock": {
+    "fighter": "FTR-004"
+   },
+   "synergy": {
+    "family": "vanguard",
+    "n": 1
+   }
+  },
+  {
+   "id": "RNG",
+   "name": "Ranger Fieldcraft",
+   "scope": "Fighter:Ranger",
+   "effect": "mark_bonus",
+   "curve": "mark_scaling",
+   "synergy_name": "Marked Target",
+   "intent": "Reward target preparation and controlled mobility.",
+   "category": "fighter",
+   "currency": "coins",
+   "base": 2500.0,
+   "primary": "mark_power",
+   "primary_rank": 0.05,
+   "secondary": "dmg:ranger",
+   "secondary_rank": 0.06,
+   "combat": true,
+   "unlock": {
+    "fighter": "FTR-005"
+   },
+   "synergy": {
+    "family": "assassin",
+    "n": 1
+   }
+  },
+  {
+   "id": "VAN",
+   "name": "Vanguard Drills",
+   "scope": "Fighter:Vanguard",
+   "effect": "melee_damage",
+   "curve": "frontline_power",
+   "synergy_name": "Frontline Formation",
+   "intent": "Improve frontline pressure while preserving durability trade-offs.",
+   "category": "fighter",
+   "currency": "coins",
+   "base": 15,
+   "primary": "dmg:vanguard",
+   "primary_rank": 0.07,
+   "secondary": "hp:vanguard",
+   "secondary_rank": 0.06,
+   "combat": true,
+   "unlock": {
+    "wave": 1
+   },
+   "synergy": {
+    "row": "front",
+    "n": 2
+   }
+  },
+  {
+   "id": "SWD",
+   "name": "Sword Discipline",
+   "scope": "Fighter:Swordsman",
+   "effect": "combo_damage",
+   "curve": "combo_growth",
+   "synergy_name": "Combo Window",
+   "intent": "Increase combo value when attacks are executed in sequence.",
+   "category": "fighter",
+   "currency": "coins",
+   "base": 100.0,
+   "primary": "dmg:swordsman",
+   "primary_rank": 0.07,
+   "secondary": "aspd:swordsman",
+   "secondary_rank": 0.02,
+   "combat": true,
+   "unlock": {
+    "fighter": "FTR-002"
+   },
+   "synergy": {
+    "row": "front",
+    "n": 2
+   }
+  },
+  {
+   "id": "GRD",
+   "name": "Guardian Oaths",
+   "scope": "Fighter:Guardian",
+   "effect": "damage_absorbed",
+   "curve": "guard_efficiency",
+   "synergy_name": "Protected Allies",
+   "intent": "Improve protection and redirect pressure from allies.",
+   "category": "fighter",
+   "currency": "coins",
+   "base": 600.0,
+   "primary": "guard:guardian",
+   "primary_rank": 0.02,
+   "secondary": "hp:guardian",
+   "secondary_rank": 0.07,
+   "combat": true,
+   "unlock": {
+    "wave": 15
+   },
+   "synergy": {
+    "family": "healer",
+    "n": 1
+   }
+  },
+  {
+   "id": "MAG",
+   "name": "Arcane Studies",
+   "scope": "Fighter:Mage",
+   "effect": "arcane_damage",
+   "curve": "spell_power",
+   "synergy_name": "Arcane Focus",
+   "intent": "Increase reliable magic damage and ability scaling.",
+   "category": "fighter",
+   "currency": "coins",
+   "base": 60,
+   "primary": "dmg:mage",
+   "primary_rank": 0.07,
+   "secondary": "ability:mage",
+   "secondary_rank": 0.04,
+   "combat": true,
+   "unlock": {
+    "fighter": "FTR-006"
+   },
+   "synergy": {
+    "element": "Arcane",
+    "n": 2
+   }
+  },
+  {
+   "id": "PYR",
+   "name": "Pyromancy",
+   "scope": "Fighter:Pyromancer",
+   "effect": "burn_damage",
+   "curve": "burn_curve",
+   "synergy_name": "Burning Target",
+   "intent": "Increase burn output under defined stack and duration limits.",
+   "category": "fighter",
+   "currency": "coins",
+   "base": 1500.0,
+   "primary": "burn_power",
+   "primary_rank": 0.08,
+   "secondary": "dmg:pyromancer",
+   "secondary_rank": 0.06,
+   "combat": true,
+   "unlock": {
+    "fighter": "FTR-007"
+   },
+   "synergy": {
+    "family": "alchemist",
+    "n": 1
+   }
+  },
+  {
+   "id": "FRO",
+   "name": "Frostcraft",
+   "scope": "Fighter:Frost Adept",
+   "effect": "chill_strength",
+   "curve": "control_curve",
+   "synergy_name": "Frozen Window",
+   "intent": "Improve control while respecting boss resistance.",
+   "category": "fighter",
+   "currency": "coins",
+   "base": 900.0,
+   "primary": "chill_power",
+   "primary_rank": 0.03,
+   "secondary": "dmg:frost",
+   "secondary_rank": 0.07,
+   "combat": true,
+   "unlock": {
+    "fighter": "FTR-008"
+   },
+   "synergy": {
+    "family": "stormcaller",
+    "n": 1
+   }
+  },
+  {
+   "id": "STM",
+   "name": "Stormcalling",
+   "scope": "Fighter:Stormcaller",
+   "effect": "chain_damage",
+   "curve": "chain_falloff",
+   "synergy_name": "Chain Reaction",
+   "intent": "Improve multi-target damage with bounded chain count.",
+   "category": "fighter",
+   "currency": "coins",
+   "base": 10000.0,
+   "primary": "dmg:stormcaller",
+   "primary_rank": 0.07,
+   "secondary": "aspd:stormcaller",
+   "secondary_rank": 0.02,
+   "combat": true,
+   "unlock": {
+    "fighter": "FTR-009"
+   },
+   "synergy": {
+    "family": "frost",
+    "n": 1
+   }
+  },
+  {
+   "id": "HIL",
+   "name": "Healing Arts",
+   "scope": "Fighter:Healer",
+   "effect": "healing_output",
+   "curve": "healing_curve",
+   "synergy_name": "Sustain Formation",
+   "intent": "Strengthen recovery without creating infinite sustain loops.",
+   "category": "fighter",
+   "currency": "coins",
+   "base": 150.0,
+   "primary": "heal_power",
+   "primary_rank": 0.08,
+   "secondary": "hp:healer",
+   "secondary_rank": 0.07,
+   "combat": true,
+   "unlock": {
+    "fighter": "FTR-010"
+   },
+   "synergy": {
+    "row": "front",
+    "n": 2
+   }
+  },
+  {
+   "id": "BRD",
+   "name": "Bardic Practice",
+   "scope": "Fighter:Bard",
+   "effect": "team_buff_strength",
+   "curve": "support_curve",
+   "synergy_name": "Tempo Harmony",
+   "intent": "Improve team contribution and communicate buff uptime.",
+   "category": "fighter",
+   "currency": "coins",
+   "base": 20000.0,
+   "primary": "buff_power",
+   "primary_rank": 0.04,
+   "secondary": "cdr:bard",
+   "secondary_rank": 0.015,
+   "combat": true,
+   "unlock": {
+    "fighter": "FTR-011"
+   },
+   "synergy": {
+    "deployed": 6
+   }
+  },
+  {
+   "id": "ENG",
+   "name": "Engineering",
+   "scope": "Fighter:Engineer",
+   "effect": "device_damage",
+   "curve": "device_scaling",
+   "synergy_name": "Structure Network",
+   "intent": "Improve deployables with bounded active device counts.",
+   "category": "fighter",
+   "currency": "coins",
+   "base": 5000.0,
+   "primary": "device_power",
+   "primary_rank": 0.08,
+   "secondary": "dmg:engineer",
+   "secondary_rank": 0.07,
+   "combat": true,
+   "unlock": {
+    "fighter": "FTR-012"
+   },
+   "synergy": {
+    "structures": 2
+   }
+  },
+  {
+   "id": "ART",
+   "name": "Artillery Craft",
+   "scope": "Fighter:Artillerist",
+   "effect": "area_damage",
+   "curve": "explosion_curve",
+   "synergy_name": "Clustered Enemies",
+   "intent": "Improve heavy area attacks without unbounded visual effects.",
+   "category": "fighter",
+   "currency": "coins",
+   "base": 60000.0,
+   "primary": "dmg:artillerist",
+   "primary_rank": 0.07,
+   "secondary": "splash:artillerist",
+   "secondary_rank": 0.03,
+   "combat": true,
+   "unlock": {
+    "fighter": "FTR-013"
+   },
+   "synergy": {
+    "family": "frost",
+    "n": 1
+   }
+  },
+  {
+   "id": "ASN",
+   "name": "Assassin Training",
+   "scope": "Fighter:Assassin",
+   "effect": "execute_damage",
+   "curve": "execute_curve",
+   "synergy_name": "Marked Elite",
+   "intent": "Reward finishing weakened high-value targets.",
+   "category": "fighter",
+   "currency": "coins",
+   "base": 150000.0,
+   "primary": "execute_power",
+   "primary_rank": 0.08,
+   "secondary": "crit:assassin",
+   "secondary_rank": 0.01,
+   "combat": true,
+   "unlock": {
+    "fighter": "FTR-014"
+   },
+   "synergy": {
+    "family": "ranger",
+    "n": 1
+   }
+  },
+  {
+   "id": "DUE",
+   "name": "Duelist Technique",
+   "scope": "Fighter:Duelist",
+   "effect": "duel_bonus",
+   "curve": "duel_curve",
+   "synergy_name": "Single Target Focus",
+   "intent": "Improve focused encounters and timing windows.",
+   "category": "fighter",
+   "currency": "coins",
+   "base": 500000.0,
+   "primary": "dmg:duelist",
+   "primary_rank": 0.07,
+   "secondary": "critdmg:duelist",
+   "secondary_rank": 0.04,
+   "combat": true,
+   "unlock": {
+    "fighter": "FTR-015"
+   },
+   "synergy": {
+    "family": "warden",
+    "n": 1
+   }
+  },
+  {
+   "id": "SUM",
+   "name": "Summoner Lore",
+   "scope": "Fighter:Summoner",
+   "effect": "summon_power",
+   "curve": "summon_curve",
+   "synergy_name": "Summon Limit",
+   "intent": "Improve summoned units while respecting count and lifetime.",
+   "category": "fighter",
+   "currency": "coins",
+   "base": 5000000.0,
+   "primary": "summon_power",
+   "primary_rank": 0.08,
+   "secondary": "summon_life",
+   "secondary_rank": 0.03,
+   "combat": true,
+   "unlock": {
+    "fighter": "FTR-016"
+   },
+   "synergy": {
+    "element": "Nature",
+    "n": 3
+   }
+  },
+  {
+   "id": "BST",
+   "name": "Beast Bond",
+   "scope": "Fighter:Beast Keeper",
+   "effect": "companion_power",
+   "curve": "companion_curve",
+   "synergy_name": "Companion Bond",
+   "intent": "Strengthen companion contribution and owner synergy.",
+   "category": "fighter",
+   "currency": "coins",
+   "base": 20000000.0,
+   "primary": "companion_power",
+   "primary_rank": 0.08,
+   "secondary": "dmg:beast_keeper",
+   "secondary_rank": 0.06,
+   "combat": true,
+   "unlock": {
+    "fighter": "FTR-017"
+   },
+   "synergy": {
+    "element": "Nature",
+    "n": 3
+   }
+  },
+  {
+   "id": "ALC",
+   "name": "Alchemy",
+   "scope": "Fighter:Alchemist",
+   "effect": "debuff_potency",
+   "curve": "debuff_curve",
+   "synergy_name": "Debuffed Target",
+   "intent": "Improve debuffs using explicit stacking and duration rules.",
+   "category": "fighter",
+   "currency": "coins",
+   "base": 1500000.0,
+   "primary": "debuff_power",
+   "primary_rank": 0.04,
+   "secondary": "dmg:alchemist",
+   "secondary_rank": 0.07,
+   "combat": true,
+   "unlock": {
+    "fighter": "FTR-018"
+   },
+   "synergy": {
+    "family": "pyromancer",
+    "n": 1
+   }
+  },
+  {
+   "id": "WRD",
+   "name": "Warden Doctrine",
+   "scope": "Fighter:Warden",
+   "effect": "boss_damage",
+   "curve": "boss_curve",
+   "synergy_name": "Boss Phase",
+   "intent": "Improve boss performance with phase-aware limits.",
+   "category": "fighter",
+   "currency": "coins",
+   "base": 100000000.0,
+   "primary": "dmg_boss",
+   "primary_rank": 0.06,
+   "secondary": "dmg:warden",
+   "secondary_rank": 0.07,
+   "combat": true,
+   "unlock": {
+    "fighter": "FTR-019"
+   },
+   "synergy": {
+    "family": "duelist",
+    "n": 1
+   }
+  },
+  {
+   "id": "TWR",
+   "name": "Tower Engineering",
+   "scope": "Structure:Tower",
+   "effect": "structure_damage",
+   "curve": "structure_curve",
+   "synergy_name": "Lane Coverage",
+   "intent": "Increase structure damage and placement value.",
+   "category": "structure",
+   "currency": "timber",
+   "base": 20,
+   "primary": "sdmg:archer_tower",
+   "primary_rank": 0.08,
+   "secondary": "srate:all",
+   "secondary_rank": 0.015,
+   "combat": true,
+   "unlock": {
+    "structure": "archer_tower"
+   },
+   "synergy": {
+    "structures": 3
+   }
+  },
+  {
+   "id": "BAL",
+   "name": "Ballista Precision",
+   "scope": "Structure:Ballista",
+   "effect": "piercing_damage",
+   "curve": "pierce_curve",
+   "synergy_name": "Armour Penetration",
+   "intent": "Improve single-target penetration and projectile efficiency.",
+   "category": "structure",
+   "currency": "iron",
+   "base": 30,
+   "primary": "sdmg:ballista",
+   "primary_rank": 0.08,
+   "secondary": "srange:all",
+   "secondary_rank": 0.015,
+   "combat": true,
+   "unlock": {
+    "structure": "ballista"
+   },
+   "synergy": {
+    "structure": "banner_post"
+   }
+  },
+  {
+   "id": "CAN",
+   "name": "Cannon Foundry",
+   "scope": "Structure:Cannon",
+   "effect": "splash_damage",
+   "curve": "splash_curve",
+   "synergy_name": "Enemy Density",
+   "intent": "Improve area impact while avoiding redundant damage spam.",
+   "category": "structure",
+   "currency": "stone",
+   "base": 40,
+   "primary": "sdmg:cannon_tower",
+   "primary_rank": 0.08,
+   "secondary": "splash:structure",
+   "secondary_rank": 0.03,
+   "combat": true,
+   "unlock": {
+    "structure": "cannon_tower"
+   },
+   "synergy": {
+    "structure": "frost_tower"
+   }
+  },
+  {
+   "id": "ARC2",
+   "name": "Arcane Towercraft",
+   "scope": "Structure:Arcane Tower",
+   "effect": "magic_damage",
+   "curve": "magic_structure",
+   "synergy_name": "Elemental Resonance",
+   "intent": "Improve structure spell output and elemental interactions.",
+   "category": "structure",
+   "currency": "arcane_dust",
+   "base": 12,
+   "primary": "sdmg:arcane_tower",
+   "primary_rank": 0.08,
+   "secondary": "srate:all",
+   "secondary_rank": 0.015,
+   "combat": true,
+   "unlock": {
+    "structure": "arcane_tower"
+   },
+   "synergy": {
+    "element": "Arcane",
+    "n": 2
+   }
+  },
+  {
+   "id": "ICE",
+   "name": "Frost Installation",
+   "scope": "Structure:Frost Tower",
+   "effect": "slow_strength",
+   "curve": "slow_curve",
+   "synergy_name": "Control Chain",
+   "intent": "Increase control value with boss and elite caps.",
+   "category": "structure",
+   "currency": "stone",
+   "base": 35,
+   "primary": "tower_slow",
+   "primary_rank": 0.03,
+   "secondary": "sdmg:frost_tower",
+   "secondary_rank": 0.08,
+   "combat": true,
+   "unlock": {
+    "structure": "frost_tower"
+   },
+   "synergy": {
+    "structure": "arcane_tower"
+   }
+  },
+  {
+   "id": "MED",
+   "name": "Healing Station",
+   "scope": "Structure:Healing Station",
+   "effect": "area_healing",
+   "curve": "station_curve",
+   "synergy_name": "Support Radius",
+   "intent": "Improve local recovery and support-zone efficiency.",
+   "category": "structure",
+   "currency": "timber",
+   "base": 45,
+   "primary": "station_heal",
+   "primary_rank": 0.08,
+   "secondary": "gate_regen",
+   "secondary_rank": 0.05,
+   "combat": true,
+   "unlock": {
+    "structure": "healing_station"
+   },
+   "synergy": {
+    "family": "healer",
+    "n": 1
+   }
+  },
+  {
+   "id": "BAN",
+   "name": "Banner Tactics",
+   "scope": "Structure:Banner",
+   "effect": "role_buff",
+   "curve": "banner_curve",
+   "synergy_name": "Role Formation",
+   "intent": "Improve selected role buffs with clear radius and uptime.",
+   "category": "structure",
+   "currency": "timber",
+   "base": 40,
+   "primary": "banner_power",
+   "primary_rank": 0.04,
+   "secondary": "srange:all",
+   "secondary_rank": 0.015,
+   "combat": true,
+   "unlock": {
+    "structure": "banner_post"
+   },
+   "synergy": {
+    "deployed": 5
+   }
+  },
+  {
+   "id": "TRP",
+   "name": "Trapcraft",
+   "scope": "Structure:Trap Workshop",
+   "effect": "trap_damage",
+   "curve": "trap_curve",
+   "synergy_name": "Route Planning",
+   "intent": "Improve route traps without blocking pathing.",
+   "category": "structure",
+   "currency": "iron",
+   "base": 25,
+   "primary": "sdmg:trap_workshop",
+   "primary_rank": 0.08,
+   "secondary": "gate_hp",
+   "secondary_rank": 0.05,
+   "combat": true,
+   "unlock": {
+    "structure": "trap_workshop"
+   },
+   "synergy": {
+    "structure": "frost_tower"
+   }
+  },
+  {
+   "id": "ECO",
+   "name": "Resource Outpost",
+   "scope": "Structure:Resource Outpost",
+   "effect": "resource_output",
+   "curve": "production_curve",
+   "synergy_name": "Idle Operations",
+   "intent": "Increase defined production with capped offline rules.",
+   "category": "structure",
+   "currency": "timber",
+   "base": 30,
+   "primary": "outpost_output",
+   "primary_rank": 0.08,
+   "secondary": "material_gain",
+   "secondary_rank": 0.03,
+   "combat": false,
+   "unlock": {
+    "structure": "resource_outpost"
+   },
+   "synergy": {
+    "hq": [
+     "mining_workshop",
+     3
+    ]
+   }
+  },
+  {
+   "id": "LAN",
+   "name": "Lane Command",
+   "scope": "Squad:Lane",
+   "effect": "lane_damage",
+   "curve": "lane_curve",
+   "synergy_name": "Lane Specialization",
+   "intent": "Strengthen a lane and encourage deliberate assignment.",
+   "category": "squad",
+   "currency": "coins",
+   "base": 3000.0,
+   "primary": "lane_dmg",
+   "primary_rank": 0.05,
+   "secondary": "hp:all",
+   "secondary_rank": 0.04,
+   "combat": true,
+   "unlock": {
+    "lanes": 2
+   },
+   "synergy": {
+    "lanes_manned": 2
+   }
+  },
+  {
+   "id": "FOR",
+   "name": "Formation Doctrine",
+   "scope": "Squad:Global",
+   "effect": "formation_bonus",
+   "curve": "formation_curve",
+   "synergy_name": "Role Synergy",
+   "intent": "Reward coherent formations rather than one mandatory lineup.",
+   "category": "squad",
+   "currency": "coins",
+   "base": 800.0,
+   "primary": "synergy_power",
+   "primary_rank": 0.03,
+   "secondary": "hp:all",
+   "secondary_rank": 0.04,
+   "combat": true,
+   "unlock": {
+    "hq": [
+     "formation_hall",
+     1
+    ]
+   },
+   "synergy": {
+    "synergies": 2
+   }
+  },
+  {
+   "id": "ELE",
+   "name": "Elemental Mastery",
+   "scope": "Squad:Global",
+   "effect": "elemental_damage",
+   "curve": "element_curve",
+   "synergy_name": "Elemental Matchup",
+   "intent": "Improve elemental damage with readable resistance rules.",
+   "category": "squad",
+   "currency": "arcane_dust",
+   "base": 20,
+   "primary": "dmg:elemental",
+   "primary_rank": 0.05,
+   "secondary": "resist_pen",
+   "secondary_rank": 0.015,
+   "combat": true,
+   "unlock": {
+    "wave": 25
+   },
+   "synergy": {
+    "elements": 4
+   }
+  },
+  {
+   "id": "CRI",
+   "name": "Critical Research",
+   "scope": "Account:Global",
+   "effect": "critical_effect",
+   "curve": "critical_curve",
+   "synergy_name": "Precision Build",
+   "intent": "Improve critical value with diminishing returns.",
+   "category": "account",
+   "currency": "coins",
+   "base": 200.0,
+   "primary": "critdmg:all",
+   "primary_rank": 0.05,
+   "secondary": "crit:all",
+   "secondary_rank": 0.006,
+   "combat": true,
+   "unlock": {
+    "wave": 8
+   },
+   "synergy": {
+    "family": "assassin",
+    "n": 1
+   }
+  },
+  {
+   "id": "SPD",
+   "name": "Combat Tempo",
+   "scope": "Account:Global",
+   "effect": "attack_speed",
+   "curve": "tempo_curve",
+   "synergy_name": "Rapid Assault",
+   "intent": "Increase attack rate without unbounded event generation.",
+   "category": "account",
+   "currency": "coins",
+   "base": 300.0,
+   "primary": "aspd:all",
+   "primary_rank": 0.02,
+   "secondary": "cdr:all",
+   "secondary_rank": 0.01,
+   "combat": true,
+   "unlock": {
+    "wave": 11
+   },
+   "synergy": {
+    "family": "bard",
+    "n": 1
+   }
+  },
+  {
+   "id": "RNG2",
+   "name": "Range Calibration",
+   "scope": "Account:Global",
+   "effect": "attack_range",
+   "curve": "range_curve",
+   "synergy_name": "Lane Coverage",
+   "intent": "Improve effective coverage while respecting map geometry.",
+   "category": "account",
+   "currency": "coins",
+   "base": 500.0,
+   "primary": "range:all",
+   "primary_rank": 0.015,
+   "secondary": "dmg:ranged",
+   "secondary_rank": 0.04,
+   "combat": true,
+   "unlock": {
+    "wave": 18
+   },
+   "synergy": {
+    "row": "back",
+    "n": 3
+   }
+  },
+  {
+   "id": "XP1",
+   "name": "Training Curriculum",
+   "scope": "Account:Global",
+   "effect": "fighter_xp",
+   "curve": "xp_curve",
+   "synergy_name": "Mastery Track",
+   "intent": "Improve fighter growth and reduce repetitive grinding.",
+   "category": "account",
+   "currency": "fighter_xp",
+   "base": 40,
+   "primary": "xp_gain",
+   "primary_rank": 0.07,
+   "secondary": "mastery_gain",
+   "secondary_rank": 0.05,
+   "combat": false,
+   "unlock": {
+    "hq": [
+     "training_grounds",
+     1
+    ]
+   },
+   "synergy": {
+    "deployed": 5
+   }
+  },
+  {
+   "id": "CIN",
+   "name": "Coin Stewardship",
+   "scope": "Account:Economy",
+   "effect": "coin_income",
+   "curve": "income_curve",
+   "synergy_name": "Reward Loop",
+   "intent": "Improve currency yield while preserving economy sinks.",
+   "category": "account",
+   "currency": "coins",
+   "base": 50,
+   "primary": "coin_gain",
+   "primary_rank": 0.06,
+   "secondary": "wave_bonus",
+   "secondary_rank": 0.06,
+   "combat": false,
+   "unlock": {
+    "wave": 3
+   },
+   "synergy": {
+    "structure": "resource_outpost"
+   }
+  },
+  {
+   "id": "MAT",
+   "name": "Material Recovery",
+   "scope": "Account:Economy",
+   "effect": "material_income",
+   "curve": "material_curve",
+   "synergy_name": "Crafting Demand",
+   "intent": "Improve materials that have defined crafting uses.",
+   "category": "account",
+   "currency": "stone",
+   "base": 25,
+   "primary": "material_gain",
+   "primary_rank": 0.06,
+   "secondary": "drop_rate",
+   "secondary_rank": 0.03,
+   "combat": false,
+   "unlock": {
+    "wave": 14
+   },
+   "synergy": {
+    "hq": [
+     "smithy",
+     2
+    ]
+   }
+  },
+  {
+   "id": "RES",
+   "name": "Research Methods",
+   "scope": "Account:Research",
+   "effect": "research_speed",
+   "curve": "research_curve",
+   "synergy_name": "Research Branch",
+   "intent": "Improve research pacing without bypassing unlock dependencies.",
+   "category": "account",
+   "currency": "arcane_dust",
+   "base": 15,
+   "primary": "research_speed",
+   "primary_rank": 0.06,
+   "secondary": "research_cost",
+   "secondary_rank": 0.015,
+   "combat": false,
+   "unlock": {
+    "hq": [
+     "research_lodge",
+     1
+    ]
+   },
+   "synergy": {
+    "hq": [
+     "observatory",
+     1
+    ]
+   }
+  },
+  {
+   "id": "OFF",
+   "name": "Idle Operations",
+   "scope": "Account:Offline",
+   "effect": "offline_efficiency",
+   "curve": "offline_curve",
+   "synergy_name": "Production Snapshot",
+   "intent": "Improve offline yield using transparent caps.",
+   "category": "account",
+   "currency": "essence",
+   "base": 10,
+   "primary": "offline_eff",
+   "primary_rank": 0.02,
+   "secondary": "offline_materials",
+   "secondary_rank": 0.04,
+   "combat": false,
+   "unlock": {
+    "wave": 22
+   },
+   "synergy": {
+    "structure": "resource_outpost"
+   }
+  },
+  {
+   "id": "DUR",
+   "name": "Away Planning",
+   "scope": "Account:Offline",
+   "effect": "offline_cap",
+   "curve": "offline_cap_curve",
+   "synergy_name": "Idle Report",
+   "intent": "Increase offline duration without unlimited reward claims.",
+   "category": "account",
+   "currency": "essence",
+   "base": 15,
+   "primary": "offline_cap",
+   "primary_rank": 0.5,
+   "secondary": "offline_eff",
+   "secondary_rank": 0.01,
+   "combat": false,
+   "unlock": {
+    "wave": 35
+   },
+   "synergy": {
+    "hq": [
+     "resource_garden",
+     3
+    ]
+   }
+  },
+  {
+   "id": "EXP",
+   "name": "Expedition Logistics",
+   "scope": "Mode:Expedition",
+   "effect": "expedition_reward",
+   "curve": "expedition_curve",
+   "synergy_name": "Role Requirements",
+   "intent": "Improve expedition outcomes and team specialization.",
+   "category": "mode",
+   "currency": "arcane_dust",
+   "base": 18,
+   "primary": "expedition_reward",
+   "primary_rank": 0.07,
+   "secondary": "expedition_speed",
+   "secondary_rank": 0.02,
+   "combat": false,
+   "unlock": {
+    "hq": [
+     "expedition_gate",
+     1
+    ]
+   },
+   "synergy": {
+    "hq": [
+     "expedition_gate",
+     5
+    ]
+   }
+  },
+  {
+   "id": "MIN",
+   "name": "Mining Systems",
+   "scope": "Mode:Mining",
+   "effect": "mining_output",
+   "curve": "mining_curve",
+   "synergy_name": "Resource Network",
+   "intent": "Improve mining production and capacity.",
+   "category": "mode",
+   "currency": "iron",
+   "base": 20,
+   "primary": "mining_output",
+   "primary_rank": 0.08,
+   "secondary": "mining_capacity",
+   "secondary_rank": 0.08,
+   "combat": false,
+   "unlock": {
+    "hq": [
+     "mining_workshop",
+     1
+    ]
+   },
+   "synergy": {
+    "family": "engineer",
+    "n": 1
+   }
+  },
+  {
+   "id": "BOS",
+   "name": "Boss Preparation",
+   "scope": "Mode:Boss Rush",
+   "effect": "boss_reward",
+   "curve": "boss_reward_curve",
+   "synergy_name": "Boss Mastery",
+   "intent": "Improve boss rewards without making other modes obsolete.",
+   "category": "mode",
+   "currency": "boss_sigils",
+   "base": 2,
+   "primary": "boss_reward",
+   "primary_rank": 0.06,
+   "secondary": "dmg_boss",
+   "secondary_rank": 0.03,
+   "combat": false,
+   "unlock": {
+    "wave": 11
+   },
+   "synergy": {
+    "family": "warden",
+    "n": 1
+   }
+  },
+  {
+   "id": "END",
+   "name": "Endless Doctrine",
+   "scope": "Mode:Endless",
+   "effect": "endless_score",
+   "curve": "endless_curve",
+   "synergy_name": "Wave Milestone",
+   "intent": "Improve endless score and milestone value.",
+   "category": "mode",
+   "currency": "endless_tokens",
+   "base": 5,
+   "primary": "endless_tokens",
+   "primary_rank": 0.07,
+   "secondary": "dmg_mode:endless",
+   "secondary_rank": 0.06,
+   "combat": false,
+   "unlock": {
+    "mode": "endless"
+   },
+   "synergy": {
+    "deployed": 6
+   }
+  },
+  {
+   "id": "SUR",
+   "name": "Survival Instinct",
+   "scope": "Mode:Survival",
+   "effect": "survival_reward",
+   "curve": "survival_curve",
+   "synergy_name": "Sustain Build",
+   "intent": "Improve survival performance and post-run rewards.",
+   "category": "mode",
+   "currency": "survival_marks",
+   "base": 5,
+   "primary": "survival_reward",
+   "primary_rank": 0.07,
+   "secondary": "dmg_mode:survival",
+   "secondary_rank": 0.06,
+   "combat": false,
+   "unlock": {
+    "mode": "survival"
+   },
+   "synergy": {
+    "family": "healer",
+    "n": 1
+   }
+  },
+  {
+   "id": "CHL",
+   "name": "Challenge Insight",
+   "scope": "Mode:Challenge",
+   "effect": "challenge_bonus",
+   "curve": "challenge_curve",
+   "synergy_name": "Modifier Mastery",
+   "intent": "Reward solving constraints rather than raw power alone.",
+   "category": "mode",
+   "currency": "challenge_tokens",
+   "base": 2,
+   "primary": "challenge_reward",
+   "primary_rank": 0.07,
+   "secondary": "dmg_mode:challenge",
+   "secondary_rank": 0.06,
+   "combat": false,
+   "unlock": {
+    "mode": "challenge"
+   },
+   "synergy": {
+    "elements": 4
+   }
+  },
+  {
+   "id": "PRE",
+   "name": "Renewal Wisdom",
+   "scope": "Prestige:Rebirth",
+   "effect": "renewal_gain",
+   "curve": "prestige_curve",
+   "synergy_name": "Permanent Growth",
+   "intent": "Improve first prestige currency gain with clear reset boundaries.",
+   "category": "prestige",
+   "currency": "renewal_seeds",
+   "base": 2,
+   "primary": "seed_gain",
+   "primary_rank": 0.06,
+   "secondary": "coin_gain",
+   "secondary_rank": 0.06,
+   "combat": false,
+   "unlock": {
+    "rebirths": 1
+   },
+   "synergy": {
+    "rebirths": 5
+   }
+  },
+  {
+   "id": "ASC",
+   "name": "Ancient Doctrine",
+   "scope": "Prestige:Ascension",
+   "effect": "ancient_gain",
+   "curve": "ascension_curve",
+   "synergy_name": "Meta Progression",
+   "intent": "Strengthen second prestige without erasing progression identity.",
+   "category": "prestige",
+   "currency": "ancient_sigils",
+   "base": 1,
+   "primary": "sigil_gain",
+   "primary_rank": 0.06,
+   "secondary": "dmg:all",
+   "secondary_rank": 0.08,
+   "combat": false,
+   "unlock": {
+    "ascensions": 1
+   },
+   "synergy": {
+    "ascensions": 3
+   }
+  },
+  {
+   "id": "TRN",
+   "name": "Eternal Theory",
+   "scope": "Prestige:Transcendence",
+   "effect": "eternal_gain",
+   "curve": "transcendence_curve",
+   "synergy_name": "Layered Progression",
+   "intent": "Support late-game systems and meaningful new rules.",
+   "category": "prestige",
+   "currency": "eternal_essence",
+   "base": 1,
+   "primary": "eternal_gain",
+   "primary_rank": 0.06,
+   "secondary": "dmg:all",
+   "secondary_rank": 0.12,
+   "combat": false,
+   "unlock": {
+    "transcendences": 1
+   },
+   "synergy": {
+    "transcendences": 2
+   }
+  },
+  {
+   "id": "COL",
+   "name": "Company Roll",
+   "scope": "Squad:Collection",
+   "effect": "collection_power",
+   "curve": "bounded",
+   "synergy_name": "Full Table",
+   "intent": "Every recruited fighter adds to the damage of those on the field.",
+   "category": "squad",
+   "currency": "essence",
+   "base": 30,
+   "primary": "collection_power",
+   "primary_rank": 0.04,
+   "secondary": "hp:all",
+   "secondary_rank": 0.04,
+   "combat": true,
+   "unlock": {
+    "wave": 101
+   },
+   "synergy": {
+    "deployed": 8
+   }
+  },
+  {
+   "id": "PHS",
+   "name": "Phase Breaking",
+   "scope": "Squad:Bosses",
+   "effect": "phase_damage",
+   "curve": "bounded",
+   "synergy_name": "Boss Mastery",
+   "intent": "Hit bosses harder once they fall below half health.",
+   "category": "squad",
+   "currency": "boss_sigils",
+   "base": 4,
+   "primary": "dmg_phase",
+   "primary_rank": 0.05,
+   "secondary": "dmg_boss",
+   "secondary_rank": 0.04,
+   "combat": true,
+   "unlock": {
+    "wave": 251
+   },
+   "synergy": {
+    "family": "duelist",
+    "n": 1
+   }
+  },
+  {
+   "id": "RST",
+   "name": "Restorer's Craft",
+   "scope": "Structure:All",
+   "effect": "structure_damage",
+   "curve": "linear_soft",
+   "synergy_name": "Mended Works",
+   "intent": "Carry what the restoration teaches into every structure.",
+   "category": "structure",
+   "currency": "stone",
+   "base": 900,
+   "primary": "sdmg:all",
+   "primary_rank": 0.06,
+   "secondary": "gate_hp",
+   "secondary_rank": 0.05,
+   "combat": true,
+   "unlock": {
+    "wave": 4001
+   },
+   "synergy": {
+    "structures": 4
+   }
+  },
+  {
+   "id": "CNV",
+   "name": "Long Road Ledger",
+   "scope": "Account:Waves",
+   "effect": "wave_income",
+   "curve": "income_curve",
+   "synergy_name": "Reward Loop",
+   "intent": "Turn cleared waves into larger bonuses and faster mastery.",
+   "category": "account",
+   "currency": "coins",
+   "base": 1000000.0,
+   "primary": "wave_bonus",
+   "primary_rank": 0.06,
+   "secondary": "mastery_gain",
+   "secondary_rank": 0.05,
+   "combat": false,
+   "unlock": {
+    "wave": 1001
+   },
+   "synergy": {
+    "structure": "resource_outpost"
+   }
+  },
+  {
+   "id": "VET",
+   "name": "Veteran Terms",
+   "scope": "Mode:Contracts",
+   "effect": "contract_reward",
+   "curve": "bounded",
+   "synergy_name": "Kept Word",
+   "intent": "Better pay from contracts and hunts.",
+   "category": "mode",
+   "currency": "contract_seals",
+   "base": 3,
+   "primary": "trial_reward:contracts",
+   "primary_rank": 0.05,
+   "secondary": "dmg_mode:contracts",
+   "secondary_rank": 0.06,
+   "combat": false,
+   "unlock": {
+    "mode": "contracts"
+   },
+   "synergy": {
+    "elements": 4
+   }
+  },
+  {
+   "id": "RFT",
+   "name": "Rift Warding",
+   "scope": "Mode:Rift Defense",
+   "effect": "rift_reward",
+   "curve": "bounded",
+   "synergy_name": "Three Roads",
+   "intent": "Hold rifts longer and carry more shards home.",
+   "category": "mode",
+   "currency": "rift_shards",
+   "base": 4,
+   "primary": "trial_reward:rift",
+   "primary_rank": 0.05,
+   "secondary": "dmg_mode:rift",
+   "secondary_rank": 0.06,
+   "combat": false,
+   "unlock": {
+    "mode": "rift"
+   },
+   "synergy": {
+    "lanes_manned": 3
+   }
+  },
+  {
+   "id": "DLV",
+   "name": "Delve Lore",
+   "scope": "Mode:Relic Delves",
+   "effect": "delve_reward",
+   "curve": "bounded",
+   "synergy_name": "Torch and Rope",
+   "intent": "Read the old rooms before they read you.",
+   "category": "mode",
+   "currency": "relic_fragments",
+   "base": 8,
+   "primary": "trial_reward:delve",
+   "primary_rank": 0.05,
+   "secondary": "dmg_mode:delve",
+   "secondary_rank": 0.06,
+   "combat": false,
+   "unlock": {
+    "mode": "delve"
+   },
+   "synergy": {
+    "family": "assassin",
+    "n": 1
+   }
+  },
+  {
+   "id": "CHR",
+   "name": "Chronal Practice",
+   "scope": "Mode:Chrono Citadel",
+   "effect": "citadel_reward",
+   "curve": "bounded",
+   "synergy_name": "Borrowed Hour",
+   "intent": "Climb higher before the hour runs out.",
+   "category": "mode",
+   "currency": "chronal_marks",
+   "base": 4,
+   "primary": "trial_reward:citadel",
+   "primary_rank": 0.05,
+   "secondary": "dmg_mode:citadel",
+   "secondary_rank": 0.06,
+   "combat": false,
+   "unlock": {
+    "mode": "citadel"
+   },
+   "synergy": {
+    "family": "chronomancer",
+    "n": 1
+   }
+  },
+  {
+   "id": "CEL",
+   "name": "Celestial Charts",
+   "scope": "Mode:Celestial Expedition",
+   "effect": "celestial_reward",
+   "curve": "linear_soft",
+   "synergy_name": "Clear Night",
+   "intent": "Chart the constellations and bring some of their light back.",
+   "category": "mode",
+   "currency": "star_charts",
+   "base": 4,
+   "primary": "expedition_reward",
+   "primary_rank": 0.07,
+   "secondary": "dmg:celestial",
+   "secondary_rank": 0.07,
+   "combat": false,
+   "unlock": {
+    "wave": 25001
+   },
+   "synergy": {
+    "family": "celestial",
+    "n": 1
+   }
+  },
+  {
+   "id": "GNT",
+   "name": "Gauntlet Oath",
+   "scope": "Mode:Eternal Gauntlet",
+   "effect": "gauntlet_reward",
+   "curve": "bounded",
+   "synergy_name": "No Pause",
+   "intent": "Swear to the count, and the count pays more.",
+   "category": "mode",
+   "currency": "eternal_sigils",
+   "base": 2,
+   "primary": "trial_reward:gauntlet",
+   "primary_rank": 0.05,
+   "secondary": "dmg_mode:gauntlet",
+   "secondary_rank": 0.06,
+   "combat": false,
+   "unlock": {
+    "mode": "gauntlet"
+   },
+   "synergy": {
+    "family": "warden",
+    "n": 1
+   }
+  }
+ ],
+ "branches": [
+  {
+   "id": 1,
+   "name": "Foundation",
+   "variant": "base_stat",
+   "curve": "linear_soft",
+   "gate": "Starter node",
+   "tag": "Role identity",
+   "intent": "Establishes the basic version of the family effect."
+  },
+  {
+   "id": 2,
+   "name": "Applied Practice",
+   "variant": "base_stat",
+   "curve": "power_soft",
+   "gate": "Foundation rank 3",
+   "tag": "Consistent output",
+   "intent": "Improves the primary effect through controlled growth."
+  },
+  {
+   "id": 3,
+   "name": "Focused Technique",
+   "variant": "secondary_stat",
+   "curve": "diminishing",
+   "gate": "Applied Practice",
+   "tag": "Build specialization",
+   "intent": "Adds a related secondary benefit with diminishing returns."
+  },
+  {
+   "id": 4,
+   "name": "Efficient Method",
+   "variant": "cost_efficiency",
+   "curve": "bounded",
+   "gate": "Focused Technique",
+   "tag": "Resource planning",
+   "intent": "Improves cost or efficiency without changing core power math."
+  },
+  {
+   "id": 5,
+   "name": "Advanced Theory",
+   "variant": "multiplier_group_a",
+   "curve": "multiplicative_bounded",
+   "gate": "Research milestone",
+   "tag": "Research interaction",
+   "intent": "Introduces a separately labelled multiplier group."
+  },
+  {
+   "id": 6,
+   "name": "Field Adaptation",
+   "variant": "mode_bonus",
+   "curve": "contextual",
+   "gate": "Mode unlock",
+   "tag": "Mode specialization",
+   "intent": "Adds a contextual bonus only in eligible modes."
+  },
+  {
+   "id": 7,
+   "name": "Synergy Link",
+   "variant": "synergy_effect",
+   "curve": "conditional",
+   "gate": "Synergy discovery",
+   "tag": "Team composition",
+   "intent": "Rewards a visible composition condition."
+  },
+  {
+   "id": 8,
+   "name": "Mastery Insight",
+   "variant": "mastery_effect",
+   "curve": "milestone",
+   "gate": "Mastery tier",
+   "tag": "Long-term investment",
+   "intent": "Adds a milestone effect that cannot be bought repeatedly."
+  }
+ ],
+ "rejected": [
+  {
+   "node": "UPG-ECO-B06",
+   "reason": "Mode bonus requires a combat statistic"
+  },
+  {
+   "node": "UPG-XP1-B06",
+   "reason": "Mode bonus requires a combat statistic"
+  },
+  {
+   "node": "UPG-CIN-B06",
+   "reason": "Mode bonus requires a combat statistic"
+  },
+  {
+   "node": "UPG-MAT-B06",
+   "reason": "Mode bonus requires a combat statistic"
+  },
+  {
+   "node": "UPG-RES-B06",
+   "reason": "Mode bonus requires a combat statistic"
+  },
+  {
+   "node": "UPG-OFF-B06",
+   "reason": "Mode bonus requires a combat statistic"
+  },
+  {
+   "node": "UPG-DUR-B06",
+   "reason": "Mode bonus requires a combat statistic"
+  },
+  {
+   "node": "UPG-EXP-B06",
+   "reason": "Mode bonus requires a combat statistic"
+  },
+  {
+   "node": "UPG-MIN-B06",
+   "reason": "Mode bonus requires a combat statistic"
+  },
+  {
+   "node": "UPG-BOS-B06",
+   "reason": "Mode bonus requires a combat statistic"
+  },
+  {
+   "node": "UPG-END-B06",
+   "reason": "Mode bonus requires a combat statistic"
+  },
+  {
+   "node": "UPG-SUR-B06",
+   "reason": "Mode bonus requires a combat statistic"
+  },
+  {
+   "node": "UPG-CHL-B06",
+   "reason": "Mode bonus requires a combat statistic"
+  },
+  {
+   "node": "UPG-PRE-B06",
+   "reason": "Mode bonus requires a combat statistic"
+  },
+  {
+   "node": "UPG-ASC-B06",
+   "reason": "Mode bonus requires a combat statistic"
+  },
+  {
+   "node": "UPG-TRN-B06",
+   "reason": "Mode bonus requires a combat statistic"
+  },
+  {
+   "node": "UPG-CNV-B06",
+   "reason": "Mode bonus requires a combat statistic"
+  },
+  {
+   "node": "UPG-VET-B06",
+   "reason": "Mode bonus requires a combat statistic"
+  },
+  {
+   "node": "UPG-RFT-B06",
+   "reason": "Mode bonus requires a combat statistic"
+  },
+  {
+   "node": "UPG-DLV-B06",
+   "reason": "Mode bonus requires a combat statistic"
+  },
+  {
+   "node": "UPG-CHR-B06",
+   "reason": "Mode bonus requires a combat statistic"
+  },
+  {
+   "node": "UPG-CEL-B06",
+   "reason": "Mode bonus requires a combat statistic"
+  },
+  {
+   "node": "UPG-GNT-B06",
+   "reason": "Mode bonus requires a combat statistic"
+  }
+ ]
+}

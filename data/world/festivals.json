@@ -1,0 +1,462 @@
+{
+ "version": 1,
+ "note": "Events. One event runs in each week of the calendar for 'days' days, in this order, for ever; so everything missed comes back. 'mods' work on the main road for those who take part, 'battle' is the event battle, 'goals' pay ribbons, the keepsake is given when all goals are done and grows each time, up to 'keepsake_max'. 'soon' lists events that are not made yet: they carry no date.",
+ "first_day": "2027-01-01",
+ "slot": 7,
+ "days": 6,
+ "wave": 20,
+ "keepsake_max": 5,
+ "festivals": [
+  {
+   "id": "lantern",
+   "name": "Lantern Fair",
+   "text": "Every cart on the road carries a lantern, and everybody has somewhere to be.",
+   "mods": {
+    "xp_gain": 0.25
+   },
+   "battle": {
+    "id": "lantern",
+    "name": "The Lantern Run",
+    "text": "Enemies hurry towards the light and arrive close together.",
+    "rules": {
+     "enemy_speed": 1.35,
+     "window": 0.6
+    },
+    "waves": 5,
+    "pay": 4,
+    "ease": 1.0
+   },
+   "goals": [
+    {
+     "stat": "waves",
+     "n": 40,
+     "text": "Clear {n} waves",
+     "pay": 4
+    },
+    {
+     "stat": "kills",
+     "n": 800,
+     "text": "Defeat {n} enemies",
+     "pay": 4
+    },
+    {
+     "stat": "bosses",
+     "n": 3,
+     "text": "Defeat {n} bosses",
+     "pay": 5
+    },
+    {
+     "stat": "battles",
+     "n": 2,
+     "text": "Win the Lantern Run {n} times",
+     "pay": 6
+    }
+   ],
+   "keepsake": {
+    "name": "Paper Lantern",
+    "text": "It never burns down. Nobody asks why.",
+    "mods": {
+     "xp_gain": 0.04
+    }
+   },
+   "colour": "#d98a2b"
+  },
+  {
+   "id": "harvest",
+   "name": "The Great Harvest",
+   "text": "The fields were generous this year, and so are the farmers.",
+   "mods": {
+    "material_gain": 0.3
+   },
+   "battle": {
+    "id": "harvest",
+    "name": "Harvest Crowd",
+    "text": "Nearly twice as many enemies, each a little softer.",
+    "rules": {
+     "budget": 1.8,
+     "enemy_hp": 0.8
+    },
+    "waves": 5,
+    "pay": 4,
+    "ease": 0.9
+   },
+   "goals": [
+    {
+     "stat": "waves",
+     "n": 40,
+     "text": "Clear {n} waves",
+     "pay": 4
+    },
+    {
+     "stat": "kills",
+     "n": 1200,
+     "text": "Defeat {n} enemies",
+     "pay": 5
+    },
+    {
+     "stat": "levels",
+     "n": 50,
+     "text": "Buy {n} fighter levels",
+     "pay": 3
+    },
+    {
+     "stat": "battles",
+     "n": 2,
+     "text": "Win Harvest Crowd {n} times",
+     "pay": 6
+    }
+   ],
+   "keepsake": {
+    "name": "Golden Sheaf",
+    "text": "Smells of late summer, all year.",
+    "mods": {
+     "material_gain": 0.04
+    }
+   },
+   "colour": "#8f8f2e"
+  },
+  {
+   "id": "hammer",
+   "name": "Hammer Week",
+   "text": "For one week the smiths work outdoors, and nobody within a mile sleeps late.",
+   "mods": {
+    "sdmg:all": 0.3
+   },
+   "battle": {
+    "id": "hammer",
+    "name": "Short Shift",
+    "text": "At most five fighters. The towers do the rest.",
+    "rules": {
+     "max_fighters": 5
+    },
+    "waves": 5,
+    "pay": 4,
+    "ease": 2.0
+   },
+   "goals": [
+    {
+     "stat": "waves",
+     "n": 40,
+     "text": "Clear {n} waves",
+     "pay": 4
+    },
+    {
+     "stat": "elites",
+     "n": 15,
+     "text": "Defeat {n} elites",
+     "pay": 4
+    },
+    {
+     "stat": "upgrades",
+     "n": 40,
+     "text": "Buy {n} upgrade ranks",
+     "pay": 3
+    },
+    {
+     "stat": "battles",
+     "n": 2,
+     "text": "Win Short Shift {n} times",
+     "pay": 6
+    }
+   ],
+   "keepsake": {
+    "name": "Little Anvil",
+    "text": "Holds papers down better than any stone.",
+    "mods": {
+     "sdmg:all": 0.04
+    }
+   },
+   "colour": "#a8562e"
+  },
+  {
+   "id": "masks",
+   "name": "Masks and Mirrors",
+   "text": "For six evenings nobody knows who is who. That is the point.",
+   "mods": {
+    "crit:all": 0.05
+   },
+   "battle": {
+    "id": "masks",
+    "name": "One Colour Only",
+    "text": "Only fighters who share the first fighter's element.",
+    "rules": {
+     "one_element": 1
+    },
+    "waves": 4,
+    "pay": 4,
+    "ease": 2.6
+   },
+   "goals": [
+    {
+     "stat": "waves",
+     "n": 40,
+     "text": "Clear {n} waves",
+     "pay": 4
+    },
+    {
+     "stat": "crits",
+     "n": 2000,
+     "text": "Land {n} critical hits",
+     "pay": 4
+    },
+    {
+     "stat": "bosses",
+     "n": 3,
+     "text": "Defeat {n} bosses",
+     "pay": 5
+    },
+    {
+     "stat": "battles",
+     "n": 2,
+     "text": "Win One Colour Only {n} times",
+     "pay": 6
+    }
+   ],
+   "keepsake": {
+    "name": "Half Mask",
+    "text": "The other half is still out there.",
+    "mods": {
+     "critdmg:all": 0.04
+    }
+   },
+   "colour": "#8a4f9e"
+  },
+  {
+   "id": "table",
+   "name": "The Long Table",
+   "text": "One table, laid along the whole road. Bring a chair.",
+   "mods": {
+    "hp:all": 0.25,
+    "heal_power": 0.2
+   },
+   "battle": {
+    "id": "table",
+    "name": "Late Guests",
+    "text": "Fallen fighters stay down, and enemies hit harder.",
+    "rules": {
+     "no_revive": 1,
+     "enemy_dmg": 1.2
+    },
+    "waves": 5,
+    "pay": 4,
+    "ease": 0.9
+   },
+   "goals": [
+    {
+     "stat": "waves",
+     "n": 40,
+     "text": "Clear {n} waves",
+     "pay": 4
+    },
+    {
+     "stat": "kills",
+     "n": 800,
+     "text": "Defeat {n} enemies",
+     "pay": 4
+    },
+    {
+     "stat": "skills",
+     "n": 20,
+     "text": "Use commander skills {n} times",
+     "pay": 3
+    },
+    {
+     "stat": "battles",
+     "n": 2,
+     "text": "Win Late Guests {n} times",
+     "pay": 6
+    }
+   ],
+   "keepsake": {
+    "name": "Wooden Spoon",
+    "text": "Worn smooth by a thousand suppers.",
+    "mods": {
+     "hp:all": 0.04
+    }
+   },
+   "colour": "#4f7f52"
+  },
+  {
+   "id": "regatta",
+   "name": "Storm Regatta",
+   "text": "There is no lake here. They race anyway.",
+   "mods": {
+    "aspd:all": 0.1
+   },
+   "battle": {
+    "id": "regatta",
+    "name": "Following Wind",
+    "text": "Enemies walk half again as fast.",
+    "rules": {
+     "enemy_speed": 1.5
+    },
+    "waves": 6,
+    "pay": 4,
+    "ease": 1.0
+   },
+   "goals": [
+    {
+     "stat": "waves",
+     "n": 40,
+     "text": "Clear {n} waves",
+     "pay": 4
+    },
+    {
+     "stat": "elites",
+     "n": 15,
+     "text": "Defeat {n} elites",
+     "pay": 4
+    },
+    {
+     "stat": "kills",
+     "n": 800,
+     "text": "Defeat {n} enemies",
+     "pay": 4
+    },
+    {
+     "stat": "battles",
+     "n": 2,
+     "text": "Win Following Wind {n} times",
+     "pay": 6
+    }
+   ],
+   "keepsake": {
+    "name": "Brass Whistle",
+    "text": "One note, heard three valleys away.",
+    "mods": {
+     "aspd:all": 0.01
+    }
+   },
+   "colour": "#2f7391"
+  },
+  {
+   "id": "bells",
+   "name": "Night of Bells",
+   "text": "Every gate rings once for each boss that did not get through.",
+   "mods": {
+    "dmg_boss": 0.3
+   },
+   "battle": {
+    "id": "bells",
+    "name": "Heavy Visitors",
+    "text": "Few enemies, enormous ones.",
+    "rules": {
+     "budget": 0.55,
+     "enemy_hp": 2.2
+    },
+    "waves": 5,
+    "pay": 4,
+    "ease": 0.9
+   },
+   "goals": [
+    {
+     "stat": "waves",
+     "n": 40,
+     "text": "Clear {n} waves",
+     "pay": 4
+    },
+    {
+     "stat": "bosses",
+     "n": 6,
+     "text": "Defeat {n} bosses",
+     "pay": 6
+    },
+    {
+     "stat": "elites",
+     "n": 15,
+     "text": "Defeat {n} elites",
+     "pay": 4
+    },
+    {
+     "stat": "battles",
+     "n": 2,
+     "text": "Win Heavy Visitors {n} times",
+     "pay": 6
+    }
+   ],
+   "keepsake": {
+    "name": "Hand Bell",
+    "text": "Rings by itself when something large is near.",
+    "mods": {
+     "dmg_boss": 0.04
+    }
+   },
+   "colour": "#5566a8"
+  },
+  {
+   "id": "march",
+   "name": "Founders' March",
+   "text": "The first company walks the first mile again. Everyone else falls in behind them.",
+   "mods": {
+    "coin_gain": 0.3
+   },
+   "battle": {
+    "id": "march",
+    "name": "The First Mile",
+    "text": "Abilities do not recharge. The founders had none.",
+    "rules": {
+     "silence": 1
+    },
+    "waves": 5,
+    "pay": 4,
+    "ease": 1.4
+   },
+   "goals": [
+    {
+     "stat": "waves",
+     "n": 40,
+     "text": "Clear {n} waves",
+     "pay": 4
+    },
+    {
+     "stat": "kills",
+     "n": 800,
+     "text": "Defeat {n} enemies",
+     "pay": 4
+    },
+    {
+     "stat": "levels",
+     "n": 50,
+     "text": "Buy {n} fighter levels",
+     "pay": 3
+    },
+    {
+     "stat": "battles",
+     "n": 2,
+     "text": "Win The First Mile {n} times",
+     "pay": 6
+    }
+   ],
+   "keepsake": {
+    "name": "Old Boot",
+    "text": "The left one. It has seen the whole road.",
+    "mods": {
+     "coin_gain": 0.04
+    }
+   },
+   "colour": "#7a5a3c"
+  }
+ ],
+ "soon": [
+  {
+   "id": "relay",
+   "name": "The Great Relay",
+   "text": "All outposts carry one torch along the same road. Needs the online service, which does not exist yet."
+  },
+  {
+   "id": "mirror",
+   "name": "The Mirror War",
+   "text": "Your formation against the formations of other commanders. Comes with the leaderboard."
+  },
+  {
+   "id": "sunken",
+   "name": "The Sunken Fair",
+   "text": "A market that rises from the water for one evening, with a road of its own."
+  },
+  {
+   "id": "midwinter",
+   "name": "A Winter Without Night",
+   "text": "A long story in chapters, told over several weeks."
+  }
+ ]
+}
