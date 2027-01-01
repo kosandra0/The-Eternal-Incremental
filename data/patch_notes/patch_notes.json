@@ -2,6 +2,19 @@
  "version": 1,
  "entries": [
   {
+   "version": "2.3.1",
+   "date": "2027-01-01",
+   "summary": "Updates from the website arrive reliably.",
+   "sections": [
+    {
+     "title": "Fixed",
+     "items": [
+      "An update could stop near the end with “The download did not arrive”, because the website sent a part in a form that was a little larger than announced."
+     ]
+    }
+   ]
+  },
+  {
    "version": "2.3.0",
    "date": "2027-01-01",
    "summary": "Wind: trees, bushes, grass and flags move with the breeze.",

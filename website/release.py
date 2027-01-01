@@ -1,5 +1,5 @@
 """Adds a program to the website: python release.py <program.exe> <version> [--keep 3]
-Makes the ZIP in archive/ (stays on this computer), cuts it into parts for public/downloads and writes site.json. Only the newest versions stay online."""
+Makes the ZIP in archive/ (stays on this computer), cuts it into parts for public/downloads (named .zip, because GitHub Pages compresses unknown files once more) and writes site.json. Only the newest versions stay online."""
 import sys,json,zipfile,hashlib,shutil
 from pathlib import Path
 H=Path(__file__).resolve().parent; exe=Path(sys.argv[1]); ver=sys.argv[2]; keep=int(sys.argv[4]) if len(sys.argv)>4 else 3; PART=90_000_000
@@ -12,9 +12,9 @@ v=next((x for x in site['versions'] if x['version']==ver),None)
 if v is None: v={'version':ver}; site['versions'].insert(0,v)
 v.update(file=name,size=z.stat().st_size,sha256=sha(z),exe_size=exe.stat().st_size,exe_sha256=sha(exe))
 def cut(v):
-    d=D/v['version']; d.mkdir(exist_ok=True); v['parts']=[]; data=(A/v['file']).read_bytes(); assert hashlib.sha256(data).hexdigest()==v['sha256'],v['file']
+    d=D/v['version']; d.mkdir(exist_ok=True); v['parts']=[]; [x.unlink() for x in d.iterdir()]; data=(A/v['file']).read_bytes(); assert hashlib.sha256(data).hexdigest()==v['sha256'],v['file']
     for i in range(0,len(data),PART):
-        p=d/f'{v["file"]}.{i//PART+1:03d}'; p.write_bytes(data[i:i+PART]); v['parts'].append({'url':p.relative_to(H/'public').as_posix(),'size':p.stat().st_size})
+        p=d/f'{Path(v["file"]).stem}.part{i//PART+1}.zip'; p.write_bytes(data[i:i+PART]); v['parts'].append({'url':p.relative_to(H/'public').as_posix(),'size':p.stat().st_size})
 for i,x in enumerate(site['versions']):
     if i<keep: cut(x)
     elif x.pop('parts',None): shutil.rmtree(D/x['version'])

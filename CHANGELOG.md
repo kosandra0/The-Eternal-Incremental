@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.3.1 (2027-01-01)
+
+### Fixed
+- `Updater` asks for the parts of a version uncompressed: a host that sends them with gzip made incompressible parts a little larger than `size`, and the size limit refused them. New check in the suite `updates` with a small local server that behaves the same way.
+
 ## 2.3.0 (2027-01-01)
 
 ### Added

@@ -9,7 +9,7 @@ when progress slows, begin again stronger. No accounts, no advertising, no purch
 
 The game is downloaded only there. This page holds the source and the news; it has no releases.
 
-Current version: **2.3.0** for 64-bit Windows 10 or later, with a graphics card that knows OpenGL 3.3. An Android version is planned.
+Current version: **2.3.1** for 64-bit Windows 10 or later, with a graphics card that knows OpenGL 3.3. An Android version is planned.
 From version 2.3.0 on, the game tells you about a new version and can update itself.
 
 ## What is in it
@@ -25,6 +25,12 @@ From version 2.3.0 on, the game tells you about a new version and can update its
 ## Versions
 
 <!-- versions -->
+
+### 2.3.1 (2027-01-01)
+
+Updates from the website arrive reliably.
+
+- An update could stop near the end with “The download did not arrive”, because the website sent a part in a form that was a little larger than announced.
 
 ### 2.3.0 (2027-01-01)
 
@@ -48,12 +54,6 @@ The game can update itself, and practice games with a test book let you try ever
 ### 2.1.0 (2027-01-01)
 
 The game is ready for mods.
-
-- Mods: a new page under System. Drop a mod file on the window or choose it, switch it on or off, and set the order.
-- Mods can change names, texts and numbers, add themes, button styles and music, and replace pictures. They hold only data, never a program, and the game checks every value.
-- Without mods everything is exactly as before. A save that was played with changed numbers remembers it, so that a later leaderboard stays fair.
-- The list of mods on the website will show up on the same page once the website is online. Mods are coming.
-- The heading picture of the Expansions page could hardly be seen on light themes.
 
 ### 2.0.0 (2027-01-01)
 

@@ -290,6 +290,7 @@ func _say(text: String, to: int = -1) -> void:
 func _ask(address: String, file: String, limit: int, done: Callable) -> bool:
 	_http = HTTPRequest.new()
 	_http.body_size_limit = limit
+	_http.accept_gzip = file.is_empty()		# a ZIP that is compressed once more can grow beyond its listed size
 	_http.timeout = 0.0 if not file.is_empty() else 20.0
 	_http.use_threads = true
 	if not file.is_empty(): _http.download_file = file

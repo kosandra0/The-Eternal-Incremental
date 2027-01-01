@@ -3833,6 +3833,32 @@ func t_updates() -> bool:
 	up.program = ""
 	ok(not up.can_place().is_empty(), "a copy without a program file cannot replace itself")
 	Content.links.website = site
+	# a host that compresses whatever it sends, as GitHub Pages does
+	var raw := Crypto.new().generate_random_bytes(300000)
+	var srv := TCPServer.new()
+	eq(srv.listen(0, "127.0.0.1"), OK, "a small local server starts")
+	var got := "user://update_piece.test"
+	var end := []
+	ok(up._ask("http://127.0.0.1:%d/p" % srv.get_local_port(), got, raw.size() + 1, func(fine: bool, _b: PackedByteArray) -> void: end.append(fine)), "a part is asked for")
+	var peer: StreamPeerTCP = null
+	var head := ""
+	var till := Time.get_ticks_msec() + 8000
+	while end.is_empty() and Time.get_ticks_msec() < till:
+		if peer == null and srv.is_connection_available(): peer = srv.take_connection()
+		if peer != null:
+			peer.poll()
+			if not head.ends_with("\r\n\r\n") and peer.get_available_bytes() > 0:
+				head += peer.get_utf8_string(peer.get_available_bytes())
+				if head.ends_with("\r\n\r\n"):
+					var squeeze := head.to_lower().contains("gzip")
+					var body := raw.compress(FileAccess.COMPRESSION_GZIP) if squeeze else raw
+					peer.put_data(("HTTP/1.1 200 OK\r\nContent-Length: %d\r\n%sConnection: close\r\n\r\n" % [body.size(), "Content-Encoding: gzip\r\n" if squeeze else ""]).to_ascii_buffer())
+					peer.put_data(body)
+		await get_tree().process_frame
+	eq(end, [true], "a part arrives from a host that compresses")
+	eq(FileAccess.get_file_as_bytes(got) == raw, true, "and it is the same, byte by byte")
+	DirAccess.remove_absolute(got)
+	srv.stop()
 	up.free()
 	return true
 
