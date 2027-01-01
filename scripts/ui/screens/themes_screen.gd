@@ -98,9 +98,7 @@ func _themes() -> void:
 	body.add_child(h)
 	h.add_child(UI.para("Theme light on the battlefield", 20))
 	var on: bool = Settings.get_value("general.theme_light")
-	h.add_child(UI.button("On" if on else "Off", func() -> void:
-		Settings.set_value("general.theme_light", not on)
-		rebuild(), "On" if on else ""))
+	h.add_child(UI.toggle(on, func(x: bool) -> void: Settings.set_value("general.theme_light", x)))
 
 
 func _card(t: Dictionary) -> void:

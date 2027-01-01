@@ -44,6 +44,12 @@ func _gear() -> void:
 		fh.add_child(UI.gap())
 		fh.add_child(UI.button("Done", func() -> void: Events.open_screen.emit("fighters", fighter), "Green"))
 		bar.add_child(fh)
+	if fighter.is_empty() and not Game.state.items.is_empty():
+		bar.add_child(UI.button("Equip the best free gear on everyone in the squad", func() -> void:
+			var n := 0
+			for id: String in Game.fighters.deployed(): n += Game.items.quick_equip(id)
+			Events.toast.emit("%d pieces changed" % n if n > 0 else "Everyone already wears the best free gear", "info")
+			rebuild(), "Green", "nav_formation"))
 	var f := HFlowContainer.new()
 	bar.add_child(f)
 	f.add_child(UI.button("All", func() -> void:

@@ -27,6 +27,12 @@ class UnitView:
 	var flash := 0.0
 	var yaw := 0.0
 	var down := 0.0
+	var act := ""			# what the body does besides an ordinary blow: jump, throw, cast, shake
+	var act_t := 0.0
+	var act_dur := 1.0
+	var act_h := 1.0
+	var wobble := 0.0		# a practice figure swings after a hit
+	var glow := 0.0			# seconds until the next sign of a fighter under Rally
 
 
 class Shot:
@@ -69,6 +75,9 @@ class Txt:
 var cam: CameraRig
 var texts: Array[Txt] = []
 var show_slots := false
+var critters: Critters
+var resting := false			# nobody looks: nothing is moved or drawn, the battle itself goes on
+var show_yard := false				# the Buildings page is open: every plot is marked, and neighbours with a bond shine
 var show_lane := false			# arrows along the selected lane while a lane page is open
 var _lane_t := 0.0					# seconds the arrows stay after a quick lane change
 var selected_plot := Vector2i(-1, -1)
@@ -83,7 +92,10 @@ var _town: Node3D				# headquarters buildings and restored landmarks
 var _town_key := ""
 var _spots: Array[Vector2] = []
 var _foliage := 1
+var _animals := true
 const LIFE_WAVES := [0, 25, 150]
+const PALACE_WAVES := [0, 40, 120]		# the palace behind the gate grows with the best wave
+const GATE := Vector3(-18.0, 0, 0)
 var _sun: DirectionalLight3D
 var _world: WorldEnvironment
 var _layers: Array[Node3D] = []
@@ -115,6 +127,14 @@ var _text_show := "all"
 var _anim := 1.0
 var _mat: ShaderMaterial
 var _flash_ok := true
+var fx: BattleFx
+var _gates: Array[Node3D] = []		# the gate whole, hurt, broken and fallen
+var _gate_state := 0
+var _gate_shake := 0.0
+var _gate_fall := 0.0
+var _rally_t := 0.0
+var _rally_tick := 0.0
+var _later: Array = []				# [seconds left, what happens then], follows the speed of the battle
 
 
 func _ready() -> void:
@@ -162,6 +182,10 @@ func _ready() -> void:
 	_beam_batch = Batch.make(bf.mesh(false), um, 160)
 	add_child(_beam_batch)
 	_make_shots(um)
+	fx = BattleFx.new()
+	add_child(fx)
+	fx.marks = _mark_ground
+	fx.shake = func(amount: float) -> void: cam.shake(amount)
 	Events.battlefield_rebuild.connect(rebuild)
 	Events.lane_selected.connect(focus_lane)
 	Events.headquarters_changed.connect(func(_i: String) -> void: _build_town())
@@ -238,6 +262,7 @@ func apply_settings() -> void:
 	for i in _layers.size():
 		_layers[i].visible = i <= foliage
 	_foliage = foliage
+	_animals = g.call("graphics.animals") and not low
 	_build_town()
 	_anim = {"low": 0.75, "medium": 1.0, "high": 1.15}[g.call("graphics.animation_detail")]
 	_mat.set_shader_parameter("motion", 0.35 if reduced else _anim)
@@ -245,6 +270,8 @@ func apply_settings() -> void:
 	if _ground_mat != null: _ground_mat.set_shader_parameter("wind", 0.0 if reduced else 1.0)
 	_puff_scale = 0.0 if low else {"off": 0.0, "low": 0.5, "medium": 1.0, "high": 1.6}[g.call("graphics.particle_quality")]
 	_fx_cap = int(g.call("performance.effect_cap"))
+	fx.share = _puff_scale * (0.5 if reduced else 1.0)
+	fx.cap = clampf(_fx_cap / 120.0, 0.25, 1.0)
 	_text_mode = g.call("graphics.damage_text_density")
 	_text_show = g.call("game.damage_display")
 	if _weather != null:
@@ -266,6 +293,10 @@ func rebuild() -> void:
 	_dying.clear()
 	_views.clear()
 	texts.clear()
+	_later.clear()
+	_rally_t = 0.0
+	_gate_fall = 0.0
+	if fx != null: fx.clear()
 	var realm := 0
 	if Game.sim != null and Game.sim.wave != null:
 		realm = Game.sim.wave.realm
@@ -418,15 +449,22 @@ func _load_realm(index: int) -> void:
 	_life.clear()
 	for i in 3:
 		_life.append(_scenery("%s_life%d" % [model, i], true))
-	_spots = (ForgeEnv.new(index) if Content.realms.has(r) else ForgeEnv.new(index % Route.data().layouts.size(), r)).landmarks()
+	var land := ForgeEnv.new(index) if Content.realms.has(r) else ForgeEnv.new(index % Route.data().layouts.size(), r)
+	_spots = land.landmarks()
+	critters = Critters.new(land, ModelLib.mesh(model + "_props0").get_meta("solid", PackedVector3Array()), 12)
 	_town = Node3D.new()
 	_env.add_child(_town)
 	_town_key = ""
 	_build_town()
-	var gate := _still(ModelLib.mesh("gate"))
-	gate.position = Vector3(-18.0, 0, 0)
-	gate.rotation_degrees.y = 90
-	_env.add_child(gate)
+	_gates.clear()
+	for id: String in ["gate", "gate_d1", "gate_d2", "gate_d3"]:
+		var gate := _still(ModelLib.mesh(id))
+		gate.position = GATE
+		gate.rotation_degrees.y = 90
+		gate.visible = id == "gate"
+		_env.add_child(gate)
+		_gates.append(gate)
+	_gate_state = 0
 	var e := _world.environment
 	e.background_mode = Environment.BG_COLOR
 	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
@@ -455,7 +493,8 @@ func _build_town() -> void:
 	var s := Game.state
 	var best := s.best_wave_ever
 	for i in _life.size(): _life[i].visible = (i == 0 or _foliage > 0) and best >= int(LIFE_WAVES[i])
-	var key := "%d %s %s" % [_realm, s.hq.keys(), s.world.keys()]
+	var grown := PALACE_WAVES.filter(func(w: int) -> bool: return best >= w).size() - 1
+	var key := "%d %d %s %s" % [_realm, grown, s.hq.keys(), s.world.keys()]
 	if key == _town_key: return
 	_town_key = key
 	for c in _town.get_children(): c.queue_free()
@@ -465,9 +504,11 @@ func _build_town() -> void:
 		m.rotation_degrees.y = yaw
 		m.scale = Vector3.ONE * size
 		_town.add_child(m)
+	put.call("palace" if grown == 0 else "palace_t%d" % grown, Vector2(-26.2, 0), 90.0, 1.0)
 	var n := 0
-	for id: String in Content.hq_order:
-		if int(s.hq.get(id, 0)) > 0: put.call("hq_" + id, Vector2(-22.4 - 3.6 * (n % 2), -13.5 + 2.45 * n), 68.0 + 7.0 * (n % 4), 1.15)
+	for id: String in Content.hq_order:		# the houses of the outpost stand in two rows on both sides of the palace
+		var row := n / 2
+		if int(s.hq.get(id, 0)) > 0: put.call("hq_" + id, Vector2(-21.8 - 3.7 * (row % 2), (7.6 + 2.1 * row) * (-1.0 if n % 2 == 0 else 1.0)), 68.0 + 7.0 * (n % 4), 1.15)
 		n += 1
 	n = 0
 	for id: String in Content.restoration_order:
@@ -513,6 +554,9 @@ func _process(delta: float) -> void:
 	var sim := Game.sim
 	if sim == null:
 		return
+	if resting:
+		sim.events.clear()
+		return
 	var sp := float(Game.effective_speed()) if not Game.paused else 0.0
 	var dt := delta * sp
 	clock += delta * (minf(sp, 1.0) + maxf(0.0, sp - 1.0) * 0.35)
@@ -528,13 +572,25 @@ func _process(delta: float) -> void:
 	_lane_t = maxf(0.0, _lane_t - delta)
 	_turn_sky(delta)
 	_events(sim)
+	for i in range(_later.size() - 1, -1, -1):
+		_later[i][0] -= dt
+		if _later[i][0] <= 0.0:
+			var what: Callable = _later[i][1]
+			_later.remove_at(i)
+			what.call()
 	var a := Game.interpolation()
 	_draw_enemies(sim, a, dt)
 	_draw_fighters(sim, dt)
 	_draw_structures(sim)
 	_draw_guest()
+	if critters != null and _animals:
+		critters.update(0.0 if Settings.reduced_motion() else delta * minf(sp, 1.0), sim.enemies)
+		critters.draw(_batch, _shade)
 	_draw_shots(dt)
+	_draw_gate(sim, dt, delta)
 	_draw_fx(dt, delta)
+	# effects follow the battle, but never run so fast that nobody can see them
+	fx.draw(dt, minf(dt, delta * 1.6))
 	for b: Batch in _batches.values():
 		b.finish()
 	_bars.finish()
@@ -571,7 +627,11 @@ func _draw_enemies(sim: CombatSim, a: float, dt: float) -> void:
 		v.phase += dt * e.speed * 4.2 / maxf(0.6, e.scale)
 		if v.atk > 0.0:
 			v.atk = v.atk + dt * 2.6 if v.atk + dt * 2.6 < 1.0 else 0.0
+		elif (e.at_gate or e.blocker != null) and e.cd < 0.13 and e.cd > 0.0 and e.tell <= 0.0 and not e.dummy: v.atk = 0.01		# draws back before the blow
 		v.flash = maxf(0.0, v.flash - dt * 6.0)
+		if e.dummy:
+			_draw_dummy(e, v, p, dt)
+			continue
 		var k := Color.WHITE
 		var y := 0.0
 		if e.st_t[St.FREEZE] > 0.0: k = Color(0.6, 0.85, 1.25)
@@ -585,17 +645,41 @@ func _draw_enemies(sim: CombatSim, a: float, dt: float) -> void:
 				"reflect": k = Color(1.2, 1.1, 0.8)
 		if e.brain != null and not e.brain.plates_open:
 			k = k * Color(0.72, 0.74, 0.8)
-		var tell_lift := 0.0
-		if e.tell > 0.0:
-			tell_lift = 0.06 * absf(sin(clock * 16.0))
-		var pos := v3(p, y + tell_lift)
-		_batch(e.id).put(_xf(pos, v.yaw, e.scale), k, Color(v.phase, v.move, v.atk, v.flash))
+		var pos := v3(p, y)
+		var lean := 0.0
+		var big := Vector3.ONE * e.scale
+		var hit := v.atk
+		# the whole body goes back and then into the blow
+		if v.atk > 0.0:
+			var go := -0.16 * v.atk / 0.3 if v.atk < 0.3 else 0.55 * (1.0 - smoothstep(0.35, 1.0, v.atk))
+			pos += Vector3(sin(v.yaw), 0, cos(v.yaw)) * go * minf(1.5, e.scale) * _anim
+			lean = go * 0.55
+		if not v.act.is_empty():
+			v.act_t += dt / v.act_dur
+			var t := v.act_t
+			if t >= 1.0: v.act = ""
+			match v.act:
+				"jump":			# crouches, leaps and comes down when the ring is full
+					var up := sin(PI * clampf((t - 0.38) / 0.62, 0.0, 1.0))
+					pos.y += up * v.act_h
+					var low := smoothstep(0.0, 0.3, t) * (1.0 - smoothstep(0.34, 0.44, t))
+					big *= Vector3(1.0 + 0.13 * low, 1.0 - 0.17 * low, 1.0 + 0.13 * low)
+					hit = 0.01 + 0.28 * t if t < 0.9 else 0.3
+				"throw":
+					hit = 0.01 + 0.29 * minf(1.0, t / 0.36) if t < 0.36 else 0.3 + 0.69 * (t - 0.36) / 0.64
+					lean = -0.22 * minf(1.0, t / 0.33) if t < 0.36 else 0.3 * (1.0 - smoothstep(0.4, 1.0, t))
+				"cast":
+					pos.y += 0.22 * sin(PI * t) * e.scale * _anim
+					hit = 0.3 * sin(PI * t)
+					big *= 1.0 + 0.05 * sin(t * 26.0) * (1.0 - t)
+				"shake":
+					pos += Vector3(sin(clock * 47.0), 0, cos(clock * 39.0)) * 0.05 * e.scale * _anim
+					hit = 0.01 + 0.28 * t
+		_batch(e.id).put(Transform3D((Basis(Vector3.UP, v.yaw) * Basis(Vector3.RIGHT, lean)).scaled_local(big), pos), k, Color(v.phase, v.move, hit, v.flash))
 		_shade(pos, 0.5 * e.scale)
 		if e == sim.marked or e.st_t[St.MARK] > 0.0:
 			var c := Color(_pal[1]) if e == sim.marked else Color("#e8c05a", 0.6)
 			_decals.put(Transform3D(Basis.from_scale(Vector3.ONE * (0.75 * e.scale)), v3(p, 0.06)), c, Color(0, 3, 0, 0))
-		if e.dummy:
-			continue
 		var show_bar := hp_mode == "always" or (hp_mode == "damaged" and (e.frac < 0.999 or e.shield.signum() > 0)) or (hp_mode == "elite" and (e.elite or e.boss))
 		if show_bar and y > -0.5:
 			var h := (1.75 if e.air else 1.45) * e.scale + 0.35
@@ -625,7 +709,7 @@ func _draw_fighters(sim: CombatSim, dt: float) -> void:
 		var v := _view(f, want)
 		v.yaw = lerp_angle(v.yaw, want, minf(1.0, dt * 9.0))
 		if v.atk > 0.0:
-			var r := 2.4 / clampf(f.st.interval, 0.3, 1.1)
+			var r := 2.4 / clampf(f.st.interval, 0.3, 1.1) * (1.0 + f.haste_a if f.haste_t > 0.0 else 1.0)
 			v.atk = v.atk + dt * r if v.atk + dt * r < 1.0 else 0.0
 		v.flash = maxf(0.0, v.flash - dt * 6.0)
 		v.down = move_toward(v.down, 0.0 if f.alive else 1.0, dt * 3.0)
@@ -635,8 +719,14 @@ func _draw_fighters(sim: CombatSim, dt: float) -> void:
 		elif f.root_t > 0.0: k = Color(0.85, 1.0, 0.75)
 		elif f.haste_t > 0.0 or f.dmgbuff_t > 0.0: k = Color(1.08, 1.04, 0.92)
 		var s := 1.12 + 0.05 * mini(3, f.st.evo)
-		var b := Basis(Vector3.UP, v.yaw) * Basis(Vector3.RIGHT, -v.down * 1.35)
-		var pos := v3(f.pos, 0.05 + 0.18 * v.down)
+		var go := 0.0
+		if v.atk > 0.0 and f.alive: go = -0.3 * v.atk if v.atk < 0.3 else (0.42 if not f.ranged else -0.1) * (1.0 - smoothstep(0.35, 1.0, v.atk))
+		var b := Basis(Vector3.UP, v.yaw) * Basis(Vector3.RIGHT, -v.down * 1.35 + go * 0.5)
+		var pos := v3(f.pos, 0.05 + 0.18 * v.down) + Vector3(sin(v.yaw), 0, cos(v.yaw)) * go * _anim
+		if _rally_t > 0.0 and f.alive:		# the glow of Rally under and around everybody it reaches
+			k = k * Color(1.16, 1.08, 0.82)
+			var beat := 0.5 + 0.5 * sin(clock * 9.0)
+			_decals.put(Transform3D(Basis.from_scale(Vector3.ONE * (0.95 + 0.1 * beat)), v3(f.pos, 0.08)), Color("#ffc23d", minf(1.0, _rally_t)), Color(fposmod(clock * 0.35, 1.0), 7, 0, 0))
 		var key := "%s_%d" % [f.id, mini(3, f.st.evo)]
 		if _batches.has(key) or ModelLib.ready(key, _low): _batch(key).put(Transform3D(b.scaled(Vector3.ONE * s), pos), k, Color(0, 0, v.atk, v.flash))
 		_shade(pos, 0.55)
@@ -727,6 +817,18 @@ func _draw_structures(sim: CombatSim) -> void:
 					_batch("plot", false).put(_xf(v3(p), 0, 1.0), Color.WHITE, Color(0, 0, 0, 0))
 				if selected_plot == Vector2i(lane, i):
 					_decals.put(Transform3D(Basis.from_scale(Vector3.ONE * 1.35), v3(p, 0.09)), Color(_pal[1]), Color(0, 3, 0, 0))
+		if show_yard:
+			for lane in sim.routes.size():
+				for i in open:
+					if selected_plot != Vector2i(lane, i): _decals.put(Transform3D(Basis.from_scale(Vector3.ONE * 1.2), v3(sim.routes[lane].plots[i], 0.06)), Color(Color("#fff3dc"), 0.5), Color(0, 3, 0, 0))
+			for x: Array in Game.build.bonds():
+				if x[1] >= sim.routes.size(): continue
+				var p := sim.routes[x[1]].plots[x[2]]
+				var q := sim.routes[x[1]].plots[x[3]]
+				for k in 7:		# a row of golden sparks from one to the other
+					var t := fposmod(k / 7.0 + (0.0 if Settings.reduced_motion() else clock * 0.1), 1.0)
+					_decals.put(Transform3D(Basis.from_scale(Vector3.ONE * 0.26), v3(p.lerp(q, t), 0.1)), Color("#ffd24a"), Color(0, 3, 0, 0))
+				for e in [p, q]: _decals.put(Transform3D(Basis.from_scale(Vector3.ONE * 1.42), v3(e, 0.08)), Color("#ffd24a"), Color(0, 3, 0, 0))
 	# lanes that are not open yet are blocked by a barricade
 	if sim.routes.size() < 3 and Game.mode == "main":
 		var all := _closed_routes()
@@ -790,13 +892,20 @@ func _events(sim: CombatSim) -> void:
 				_shot(ev[4], v3(src.pos, 0.9), v3(ev[2], 0.7), ev[3], null)
 			Ev.MELEE:
 				_view(ev[1], 0.0).atk = 0.01
+				if ev.size() < 4 and _fx_room():
+					var to: Vector2 = (ev[1].pos as Vector2).lerp(ev[2].pos, 0.65)
+					fx.swing(v3(to, 0.95), ev[1].st.def.element if ev[1] is SimUnits.Fighter else "Physical", 0.95)
 				Audio.play("hit_soft", 0.5)
 			Ev.HIT:
 				var e: SimUnits.Enemy = ev[1]
 				var v := _view(e, 0.0)
-				if not ev[4] and _flash_ok: v.flash = 1.0 if ev[3] else 0.55
+				if not ev[4] and _flash_ok: v.flash = maxf(v.flash, (1.0 if ev[3] else 0.55) * (0.4 if e.boss else 1.0))
 				_text_hit(e, ev[2], ev[3], ev[4])
-				if ev[3] and not ev[4]: _burst(v3(e.pos, 0.9 * e.scale), Color("#ffe6a0"), 3, 2.4, 0.13)
+				if e.dummy and not ev[4]: v.wobble = 1.0
+				if not ev[4] and _fx_room() and (ev[3] or v.glow <= clock):		# one sign for each enemy in a tenth of a second is enough
+					v.glow = clock + 0.1
+					var src: SimUnits.Fighter = ev[6]
+					fx.hit(src.st.def.element if src != null else "Physical", v3(e.pos, 0.8 * e.scale + (0.6 if e.air else 0.0)), clampf(0.6 + 0.3 * e.scale, 0.7, 1.5), ev[3])
 			Ev.DEATH:
 				var e: SimUnits.Enemy = ev[1]
 				_dying.append([e, _view(e, 0.0), 0.0])
@@ -824,17 +933,26 @@ func _events(sim: CombatSim) -> void:
 				_burst(v3(f.pos, 1.7), Color(EL.get(f.st.def.element, "#ffffff")), 3, 1.6, 0.13)
 				Audio.ability(f.st.def.element)
 			Ev.HEAL:
-				_burst(v3(ev[1].pos, 1.4), Color("#a8e08a"), 2, 1.0, 0.13)
+				if _fx_room(): fx.mend(v3(ev[1].pos, 0.7), 4, 0.5, 1.2, 0.3)
+			Ev.STRIKE: _strike(ev[1], ev[2])
+			Ev.CAST: _cast(ev[1], ev[2])
+			Ev.SKILL: _skill(sim, ev)
 			Ev.SHIELD:
 				_ring(ev[1].pos, 1.1, Color("#9fd0e0"), 0.4)
 			Ev.GATE_HIT:
-				_burst(Vector3(-16.6, 1.0, randf_range(-1.0, 1.0)), Color("#c9a070"), 3, 2.2, 0.15)
+				var at := Vector3(-16.7, randf_range(0.7, 1.9), randf_range(-1.6, 1.6))
+				_burst(at, Color("#c9a070"), 3, 2.2, 0.15)
+				if _fx_room() and _gate_shake < 0.55:
+					fx.pieces("plank" if randf() < 0.5 else "stone", at, 2, 2.3, 0.3)
+					fx.sign_at(BattleFx.G.SMOKE, at, "#cdb793", 0.8, 0.5, Vector3(0.8, 0.5, 0), 0.0, 0.0, 0.6)
+				_gate_shake = 1.0
 				cam.shake(0.12)
 				Audio.play("gate_hit")
 			Ev.AOE:
 				var k := Color(EL.get(ev[3], "#ffffff"))
 				_ring(ev[1], ev[2], k, 0.55)
 				_burst(v3(ev[1], 0.4), k, clampi(int(ev[2] * 2.0), 3, 14), 2.6 + ev[2] * 0.4, 0.17)
+				if _fx_room(): _area(ev[1], ev[2], ev[3])
 				if ev[3] in ["slam", "star", "phase"]:
 					cam.shake(0.35)
 					Audio.play("impact")
@@ -853,6 +971,7 @@ func _events(sim: CombatSim) -> void:
 				x.kind = 1
 				_fx.append(x)
 				if ev[4] != null and ev[4].boss: Audio.play("tell")
+				if ev[4] != null: _tell(ev[4], ev[1], ev[2], maxf(0.2, ev[3]), ev[5])
 			Ev.ZONE:
 				var z: SimUnits.Zone = ev[1]
 				var x := Fx.new()
@@ -881,6 +1000,238 @@ func _events(sim: CombatSim) -> void:
 				_text(v3(ev[1], 1.8), ev[2], Color("#fff3dc"))
 			Ev.STATUS:
 				if ev[2] == "exposed": _text(v3(ev[1].pos, 2.2 * ev[1].scale), "Exposed!", Color("#ffe08a"))
+
+
+## Whether there is room for more effects in this picture.
+func _fx_room() -> bool:
+	return _puff_scale > 0.0 and fx._signs.size() < BattleFx.SIGNS * 0.8 * fx.cap
+
+
+func _mark_ground(p: Vector3, size: float, k: Color, life: float, kind: int) -> void:
+	if life <= 0.0:
+		_decals.put(Transform3D(Basis.from_scale(Vector3(size, 1, size)), Vector3(p.x, 0.05, p.z)), k, Color(0, kind, 0, 0))
+		return
+	if _fx.size() >= _fx_cap: return
+	var x := Fx.new()
+	x.pos = Vector3(p.x, 0.055 + 0.002 * (_fx.size() % 8), p.z)
+	x.size = size
+	x.k = k
+	x.life = life
+	x.kind = kind
+	_fx.append(x)
+
+
+func _act(v: UnitView, what: String, secs: float, high: float = 1.0) -> void:
+	v.act = what
+	v.act_t = 0.0
+	v.act_dur = maxf(0.15, secs)
+	v.act_h = high
+
+
+## Enemies of these elements throw a small bolt; the others strike with what they have in their hands.
+const THROWS := ["Fire", "Arcane", "Light", "Lightning", "Ice"]
+
+## An ordinary blow of an enemy against a fighter (or the gate when `f` is null).
+func _strike(e: SimUnits.Enemy, f: SimUnits.Fighter) -> void:
+	var v := _view(e, 0.0)
+	v.atk = maxf(v.atk, 0.3)
+	if not _fx_room(): return
+	var el: String = e.def.get("element", "Physical")
+	var b := v3(f.pos, 1.0) if f != null else Vector3(-16.8, 1.2, clampf(e.pos.y, -1.7, 1.7))
+	var a := v3(e.pos, (1.2 if e.air else 0.75) * e.scale)
+	var z := clampf(0.55 + 0.35 * e.scale, 0.6, 1.9)
+	if el in THROWS or e.air or a.distance_to(b) > 2.6 + e.scale:
+		fx.throw(el, a, b, 0.0, 0.2 + 0.02 * a.distance_to(b), 0.34 * z, 0.45, false)
+		_later.append([0.2, func() -> void: if _fx_room(): fx.blow(el, b, z)])
+	else: fx.blow(el, a.lerp(b, 0.72), z)
+
+
+## A special power of an ordinary enemy that works at once.
+func _cast(e: SimUnits.Enemy, what: String) -> void:
+	var v := _view(e, 0.0)
+	_act(v, "jump" if what in ["leap_weakest", "march"] else "cast", 0.55, 1.1)
+	if not _fx_room(): return
+	var at := v3(e.pos, 0.9 * e.scale)
+	var look: Array = {"heal_pulse": [BattleFx.G.PLUS, "#9be87a"], "summon": [BattleFx.G.RUNE, "#c49ae0"], "raise": [BattleFx.G.WISP, "#9ab860"], "march": [BattleFx.G.UP, "#ffd45a"], "blot": [BattleFx.G.DROP, "#8a62d8"],
+		"disrupt": [BattleFx.G.WISP, "#b58ac0"], "chill_pulse": [BattleFx.G.SNOW, "#bfeaff"], "chain_strike": [BattleFx.G.BOLT, "#ffe65a"], "leap_weakest": [BattleFx.G.CLAW, "#a87cf0"]}.get(what, [BattleFx.G.WAVE, "#fff0c8"])
+	fx.sign_at(BattleFx.G.RUNE, v3(e.pos, 0.5), look[1], 1.1 * e.scale, 0.6, Vector3(0, 0.6, 0), 0.0, 2.0)
+	for i in fx.some(5): fx.sign_at(look[0], at + Vector3(randf_range(-0.7, 0.7), randf_range(-0.2, 0.5), 0) * e.scale, look[1], 0.42 * e.scale, randf_range(0.5, 0.9), Vector3(randf_range(-0.6, 0.6), randf_range(0.8, 1.8), 0))
+
+
+## Something that is announced by a ring on the ground. The body prepares it, and what it throws lands when the ring is full.
+func _tell(e: SimUnits.Enemy, at: Vector2, r: float, secs: float, label: String) -> void:
+	var v := _view(e, 0.0)
+	var el: String = e.def.get("element", "Physical")
+	var hand := v3(e.pos, 1.25 * e.scale)
+	var to := v3(at, 0.1)
+	var far := at.distance_to(e.pos) > 0.5 + 0.6 * e.scale
+	match label:
+		"Slam":
+			if far and at.distance_to(e.pos) > 2.4 + e.scale:
+				_act(v, "throw", secs)
+				fx.throw(el, hand, to, secs * 0.36, secs * 0.64, clampf(0.55 * r, 1.0, 2.2), 3.4)
+			else:
+				_act(v, "jump", secs, 1.5 + 0.35 * e.scale)
+				_later.append([secs, func() -> void: if e.alive: _crash(v3(e.pos), maxf(r, 1.6), el)])
+		"Hot stone", "Ember":
+			_act(v, "throw", secs)
+			fx.throw("Fire" if label == "Ember" else el, hand, to, secs * 0.36, secs * 0.64, clampf(0.45 * r, 0.6, 1.5), 3.0)
+		"Charge", "Devour":
+			_act(v, "shake", secs)
+			_later.append([secs, func() -> void:
+				v.atk = 0.3
+				if e.alive and _fx_room(): fx.blow(el, to + Vector3(0, 0.9, 0), 1.5 * clampf(e.scale * 0.6, 0.8, 2.0))])
+		"Flame pulse", "Frost pulse", "Heavy ink", "Oath", "Feast", "Lightning rods":
+			_act(v, "jump", secs, 0.9 + 0.2 * e.scale)
+			var own: String = {"Flame pulse": "Fire", "Frost pulse": "Ice", "Heavy ink": "Shadow", "Oath": "Shadow", "Feast": "Nature", "Lightning rods": "Lightning"}[label]
+			for i in fx.some(10):		# power gathers around the body
+				var a := TAU * i / 10.0
+				var out := Vector3(cos(a), 0.1, sin(a)) * (1.5 + 0.7 * e.scale)
+				fx.sign_at(BattleFx.MISSILES[own][1], v3(e.pos, 0.9 * e.scale) + out, BattleFx.MISSILES[own][2], 0.55, secs * 0.8, -out * 0.9, 0.0, 1.5, 0.0, secs * 0.05 * (i % 4))
+			_later.append([secs, func() -> void: if e.alive: _wave(v3(e.pos), minf(r, 9.0) if r > 3.1 else 6.0, own)])
+		"Roots":
+			_act(v, "throw", secs)
+			_later.append([secs, func() -> void: if e.alive: _spikes(to, r)])
+		"Summons", "Shield", "Portal", "Crosses over", "Starleap":
+			_act(v, "cast" if label != "Starleap" else "jump", secs, 2.4)
+			for i in 3: fx.sign_at(BattleFx.G.RUNE, v3(e.pos, 0.4 + 0.7 * i), {"Shield": "#9fd0e0", "Starleap": "#ffe38a"}.get(label, "#c49ae0"), (1.5 - 0.25 * i) * clampf(e.scale * 0.6, 0.8, 2.0), secs, Vector3(0, 0.3, 0), 0.0, 1.5 - 1.5 * i, 0.0, 0.12 * i)
+			if far: fx.sign_at(BattleFx.G.RUNE, to + Vector3(0, 0.8, 0), "#c49ae0", 1.5, secs, Vector3.ZERO, 0.0, -2.0)
+		_: _act(v, "shake", secs)
+
+
+## A heavy body comes down.
+func _crash(p: Vector3, r: float, el: String) -> void:
+	if not _fx_room(): return
+	_mark_ground(p, r * 1.05, Color("#33241a", 0.85), 3.0, 6)
+	fx.sign_at(BattleFx.G.IMPACT, p + Vector3(0, 0.4, 0), BattleFx.MISSILES.get(el, BattleFx.MISSILES.Earth)[2], r, 0.35)
+	for i in fx.some(12):
+		var d := Vector3(cos(TAU * i / 12.0), 0, sin(TAU * i / 12.0))
+		fx.sign_at(BattleFx.G.SMOKE, p + d * 0.8 + Vector3(0, 0.25, 0), "#cdb793", 1.0, 0.8, d * r * 1.3 + Vector3(0, 0.4, 0), 0.0, 0.3, 0.8)
+	fx.pieces("rock", p, 9, 4.2, 0.45)
+
+
+## A wave of one element that runs over the ground from the body.
+func _wave(p: Vector3, r: float, el: String) -> void:
+	if not _fx_room(): return
+	var look: Array = BattleFx.MISSILES[el]
+	_mark_ground(p, r, Color(str(look[2])), 0.7, 0)
+	_mark_ground(p, r * 0.8, Color(str(look[2])).darkened(0.55) if el != "Ice" else Color("#dff6ff"), 2.4, 8)
+	for i in fx.some(22):
+		var a := TAU * i / 22.0
+		var d := Vector3(cos(a), 0, sin(a))
+		fx.sign_at(look[1], p + d * 0.8 + Vector3(0, 0.5, 0), look[2], randf_range(0.7, 1.15), randf_range(0.6, 0.9), d * r * randf_range(1.5, 2.1) + Vector3(0, 0.3, 0), 0.0, 1.0)
+	if el == "Lightning":
+		for i in fx.some(7):
+			var q := p + Vector3(randf_range(-1, 1), 0, randf_range(-1, 1)) * r * 0.8
+			fx.sign_at(BattleFx.G.BOLT, q + Vector3(0, 2.2, 0), "#ffe65a", 2.4, 0.35, Vector3.ZERO, 0.0, 0.0, 0.0, 0.05 * i)
+			fx.sign_at(BattleFx.G.IMPACT, q + Vector3(0, 0.2, 0), "#fff6b0", 0.9, 0.3, Vector3.ZERO, 0.0, 0.0, 0.0, 0.05 * i)
+
+
+## Roots break out of the ground.
+func _spikes(p: Vector3, r: float) -> void:
+	if not _fx_room(): return
+	_mark_ground(p, r, Color("#33241a", 0.85), 2.6, 6)
+	for i in fx.some(12):
+		var q := p + Vector3(randf_range(-1, 1), 0.3, randf_range(-1, 1)) * r * 0.7
+		fx.sign_at(BattleFx.G.LEAF, q, ["#6f9a3e", "#8ed05a", "#7a5a38"][i % 3], randf_range(0.8, 1.3), 0.9, Vector3(0, 1.6, 0), randf_range(-0.4, 0.4), 0.0, 0.0, randf() * 0.15)
+	fx.pieces("rock", p, 7, 3.4, 0.35)
+	fx.pieces("leaf", p, 8, 3.0, 0.7)
+
+
+## Effects that strike a whole circle, by what they are made of.
+func _area(at: Vector2, r: float, what: String) -> void:
+	var p := v3(at, 0.5)
+	match what:
+		"heal": fx.mend(v3(at, 0.3), clampi(int(r * 3.0), 5, 12), r * 0.6, 1.2, 0.34)
+		"chill", "freeze", "Ice":
+			_mark_ground(v3(at), r, Color("#dff6ff", 0.8), 1.8, 8)
+			for i in fx.some(8): fx.sign_at(BattleFx.G.SNOW, p + Vector3(randf_range(-1, 1), randf_range(0, 0.8), randf_range(-1, 1)) * r * 0.7, "#bfeaff", 0.6, randf_range(0.6, 1.1), Vector3(0, 0.6, 0), randf_range(-1, 1), 1.5)
+		"ember", "burn", "Fire":
+			_mark_ground(v3(at), r * 0.9, Color("#3a241a", 0.8), 2.4, 8)
+			for i in fx.some(8): fx.sign_at(BattleFx.G.FLAME, p + Vector3(randf_range(-1, 1), 0, randf_range(-1, 1)) * r * 0.65, ["#ff8a2e", "#ffb44a"][i % 2], randf_range(0.6, 1.0), randf_range(0.5, 0.9), Vector3(0, 1.2, 0))
+		"slam", "stone", "Earth":
+			_mark_ground(v3(at), r, Color("#33241a", 0.8), 2.2, 6)
+			fx.sign_at(BattleFx.G.IMPACT, p, "#e8c48a", r * 0.7, 0.3)
+			fx.pieces("rock", p, 5, 3.0, 0.35)
+			for i in fx.some(5): fx.sign_at(BattleFx.G.SMOKE, p, "#cdb793", 0.8, 0.7, Vector3(cos(TAU * i / 5.0), 0.2, sin(TAU * i / 5.0)) * r * 1.2, 0.0, 0.0, 0.7)
+		"shadow", "weaken", "Shadow", "disrupt": for i in fx.some(6): fx.sign_at(BattleFx.G.WISP, p + Vector3(randf_range(-1, 1), 0.3, randf_range(-1, 1)) * r * 0.5, "#8a62d8", 0.9, 0.7, Vector3(0, 0.8, 0), 0.0, 2.0)
+		"arcane", "Arcane", "phase", "summon": fx.sign_at(BattleFx.G.RUNE, p + Vector3(0, 0.3, 0), "#c08cff" if what != "phase" else "#fff0c0", r * 0.8, 0.6, Vector3(0, 0.5, 0), 0.0, 2.5)
+		"shock", "Lightning": for i in fx.some(4): fx.sign_at(BattleFx.G.BOLT, p + Vector3(randf_range(-1, 1), 1.2, randf_range(-1, 1)) * r * 0.5, "#ffe65a", 1.5, 0.3, Vector3.ZERO, 0.0, 0.0, 0.0, 0.04 * i)
+		"poison": for i in fx.some(6): fx.sign_at(BattleFx.G.DROP, p + Vector3(randf_range(-1, 1), 0, randf_range(-1, 1)) * r * 0.6, "#a4e07a", 0.4, 0.8, Vector3(0, 1.0, 0))
+		"root", "Nature": for i in fx.some(7): fx.sign_at(BattleFx.G.LEAF, p + Vector3(randf_range(-1, 1), 0, randf_range(-1, 1)) * r * 0.6, "#8ed05a", 0.5, 0.8, Vector3(randf_range(-0.6, 0.6), 1.3, 0), randf_range(-2, 2), 3.0)
+		"Wind": for i in fx.some(4): fx.sign_at(BattleFx.G.SLASH, p + Vector3(randf_range(-0.5, 0.5), 0.4, randf_range(-0.5, 0.5)) * r * 0.5, "#d0f5e4", r * 0.6, 0.45, Vector3.ZERO, randf_range(0, TAU), 3.0)
+		"gold", "Light": for i in fx.some(6): fx.sign_at(BattleFx.G.FLARE, p + Vector3(randf_range(-1, 1), 0.5, randf_range(-1, 1)) * r * 0.5, "#ffe38a", 0.8, 0.7, Vector3(0, 1.2, 0))
+
+
+## The three skills of the commander.
+func _skill(sim: CombatSim, ev: Array) -> void:
+	match ev[1]:
+		"star":
+			fx.star(v3(ev[2]), ev[3], maxf(0.1, ev[4]))
+			Audio.play("tell")
+		"rally":
+			_rally_t = ev[3] if ev[3] > 0.5 else 8.0
+			for f in sim.fighters:
+				if not f.alive: continue
+				fx.sign_at(BattleFx.G.WAVE, v3(f.pos, 0.9), "#ffd45a", 1.7, 0.55)
+				for i in fx.some(6): fx.sign_at(BattleFx.G.UP, v3(f.pos, 0.3 + 0.35 * (i % 3)) + Vector3(randf_range(-0.5, 0.5), 0, 0.2), ["#ffc23d", "#ffe38a", "#ff9a3c"][i % 3], 0.42, 0.8, Vector3(0, 2.0, 0), 0.0, 0.0, 0.0, 0.08 * i)
+		"mend":
+			for f in sim.fighters: if f.alive: fx.mend(v3(f.pos, 0.3), 9, 0.65, 1.6, 0.36)
+			for i in 3: fx.mend(GATE + Vector3(1.3, 0.4, -2.6 + 2.6 * i), 9, 1.1, 2.6, 0.55)
+			_mark_ground(GATE + Vector3(1.5, 0, 0), 5.0, Color("#a8f08a"), 1.0, 0)
+
+
+## The gate shows its health: whole, hurt, broken, and in ruins once it has fallen.
+func _draw_gate(sim: CombatSim, dt: float, delta: float) -> void:
+	if _rally_t > 0.0:
+		_rally_t -= dt
+		_rally_tick -= delta
+		if _rally_tick <= 0.0 and dt > 0.0:
+			_rally_tick = 0.16
+			for f in sim.fighters:
+				if f.alive and randf() < 0.55 and _fx_room(): fx.sign_at(BattleFx.G.UP if randf() < 0.5 else BattleFx.G.FLARE, v3(f.pos, 0.2) + Vector3(randf_range(-0.55, 0.55), 0, randf_range(-0.3, 0.3)), ["#ffc23d", "#ffe38a"][randi() % 2], 0.3, 0.7, Vector3(0, 1.9, 0))
+	if _gates.is_empty(): return
+	var left := sim.gate_hp.ratio(sim.gate_max) if sim.gate_hp.signum() > 0 else 0.0
+	var fell := sim.phase == CombatSim.Phase.FAILED and sim.gate_hp.signum() <= 0
+	var want := 3 if fell else (0 if left > 0.66 else (1 if left > 0.33 else 2))
+	if want != _gate_state:
+		var worse := want > _gate_state
+		_gate_state = want
+		if want == 3: _gate_fall = 1.0
+		if worse:
+			for i in 3 if want < 3 else 7:
+				var at := GATE + Vector3(0.8, 0.6 + 0.4 * (i % 4), -3.0 + 6.0 * i / (2.0 if want < 3 else 6.0))
+				fx.pieces("stone", at, 5 if want < 3 else 8, 3.4 if want < 3 else 5.0, 0.55, 2.0)
+				fx.pieces("plank", at, 3 if want < 3 else 6, 3.2 if want < 3 else 4.6, 0.7, 2.0)
+				for q in fx.some(3 if want < 3 else 6): fx.sign_at(BattleFx.G.SMOKE, at + Vector3(randf_range(-0.6, 1.0), randf_range(0, 1.2), randf_range(-0.8, 0.8)), ["#d8c8a6", "#bfa983", "#a8957a"][q % 3], 1.7 if want < 3 else 2.6, randf_range(0.8, 1.5), Vector3(randf_range(0.2, 1.8), randf_range(0.3, 1.2), randf_range(-0.8, 0.8)), 0.0, 0.3, 0.7, 0.05 * q)
+			cam.shake(0.45 if want < 3 else 1.0)
+			Audio.play("impact")
+		elif want == 0 and left > 0.66: fx.mend(GATE + Vector3(1.2, 0.5, 0), 6, 2.0, 2.0, 0.45)
+	_gate_shake = maxf(0.0, _gate_shake - delta * 4.0)
+	_gate_fall = maxf(0.0, _gate_fall - delta * 1.5)
+	for i in _gates.size():
+		var g := _gates[i]
+		# while it falls the broken gate sinks and tips over, and the ruin is already there
+		g.visible = i == _gate_state or (i == 2 and _gate_fall > 0.0)
+		if not g.visible: continue
+		var jolt := Vector3(-0.07 * _gate_shake * absf(sin(clock * 60.0)), 0, 0.04 * _gate_shake * sin(clock * 71.0)) * _anim
+		var down := 1.0 - _gate_fall if i == 2 and _gate_state == 3 else 0.0
+		g.position = GATE + jolt - Vector3(0, 3.6 * down * down, 0)
+		g.rotation = Vector3(0, PI * 0.5, -0.28 * down * down)
+	for s: Array in fx.landed:		# the star throws those it hits into the air
+		for e in sim.enemies:
+			if e.alive and not e.boss and not e.dummy and e.pos.distance_to(Vector2(s[0].x, s[0].z)) <= s[1]: _act(_view(e, 0.0), "jump", 0.6, 1.3)
+	fx.landed.clear()
+
+
+## A straw figure stands still and swings when it is hit.
+func _draw_dummy(e: SimUnits.Enemy, v: UnitView, p: Vector2, dt: float) -> void:
+	v.wobble = maxf(0.0, v.wobble - dt * 1.5)
+	var tip := sin(v.wobble * 21.0) * 0.3 * v.wobble * v.wobble * _anim
+	var b := Basis(Vector3.UP, v.yaw) * Basis(Vector3.RIGHT, -tip) * Basis(Vector3.BACK, tip * 0.4)
+	_batch("dummy").put(Transform3D(b.scaled(Vector3.ONE * 1.2), v3(p)), Color.WHITE, Color(0, 0, 0, v.flash))
+	_shade(v3(p), 0.6)
+	if e == Game.sim.marked: _decals.put(Transform3D(Basis.from_scale(Vector3.ONE), v3(p, 0.06)), Color(_pal[1]), Color(0, 3, 0, 0))
 
 
 func _shot(kind: String, a: Vector3, b: Vector3, dur: float, target: SimUnits.Enemy) -> void:

@@ -25,7 +25,7 @@ static func open(parent: Node, title: String, width: int = 620) -> Dialog:
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	d.add_child(c)
 	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", UI.box(UI.PAPER, UI.BROWN, 4, 16, 26, 20))
+	p.add_theme_stylebox_override("panel", UI.sheet(UI.PAPER, 20, 28, 22))
 	p.custom_minimum_size.x = width
 	c.add_child(p)
 	var v := UI.vbox(14)
@@ -40,13 +40,17 @@ static func open(parent: Node, title: String, width: int = 620) -> Dialog:
 	s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_child(s)
 	d.content = UI.vbox(10)
-	s.add_child(d.content)
+	var m := MarginContainer.new()		# room for the frame of a focused button
+	m.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for e: String in ["left", "right", "top", "bottom"]: m.add_theme_constant_override("margin_" + e, 4)
+	s.add_child(m)
+	m.add_child(d.content)
 	d.row = UI.hbox(10)
 	d.row.alignment = BoxContainer.ALIGNMENT_CENTER
 	v.add_child(d.row)
 	d.content.minimum_size_changed.connect(func() -> void:
 		if is_instance_valid(s) and d.is_inside_tree():
-			s.custom_minimum_size.y = minf(d.content.get_combined_minimum_size().y, d.get_viewport_rect().size.y - 260.0))
+			s.custom_minimum_size.y = minf(d.content.get_combined_minimum_size().y + 8.0, d.get_viewport_rect().size.y - 260.0))
 	Audio.play("open")
 	return d
 

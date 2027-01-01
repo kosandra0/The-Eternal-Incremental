@@ -4,12 +4,12 @@ extends Camera3D
 
 const PITCH := 47.0
 const YAW := -14.0
-const HOME := Vector3(-1.0, 0, 0.6)
+const HOME := Vector3(-6.0, 0, 0.0)
 
 var focus := HOME
 var goal := HOME
-var dist := 36.0
-var want := 36.0
+var dist := 43.0
+var want := 43.0
 var trauma := 0.0
 var shift := 0.0			# world offset that keeps the action clear of an open side panel
 var _shift := 0.0
@@ -24,7 +24,7 @@ func _ready() -> void:
 
 func reset(snap: bool = false) -> void:
 	goal = HOME
-	want = 36.0
+	want = 43.0
 	if snap:
 		focus = goal
 		dist = want
@@ -34,7 +34,7 @@ func pan(screen: Vector2) -> void:
 	var k := dist * 0.00112 * float(Settings.get_value("controls.camera_sensitivity"))
 	var b := Basis(Vector3.UP, deg_to_rad(YAW))
 	goal -= b * Vector3(screen.x * k, 0, screen.y * k * 1.35)
-	goal.x = clampf(goal.x, -14.0, 24.0)
+	goal.x = clampf(goal.x, -21.0, 24.0)
 	goal.z = clampf(goal.z, -13.0, 15.0)
 
 
@@ -43,7 +43,7 @@ func zoom(steps: float) -> void:
 
 
 func look_at_point(p: Vector2, d: float = -1.0) -> void:
-	goal = Vector3(clampf(p.x, -14, 24), 0, clampf(p.y, -13, 15))
+	goal = Vector3(clampf(p.x, -21, 24), 0, clampf(p.y, -13, 15))
 	if d > 0.0:
 		want = d
 
@@ -75,3 +75,11 @@ func ground_point(screen: Vector2) -> Vector2:
 		return Vector2.INF
 	var h := o - d * (o.y / d.y)
 	return Vector2(h.x, h.z)
+
+
+## Where a point of the field is seen, in the units of the interface.
+func on_screen(p: Vector3) -> Vector2:
+	var vp := get_viewport()
+	var root := get_tree().root
+	var size3 := Vector2(vp.get_visible_rect().size)
+	return unproject_position(p) * (root.get_visible_rect().size / size3)

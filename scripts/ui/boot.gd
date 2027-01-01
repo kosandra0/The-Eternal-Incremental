@@ -2,6 +2,10 @@ extends Node
 ## First scene: checks content, applies settings, then opens the title screen.
 
 func _ready() -> void:
+	if await OnlyOne.somebody(get_tree()):
+		get_tree().quit()
+		return
+	Game.add_child(OnlyOne.new())
 	RenderingServer.set_default_clear_color(UI.PAPER)
 	WindowSettings.apply()
 	Events.settings_changed.connect(func(k: String) -> void:

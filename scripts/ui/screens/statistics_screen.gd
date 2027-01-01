@@ -254,9 +254,9 @@ func _show_manage() -> void:
 		v.add_child(UI.label(AnalyticsService.PARTS[id][0], 20, null, true))
 		v.add_child(UI.para("%s Now: %s." % [AnalyticsService.PARTS[id][1], an.amount(id)], 17, UI.soft()))
 		var on := an.records(id)
-		h.add_child(UI.button("On" if on else "Off", func() -> void:
-			an.set_record(id, not on)
-			rebuild(), "On" if on else ""))
+		h.add_child(UI.toggle(on, func(x: bool) -> void:
+			an.set_record(id, x)
+			rebuild()))
 		h.add_child(UI.button("Delete", func() -> void: Dialog.confirm(get_tree().current_scene.ui, "Delete these records?",
 			"%s: %s. Your progress and the lifetime totals stay as they are. This cannot be undone." % [AnalyticsService.PARTS[id][0], an.amount(id)], "Delete", func() -> void:
 				an.erase(id)

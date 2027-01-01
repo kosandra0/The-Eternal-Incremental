@@ -168,7 +168,7 @@ func scatter(f: Forge, kinds: Array, count: int, clear: float, rad: float, far_o
 		var h := free_spot(p, rad, clear)
 		if is_nan(h):
 			continue
-		var k: String = kinds[rng.randi() % kinds.size()]
+		var k: String = low_if_hiding(kinds[rng.randi() % kinds.size()], p)
 		var s := rng.randf_range(0.8, 1.25)
 		f.at(Vector3(p.x, h - 0.05, p.y), Vector3(0, rng.randf_range(0, 360), 0), s)
 		prop(f, k)
@@ -176,6 +176,85 @@ func scatter(f: Forge, kinds: Array, count: int, clear: float, rad: float, far_o
 		if rad > 0.3:
 			taken.append([p, rad * s])
 		made += 1
+
+
+## The camera looks from the south: a tall tree just below a road or a building place would stand in front of the battle. A bush grows there instead.
+func low_if_hiding(k: String, p: Vector2) -> String:
+	var up: float = {"round": 4.2, "autumn": 4.2, "blossom": 3.8, "birch": 4.6, "poplar": 5.0, "palm": 4.6, "pine": 5.0, "snowpine": 5.0, "oldtree": 5.8, "dead": 3.4}.get(k, 0.0)
+	if up == 0.0: return k
+	var hides := func(s: Vector2) -> bool: return absf(s.x - p.x) < 1.9 and p.y > s.y and p.y - s.y < up
+	for s in samples: if hides.call(s): return "snowrock" if k == "snowpine" else "searock" if k == "palm" else "reeds" if k == "dead" else "bush"
+	for rt in routes:
+		for q in rt.plots: if hides.call(q): return "bush" if k != "snowpine" else "snowrock"
+	return k
+
+
+## Groups of trees with undergrowth. `far`: away from the road and toward the edges, drawn with fewer leaves.
+func groves(f: Forge, kinds: Array, under: Array, count: int, clear: float, far: bool, area: Rect2 = Rect2(X0 + 5, Z0 + 4, X1 - X0 - 10, Z1 - Z0 - 8)) -> void:
+	var made := 0
+	var green := under.filter(func(k: String) -> bool: return k in ["bush", "thicket", "log", "stump", "mushroom", "reeds", "flowers"])
+	for tries in 700:
+		if made >= count: return
+		var m := Vector2(rng.randf_range(area.position.x, area.end.x), rng.randf_range(area.position.y, area.end.y))
+		if is_nan(free_spot(m, 1.2, clear + 0.6)): continue
+		made += 1
+		var main: String = kinds[rng.randi() % kinds.size()]
+		for i in rng.randi_range(4, 7):
+			var p := m + Vector2.from_angle(rng.randf() * TAU) * 3.3 * sqrt(rng.randf())
+			var h := free_spot(p, 0.62, clear)
+			if is_nan(h): continue
+			var s := rng.randf_range(0.72, 1.2)
+			f.at(Vector3(p.x, h - 0.05, p.y), Vector3(0, rng.randf_range(0, 360), 0), s)
+			plant(f, low_if_hiding(main if rng.randf() < 0.65 else kinds[rng.randi() % kinds.size()], p), far)
+			f.pop()
+			taken.append([p, 0.62 * s])
+		for i in 7 if not far else 3:
+			var p := m + Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(1.2, 4.2)
+			var h := free_spot(p, 0.3, clear - 1.0)
+			if is_nan(h): continue
+			f.at(Vector3(p.x, h - 0.03, p.y), Vector3(0, rng.randf_range(0, 360), 0), rng.randf_range(0.7, 1.1))
+			if i % 3 == 2 or green.is_empty(): prop(f, "fern")
+			else: plant(f, green[rng.randi() % green.size()], far)
+			f.pop()
+			taken.append([p, 0.3])
+
+
+## Drifts of tall grass, ferns and flowers, some around a bush.
+func patches(f: Forge, k: Dictionary, count: int, per: int, area: Rect2) -> void:
+	var low: Array = k.small.filter(func(q: String) -> bool: return q in ["grass", "fern", "flowers", "snowtuft", "reeds"])
+	if low.is_empty(): low = ["grass"]
+	for n in count:
+		var m := Vector2(rng.randf_range(area.position.x, area.end.x), rng.randf_range(area.position.y, area.end.y))
+		var what: String = low[rng.randi() % low.size()]
+		var wide := rng.randf_range(0.9, 2.0)
+		var turn := Vector2.from_angle(rng.randf() * TAU)
+		if n % 2 == 0 and not "snowtuft" in low:
+			var h := free_spot(m, 0.6, 2.7)
+			if not is_nan(h):
+				f.at(Vector3(m.x, h - 0.03, m.y), Vector3(0, rng.randf_range(0, 360), 0), rng.randf_range(0.8, 1.15))
+				plant(f, "bush" if n % 4 == 0 else "thicket", false)
+				f.pop()
+				taken.append([m, 0.6])
+		for i in per:
+			var o := Vector2.from_angle(rng.randf() * TAU) * wide * sqrt(rng.randf())
+			var p := m + turn * o.x * 1.5 + turn.orthogonal() * o.y * 0.8
+			var h := free_spot(p, 0.1, 1.75)
+			if is_nan(h): continue
+			f.at(Vector3(p.x, h, p.y), Vector3(0, rng.randf_range(0, 360), 0), rng.randf_range(0.8, 1.3))
+			prop(f, what if rng.randf() < 0.7 else low[rng.randi() % low.size()])
+			f.pop()
+
+
+## A plant as Flora grows it; everything else comes from `prop`.
+func plant(f: Forge, k: String, far: bool) -> void:
+	match k:
+		"round", "oldtree", "birch", "poplar", "pine", "snowpine": Flora.tree(f, k, fol(), far)
+		"autumn": Flora.tree(f, k, fol(rng.randi() % 2), far)
+		"blossom": Flora.tree(f, k, acc(0 if rng.randf() < 0.7 else 2), far)
+		"bush": Flora.bush(f, Vector3.ZERO, 1.1, fol(), far, acc() if rng.randf() < 0.5 else null)
+		"bushes": for i in 3: Flora.bush(f, Vector3(rng.randf_range(-0.8, 0.8), 0, rng.randf_range(-0.8, 0.8)), rng.randf_range(0.9, 1.3), fol(), far, acc() if i == 0 else null)
+		"thicket": Flora.thicket(f, fol(), fol(), far, acc() if rng.randf() < 0.6 else null)
+		_: prop(f, k)
 
 
 func near_road(f: Forge, kinds: Array, count: int) -> void:
@@ -203,16 +282,16 @@ func acc(i: int = -1) -> Color:
 
 
 const KITS := {
-	"meadow": {"big": ["round", "round", "blossom", "bushes", "rock"], "mid": ["bush", "rock", "log", "fence", "flowers"], "small": ["grass", "grass", "flowers", "pebbles"], "mark": ["windmill", "stones", "pond"]},
-	"wood": {"big": ["pine", "pine", "oldtree", "round"], "mid": ["mushroom", "bush", "log", "rock", "lantern"], "small": ["grass", "fern", "mushlet", "fern"], "mark": ["facetree", "stones", "shrine"]},
-	"coast": {"big": ["palm", "palm", "bushes", "searock"], "mid": ["shell", "rock", "boat", "bush"], "small": ["grass", "pebbles", "shellet", "flowers"], "mark": ["seaarch", "lighthouse", "boat"]},
-	"highlands": {"big": ["snowpine", "snowpine", "snowrock", "snowpine"], "mid": ["crystals", "snowrock", "cairn"], "small": ["snowtuft", "pebbles", "snowtuft", "icebit"], "mark": ["icepond", "cairnbig", "icespire"]},
-	"emberfen": {"big": ["dead", "autumn", "autumn", "basalt"], "mid": ["firepool", "reeds", "basalt", "bush"], "small": ["grass", "reeds", "emberlet", "pebbles"], "mark": ["firelake", "firelake", "facetree"]},
-	"cloudstep": {"big": ["blossom", "blossom", "round", "cloud"], "mid": ["column", "bush", "cloud", "flowers"], "small": ["flowers", "grass", "flowers", "pebbles"], "mark": ["isle", "pavilion", "isle"]},
-	"rootworks": {"big": ["oldtree", "round", "ruin", "rootarch"], "mid": ["gearrock", "bush", "column", "log"], "small": ["grass", "fern", "mushlet", "pebbles"], "mark": ["bigroots", "bigroots", "shrine"]},
-	"starfall": {"big": ["starrock", "round", "spire", "starrock"], "mid": ["shard", "bush", "crystals", "shard"], "small": ["starlet", "grass", "pebbles", "starlet"], "mark": ["crater", "bigshard", "crater"]},
-	"archive": {"big": ["shelf", "ruin", "round", "shelf"], "mid": ["books", "column", "lantern", "books"], "small": ["page", "grass", "pebbles", "page"], "mark": ["rotunda", "bookarch", "rotunda"]},
-	"quiet": {"big": ["blossom", "ruin", "floatrock", "blossom"], "mid": ["column", "crystals", "bush", "floatrock"], "small": ["starlet", "flowers", "grass", "starlet"], "mark": ["ringgate", "isle", "ringgate"]},
+	"meadow": {"big": ["round", "birch", "blossom", "bushes", "rock"], "grove": ["round", "round", "oldtree", "birch", "poplar"], "mid": ["bush", "rock", "log", "fence", "flowers", "thicket"], "small": ["grass", "grass", "grass", "flowers", "flowers", "pebbles"], "mark": ["windmill", "stones", "pond"]},
+	"wood": {"big": ["pine", "pine", "oldtree", "thicket"], "grove": ["pine", "pine", "pine", "oldtree", "birch"], "mid": ["mushroom", "bush", "log", "rock", "lantern", "stump", "thicket"], "small": ["grass", "fern", "mushlet", "fern"], "mark": ["facetree", "stones", "shrine"]},
+	"coast": {"big": ["palm", "palm", "bushes", "searock"], "grove": ["palm", "palm", "round", "palm"], "mid": ["shell", "rock", "boat", "bush"], "small": ["grass", "pebbles", "shellet", "flowers"], "mark": ["seaarch", "lighthouse", "boat"]},
+	"highlands": {"big": ["snowpine", "snowpine", "snowrock", "snowpine"], "grove": ["snowpine"], "mid": ["crystals", "snowrock", "cairn"], "small": ["snowtuft", "pebbles", "snowtuft", "icebit"], "mark": ["icepond", "cairnbig", "icespire"]},
+	"emberfen": {"big": ["dead", "autumn", "autumn", "basalt"], "grove": ["autumn", "autumn", "dead"], "mid": ["firepool", "reeds", "basalt", "bush", "stump"], "small": ["grass", "reeds", "emberlet", "pebbles"], "mark": ["firelake", "firelake", "facetree"]},
+	"cloudstep": {"big": ["blossom", "blossom", "round", "cloud"], "grove": ["blossom", "blossom", "round"], "mid": ["column", "bush", "cloud", "flowers"], "small": ["flowers", "grass", "flowers", "pebbles"], "mark": ["isle", "pavilion", "isle"]},
+	"rootworks": {"big": ["oldtree", "round", "ruin", "rootarch"], "grove": ["oldtree", "round", "round"], "mid": ["gearrock", "bush", "column", "log", "thicket", "stump"], "small": ["grass", "fern", "mushlet", "pebbles"], "mark": ["bigroots", "bigroots", "shrine"]},
+	"starfall": {"big": ["starrock", "round", "spire", "starrock"], "grove": ["round", "poplar", "round"], "mid": ["shard", "bush", "crystals", "shard"], "small": ["starlet", "grass", "pebbles", "starlet"], "mark": ["crater", "bigshard", "crater"]},
+	"archive": {"big": ["shelf", "ruin", "round", "shelf"], "grove": ["round", "poplar"], "mid": ["books", "column", "lantern", "books"], "small": ["page", "grass", "pebbles", "page"], "mark": ["rotunda", "bookarch", "rotunda"]},
+	"quiet": {"big": ["blossom", "ruin", "floatrock", "blossom"], "grove": ["blossom", "birch"], "mid": ["column", "crystals", "bush", "floatrock"], "small": ["starlet", "flowers", "grass", "starlet"], "mark": ["ringgate", "isle", "ringgate"]},
 }
 
 
@@ -235,16 +314,24 @@ func props() -> Array[ArrayMesh]:
 				f.pop()
 				taken.append([s, 2.6])
 				m += 1
-	scatter(f, k.big, 92, 4.4, 1.25)
-	scatter(f, k.big, 60, 9.0, 1.1, true)
-	scatter(f, k.mid, 46, 3.0, 0.7)
+	if k.has("grove"):		# trees stand together, with bushes at their feet, and open meadow lies between the groves
+		groves(f, k.grove, k.mid, 11, 3.9, false, Rect2(-15, -17, 34, 33))
+		groves(f, k.grove, k.mid, 9, 5.0, false)
+		groves(f, k.grove, k.mid, 15, 9.5, true)
+		scatter(f, k.big, 30, 4.4, 1.25)
+		patches(f, k, 34, 11, Rect2(-15, -16, 40, 31))
+	else:
+		scatter(f, k.big, 92, 4.4, 1.25)
+		scatter(f, k.big, 60, 9.0, 1.1, true)
+	scatter(f, k.mid, 40, 3.0, 0.7)
 	near_road(f, k.small, 90)
 	out.append(f.tiles(-30, 40, 4, -24, 24, 2))
 	for layer in 2:
 		f = Forge.new(rng.randi())
 		f.shadow_cell = 0.0
-		near_road(f, k.small, 130)
-		scatter(f, k.small, 260, 1.9, 0.15)
+		near_road(f, k.small, 110)
+		if k.has("grove"): patches(f, k, 26, 10, Rect2(-15, -18, 46, 36))
+		scatter(f, k.small, 150 if k.has("grove") else 260, 1.9, 0.15)
 		scatter(f, k.mid, 18, 3.0, 0.7)
 		out.append(f.tiles(-30, 40, 4, -24, 24, 2))
 	return out
@@ -293,6 +380,13 @@ func life() -> Array[ArrayMesh]:
 	return out
 
 
+## Everything that stands somewhere: place and radius.
+func solid() -> PackedVector3Array:
+	var out := PackedVector3Array()
+	for t: Array in taken: out.append(Vector3(t[0].x, t[0].y, t[1]))
+	return out
+
+
 func _nearest(p: Vector2) -> Vector2:
 	var best := Vector2.ZERO
 	var bd := 1e9
@@ -326,47 +420,34 @@ func prop(f: Forge, k: String) -> void:
 	f.on(P.BODY)
 	if EnvPacks.KITS.has(kit) and EnvPacks.prop(f, k, self): return
 	match k:
-		"round":
-			_trunk(f, 1.5, 0.17)
-			_crown(f, 2.2, 1.0, fol())
-		"oldtree":
-			_trunk(f, 2.3, 0.3, "#75603f")
-			for i in 4:
-				var a := TAU * i / 4.0
-				f.tube([Vector3(sin(a) * 0.2, 0.3, cos(a) * 0.2), Vector3(sin(a) * 0.7, 0.08, cos(a) * 0.7)], 0.13, 0.05, 5)
-			_crown(f, 3.0, 1.45, fol(), 4)
-		"blossom":
-			_trunk(f, 1.4, 0.14, "#8f6f5c")
-			_crown(f, 2.0, 0.95, acc(0 if rng.randf() < 0.7 else 2), 4)
-		"autumn":
-			_trunk(f, 1.5, 0.16, "#6e523e")
-			_crown(f, 2.1, 0.95, fol(rng.randi() % 2), 3)
-		"pine", "snowpine":
-			_trunk(f, 0.9, 0.15, "#7a5f45")
-			f.on(P.SWAY)
-			var c := fol()
-			for i in 3:
-				var w := 1.0 - i * 0.24
-				f.c(c.lightened(i * 0.05)).lathe([Vector2(0, 0.75 + i * 0.72), Vector2(w, 0.7 + i * 0.72), Vector2(w * 0.35, 1.35 + i * 0.72), Vector2(0, 1.75 + i * 0.72)], 8, false)
-				if k == "snowpine":
-					f.c("#f6fafb").lathe([Vector2(w * 0.66, 1.06 + i * 0.72), Vector2(w * 0.38, 1.4 + i * 0.72), Vector2(0, 1.8 + i * 0.72)], 8, false)
+		"round", "oldtree", "birch", "poplar", "blossom", "autumn", "pine", "snowpine", "bush", "bushes", "thicket": plant(f, k, false)
+		"stump": Flora.stump(f, fol())
 		"palm":
-			f.c("#a98256").tube([Vector3(0, 0, 0), Vector3(0.12, 0.9, 0), Vector3(0.4, 1.8, 0), Vector3(0.8, 2.5, 0)], 0.17, 0.1, 6)
-			f.on(P.SWAY, Vector3(0.8, 2.5, 0))
-			for i in 7:
-				f.c(fol()).at(Vector3(0.8, 2.5, 0), Vector3(0, 360.0 * i / 7, 0)).at(Vector3.ZERO, Vector3(68, 0, 0)).leaf(1.5, 0.5, 0.5, 4).pop().pop()
-			f.c("#8a5d3b").ball(Vector3(0.9, 2.36, 0.12), 0.13, 6, 4).ball(Vector3(0.7, 2.34, -0.1), 0.12, 6, 4)
+			var top := Vector3(rng.randf_range(0.5, 1.0), rng.randf_range(2.3, 3.0), 0)
+			f.c("#a98256").sweep([Vector3.ZERO, Vector3(top.x * 0.1, top.y * 0.35, 0), Vector3(top.x * 0.45, top.y * 0.72, 0), top], [0.2, 0.13, 0.11, 0.09], 7, 1.0, 2)
+			for i in 6: f.c("#8c6a45").ring(Vector3(top.x * pow((i + 1) / 7.0, 2.0), top.y * (i + 1) / 7.0, 0), 0.125 - 0.006 * i, 0.018, 7, 3)
+			f.on(P.SWAY, top)
+			for i in 9:
+				var g := fol()
+				var l := rng.randf_range(1.25, 1.65)
+				f.at(top, Vector3(0, 40.0 * i + rng.randf_range(-9, 9), 0)).at(Vector3.ZERO, Vector3(-38 if i % 2 == 0 else -14, 0, 0))
+				for q in 7:		# the leaf is a rib with fingers that hang down on both sides
+					var t := (q + 0.5) / 7.0
+					var z := l * t
+					var y := -0.75 * l * t * t
+					var w := 0.42 * sin(PI * (0.16 + 0.8 * t))
+					f.c(g.lightened(0.12 * t) if q % 2 == 0 else g.darkened(0.07))
+					for e: int in [-1, 1]:
+						var a := Vector3(0, y, z - l * 0.09)
+						var b := Vector3(0, y - 0.1 * t, z + l * 0.1)
+						var c := Vector3(w * e, y - 0.16 - 0.1 * t, z + l * 0.13)
+						f.tri(a, b, c, Vector3(0.3 * e, 1, 0).normalized()).tri(b, a, c, Vector3(0.3 * e, 1, 0).normalized())
+				f.pop().pop()
+			f.c("#8a5d3b")
+			for i in 3: f.ball(top + Vector3(0.14 * sin(i * 2.1), -0.13, 0.14 * cos(i * 2.1)), 0.12, 6, 4)
 		"dead":
 			f.c("#5a4a42").tube([Vector3(0, 0, 0), Vector3(0.1, 0.9, 0), Vector3(-0.05, 1.7, 0.05), Vector3(0.15, 2.4, 0)], 0.2, 0.06, 6)
 			f.tube([Vector3(0.05, 1.1, 0), Vector3(0.55, 1.6, 0.1), Vector3(0.7, 2.1, 0.05)], 0.09, 0.03, 5).tube([Vector3(0, 1.5, 0), Vector3(-0.5, 1.9, -0.15), Vector3(-0.6, 2.3, -0.1)], 0.08, 0.03, 5)
-		"bush", "bushes":
-			for i in 1 if k == "bush" else 3:
-				var o := Vector3(rng.randf_range(-0.8, 0.8), 0, rng.randf_range(-0.8, 0.8)) * (0.0 if k == "bush" else 1.0)
-				var c := fol()
-				f.on(P.SWAY, o).c(c).ball(o + Vector3(0, 0.3, 0), Vector3(0.52, 0.42, 0.5), 8, 5).c(c.lightened(0.07)).ball(o + Vector3(0.3, 0.32, 0.18), Vector3(0.32, 0.3, 0.32), 7, 4)
-				if rng.randf() < 0.5:
-					f.c(acc())
-					for j in 5: f.ball(o + Vector3(0.42 * sin(j * 2.2), 0.5 + 0.1 * (j % 2), 0.4 * cos(j * 2.2)), 0.07, 5, 3)
 		"rock", "searock", "snowrock", "basalt":
 			var c := Color(r.rock) if k != "basalt" else Color("#5a4e4e")
 			f.c(c).rock(Vector3(0, 0.25, 0), Vector3(0.6, 0.48, 0.52), 0.16, 7).rock(Vector3(0.55, 0.12, 0.2), Vector3(0.32, 0.26, 0.3), 0.16, 6)
@@ -385,15 +466,8 @@ func prop(f: Forge, k: String) -> void:
 				var hh := rng.randf_range(0.18, 0.34)
 				f.on(P.SWAY, o).c(fol()).rod(o, o + Vector3(0, hh, 0), 0.014, 0.012, 3)
 				f.c(acc()).lathe([Vector2(0, hh), Vector2(0.1, hh + 0.05), Vector2(0, hh + 0.03)], 5, false, o)
-		"grass", "fern", "snowtuft":
-			var c := fol() if k != "snowtuft" else Color("#c9d9dc")
-			f.on(P.SWAY).c(c.lerp(Color(r.ground2), 0.35))
-			for i in 4 if k != "fern" else 6:
-				var a := TAU * i / 5.0 + rng.randf()
-				var o := Vector3(sin(a), 0, cos(a)) * 0.1
-				var tip := Vector3(sin(a) * 0.24, rng.randf_range(0.24, 0.42), cos(a) * 0.24)
-				var w := Vector3(cos(a), 0, -sin(a)) * (0.05 if k != "fern" else 0.085)
-				f.tri(o - w, o + w, tip); f.tri(o + w, o - w, tip)
+		"fern": Flora.fern(f, Vector3.ZERO, 1.0, fol())
+		"grass", "snowtuft": Flora.grass(f, (fol() if k != "snowtuft" else Color("#c9d9dc")).lerp(Color(r.ground2), 0.35), 8 if f.shadow_cell > 0.0 else 6)
 		"reeds":
 			for i in 5:
 				var o := Vector3(rng.randf_range(-0.25, 0.25), 0, rng.randf_range(-0.25, 0.25))
@@ -470,7 +544,8 @@ func prop(f: Forge, k: String) -> void:
 			_trunk(f, 3.0, 0.75, "#6f5a42")
 			f.c("#3a2c24").ball(Vector3(-0.24, 1.3, 0.66), Vector3(0.13, 0.18, 0.09), 7, 5).ball(Vector3(0.24, 1.3, 0.66), Vector3(0.13, 0.18, 0.09), 7, 5).ball(Vector3(0, 0.85, 0.72), Vector3(0.27, 0.11, 0.09), 8, 4)
 			f.c("#84694c").ball(Vector3(0, 1.08, 0.78), Vector3(0.1, 0.16, 0.12), 6, 4)
-			_crown(f, 3.9, 1.9, fol(), 5)
+			f.on(P.SWAY)
+			Flora.crown(f, Vector3(0, 3.9, 0), Vector3(2.2, 1.35, 2.1), fol(), 13, 13, 0.42)
 		"cloud":
 			f.on(P.FLOAT).c("#ffffff", 0.12)
 			for i in 4: f.ball(Vector3(-0.7 + 0.46 * i, 0.32 + 0.12 * (i % 2), 0.1 * sin(i * 2.0)), Vector3(0.52, 0.36, 0.45) * (1.0 if i in [1, 2] else 0.75), 8, 5)

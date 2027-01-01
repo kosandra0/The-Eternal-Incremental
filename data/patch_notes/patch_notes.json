@@ -2,6 +2,51 @@
  "version": 1,
  "entries": [
   {
+   "version": "2.4.0",
+   "date": "2027-01-01",
+   "summary": "A tidier interface, buildings you arrange like an army, living forests, and a battle that goes on beside the clock.",
+   "sections": [
+    {
+     "title": "New",
+     "items": [
+      "Keep playing in the system tray: close the window and the battle goes on beside the clock. A click on the icon opens a small card with the live battle, the wave, the gate, your Coins and what you earn a minute.",
+      "Forests grow in every realm, with undergrowth, ferns, thickets and tall grass, and 23 kinds of animals live there. They run from monsters. Settings, Graphics turns them off.",
+      "Buildings stand on a board like your fighters. Drag a building to another plot or lane, swap two, or press Arrange. Moving is free.",
+      "Twelve neighbour bonds: two buildings that suit each other help their lane when they stand side by side. Up to three layouts can be saved.",
+      "Guide: ask a question in your own words, and a hand points at the buttons one after another. Spelling mistakes are forgiven.",
+      "Enemies and bosses visibly strike, shoot and cast at your fighters and at the gate.",
+      "The gate cracks, loses its planks and falls to ruins as its health goes down. A palace stands behind it.",
+      "Hero skills have effects of their own for each kind of ability, and there are many more effects for damage.",
+      "Figures of straw in the Training Arena, which wobble when they are hit.",
+      "Ten more things to try in the test book.",
+      "Icons come alive when you point at them: the gear turns, the bell rings, the globe spins, the swords strike."
+     ]
+    },
+    {
+     "title": "Better",
+     "items": [
+      "The whole interface is arranged anew: larger buttons, clearer icons, shorter lines, and everything that belongs together stands together.",
+      "After a change of resolution or window mode the game asks whether to keep it, and goes back by itself after 15 seconds.",
+      "The resolution now also works on the full screen.",
+      "Weekly events open at wave 8, and a closed event says what is missing.",
+      "The window has rounder corners, and the program has a new icon.",
+      "The report after an absence appears from 20 seconds on.",
+      "Starting the game a second time brings the running one forward, so two games never write the same save.",
+      "The guiding hand is smaller and moves calmly.",
+    "The worlds of the six expansions have new forests too. Load their files once more under System, Expansions."
+     ]
+    },
+    {
+     "title": "Fixed",
+     "items": [
+      "Goals of a weekly event stayed at 0 when nobody had pressed Take part, and nothing said so.",
+      "Space paused the game and also pressed the last used button, for example Mend.",
+      "Turning the wheel at the end of a menu zoomed the battlefield."
+     ]
+    }
+   ]
+  },
+  {
    "version": "2.3.1",
    "date": "2027-01-01",
    "summary": "Updates from the website arrive reliably.",

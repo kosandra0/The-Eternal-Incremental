@@ -429,6 +429,128 @@
     "Start it again, open Practice and tests, and press Go on for the same practice game."
    ],
    "expect": "a report greets you with what was earned meanwhile, and your real game still waits behind Continue."
+  },
+  {
+   "id": "yard",
+   "name": "Move buildings",
+   "game": "three",
+   "page": "buildings",
+   "minutes": 3,
+   "steps": [
+    "Open Growth, Buildings. Drag a building to an empty plot, and another one onto a third.",
+    "Click a building, then a plot in another lane. Then press Arrange.",
+    "Save the layout at the bottom of the page, move something, then load it again."
+   ],
+   "expect": "buildings move and change places without cost, the battlefield shows it at once, and the layout comes back."
+  },
+  {
+   "id": "bonds",
+   "name": "Neighbour bonds",
+   "game": "three",
+   "page": "buildings",
+   "minutes": 2,
+   "steps": [
+    "Look at the list of bonds on the Buildings page.",
+    "Put the two buildings of one bond side by side."
+   ],
+   "expect": "the line between them turns gold, the list marks the bond as awake, and gold sparks run between the two on the field."
+  },
+  {
+   "id": "guide",
+   "name": "The guide and its hand",
+   "game": "valley",
+   "page": "help",
+   "minutes": 3,
+   "steps": [
+    "Open System, Guide, and type a question, for example: how do I move a tower.",
+    "Press Show me, and follow the hand.",
+    "Ask for something with a spelling mistake."
+   ],
+   "expect": "the hand points at the right button each time, goes on when you press it, and Esc sends it away."
+  },
+  {
+   "id": "space",
+   "name": "Space only pauses",
+   "game": "valley",
+   "page": "",
+   "minutes": 1,
+   "steps": [
+    "Press the button Mend once with the mouse.",
+    "Wait until Mend is ready again, then press Space."
+   ],
+   "expect": "the battle stops, and Mend is not used."
+  },
+  {
+   "id": "wheel",
+   "name": "The wheel over a menu",
+   "game": "valley",
+   "page": "settings",
+   "minutes": 1,
+   "steps": [
+    "Open any long page and turn the wheel past its end, up and down.",
+    "Move the pointer to the battlefield and turn the wheel."
+   ],
+   "expect": "the view never moves while the pointer is over a menu, and zooms over the battlefield."
+  },
+  {
+   "id": "resolution",
+   "name": "Changing the resolution",
+   "game": "",
+   "page": "settings",
+   "minutes": 2,
+   "steps": [
+    "Open Settings, Graphics, and choose another resolution.",
+    "Wait fifteen seconds without pressing anything.",
+    "Choose it again and press Keep changes."
+   ],
+   "expect": "the game asks each time, the old resolution comes back by itself, and Keep changes keeps the new one."
+  },
+  {
+   "id": "enemies",
+   "name": "Enemies strike back",
+   "game": "three",
+   "page": "",
+   "minutes": 3,
+   "steps": [
+    "Zoom in on the place where fighters and enemies meet.",
+    "Watch ordinary enemies, then a boss."
+   ],
+   "expect": "each enemy lunges, slashes or casts, and you see the blow on the fighter it hits."
+  },
+  {
+   "id": "gate",
+   "name": "The gate breaks",
+   "game": "three",
+   "page": "lanes",
+   "minutes": 3,
+   "steps": [
+    "Take the fighters out of one lane, or leave a wave with a boss to a weak squad.",
+    "Watch the gate while it loses health."
+   ],
+   "expect": "first cracks, then missing planks, then ruins when it falls, and a whole gate at the next wave. The palace stands behind it."
+  },
+  {
+   "id": "skills",
+   "name": "Hero skills",
+   "game": "contracts",
+   "page": "",
+   "minutes": 3,
+   "steps": [
+    "Zoom in on your fighters and watch several abilities.",
+    "Use Rally, Falling Star and Mend with Q, E and R."
+   ],
+   "expect": "every kind of ability has an effect of its own, and you can tell who is doing something."
+  },
+  {
+   "id": "dummies",
+   "name": "Training figures",
+   "game": "contracts",
+   "page": "modes",
+   "minutes": 2,
+   "steps": [
+    "Open World, Modes, and enter Training Arena."
+   ],
+   "expect": "figures of straw stand on the road, wobble when they are hit, and the damage is counted."
   }
  ]
 }

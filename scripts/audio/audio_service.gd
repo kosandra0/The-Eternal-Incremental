@@ -21,6 +21,7 @@ var _which := 0
 var _limit := true
 var _vary := true
 var _unfocused := false
+var _hushed := false
 
 
 func _ready() -> void:
@@ -51,9 +52,15 @@ func apply() -> void:
 		var v := float(Settings.get_value(pair[1]))
 		var i := AudioServer.get_bus_index(pair[0])
 		AudioServer.set_bus_volume_db(i, linear_to_db(maxf(v * v, 0.0001)))
-		AudioServer.set_bus_mute(i, v <= 0.001 or (pair[0] == "Master" and _unfocused and Settings.get_value("audio.mute_unfocused")))
+		AudioServer.set_bus_mute(i, v <= 0.001 or (pair[0] == "Master" and (_hushed or _unfocused and not Tray.on and Settings.get_value("audio.mute_unfocused"))))
 	_limit = Settings.get_value("audio.limit_repeated_effects")
 	_vary = Settings.get_value("audio.variation")
+
+
+## Silence while the game is in the system tray.
+func hush(quiet: bool) -> void:
+	_hushed = quiet
+	apply()
 
 
 func _notification(what: int) -> void:

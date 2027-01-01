@@ -32,7 +32,7 @@ func _ready() -> void:
 	ModelLib.unit_material().set_shader_parameter("motion", 0.0)
 	vp.add_child(mi)
 	DirAccess.make_dir_recursive_absolute("res://assets/portraits")
-	DirAccess.make_dir_recursive_absolute("res://assets/icons")
+	DirAccess.make_dir_recursive_absolute("res://assets/icons/_raw")		# finished by tools/bake/polish.py, which also removes this folder
 	var n := 0
 	# --part=icons | finds | fighters | rest renders one part; parts can run side by side
 	var part := ""
@@ -42,10 +42,23 @@ func _ready() -> void:
 		if a.begins_with("--ids="): pick = Array(a.trim_prefix("--ids=").split(","))
 	for id: String in CastIcons.ids() if part in ["", "icons"] else []:
 		if not pick.is_empty() and not id in pick: continue
-		await _shoot(CastIcons.build(id).mesh(), "icons/" + id, 96, 0.0, -14.0, 1.12, false)
+		await _shoot(CastIcons.build(id).mesh(), "icons/_raw/" + id, 144, 0.0, -14.0, 1.2, false)
 		n += 1
+	for id: String in CastPages.ids() if part in ["", "icons"] else []:
+		if not pick.is_empty() and not id in pick: continue
+		await _shoot(CastPages.build(id).mesh(), "icons/_raw/" + id, 144, 0.0, -14.0, 1.2, false)
+		n += 1
+	for id: String in LiveIcon.FILMS if part == "films" else []:		# 24 pictures of each moving sign, all seen by the camera of the first
+		var who: Callable = CastPages.build if id in CastPages.ids() else CastIcons.build
+		CastPages.phase = 0.0
+		var rest: Mesh = who.call(id).mesh()
+		for k in LiveIcon.FRAMES:
+			CastPages.phase = k / float(LiveIcon.FRAMES)
+			await _shoot(who.call(id).mesh(), "icons/_raw/live_%s_%02d" % [id, k], 144, 0.0, -14.0, 1.2, false, rest)
+			n += 1
+		CastPages.phase = 0.0
 	for id: String in CastFinds.ids() if part in ["", "finds"] else []:
-		await _shoot(CastFinds.build(id).mesh(), "icons/" + id, 128, 0.0, -10.0, 1.1, false)
+		await _shoot(CastFinds.build(id).mesh(), "icons/_raw/" + id, 144, 0.0, -10.0, 1.2, false)
 		n += 1
 	for id: String in Content.fighter_order if part in ["", "fighters"] else []:
 		if Content.fighters[id].get("catalogue", false): continue
@@ -84,21 +97,20 @@ func _ready() -> void:
 	for id: String in Content.hq_order if part in ["", "rest"] else []:
 		await _shoot(ModelLib.mesh("hq_" + id), "portraits/hq_" + id, 160, 28.0, -18.0, 1.08, false)
 		n += 1
-	# application icon: the star-crowned sprout on a round field
-	if part in ["", "icons"] and pick.is_empty(): await _shoot(CastIcons.build("nav_prestige").mesh(), "icons/_app_raw", 512, 0.0, -10.0, 1.3, false)
 	print("rendered ", n)
 	get_tree().quit()
 
 
-func _shoot(m: Mesh, path: String, px: int, yaw: float, pitch: float, pad: float, bust: bool) -> void:
+func _shoot(m: Mesh, path: String, px: int, yaw: float, pitch: float, pad: float, bust: bool, frame: Mesh = null) -> void:
 	mi.mesh = m
 	mi.rotation_degrees = Vector3(0, yaw, 0)
 	var b := Basis.from_euler(Vector3(deg_to_rad(pitch), 0, 0))
 	var box := AABB()
 	var first := true
 	var inv := b.inverse() * Basis(Vector3.UP, deg_to_rad(yaw))
-	for s in m.get_surface_count():
-		for v: Vector3 in m.surface_get_arrays(s)[Mesh.ARRAY_VERTEX]:
+	if frame == null: frame = m
+	for s in frame.get_surface_count():
+		for v: Vector3 in frame.surface_get_arrays(s)[Mesh.ARRAY_VERTEX]:
 			var p := inv * v
 			if first:
 				box = AABB(p, Vector3.ZERO)

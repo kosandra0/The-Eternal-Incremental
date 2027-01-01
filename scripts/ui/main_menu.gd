@@ -118,7 +118,7 @@ func _menu() -> void:
 	var has := Game.saves.exists()
 	var first: Button = null
 	for x: Array in [["Continue" if has else "Play", _play, "Terra"], ["Settings", func() -> void: _panel("settings"), ""],
-			["Practice and tests", func() -> void: _panel("practice"), ""], ["Update log", func() -> void: _panel("updates"), ""], ["Help", func() -> void: _panel("help"), ""], ["Exit", func() -> void:
+			["Practice and tests", func() -> void: _panel("practice"), ""], ["Update log", func() -> void: _panel("updates"), ""], ["Guide", func() -> void: _panel("help"), ""], ["Exit", func() -> void:
 			Settings.save_file()
 			get_tree().quit(), ""]]:
 		var b := UI.button(x[0], x[1], x[2])
@@ -174,11 +174,12 @@ func _panel(id: String) -> void:
 	if _side != null:
 		_side.queue_free()
 	_side = PanelContainer.new()
-	var s := UI.box(UI.PAPER, UI.BROWN, 0, 0, 20, 14)
-	s.border_width_left = 4
+	var s := UI.sheet(UI.PAPER, 0, 22, 16)
+	s.corner_radius_top_left = 22
+	s.corner_radius_bottom_left = 22
 	_side.add_theme_stylebox_override("panel", s)
 	_side.set_anchors_preset(Control.PRESET_RIGHT_WIDE)
-	_side.offset_left = -720
+	_side.offset_left = -740
 	_ui.add_child(_side)
 	var sc: Screen = Pages.make(id)
 	sc.closed.connect(func() -> void:

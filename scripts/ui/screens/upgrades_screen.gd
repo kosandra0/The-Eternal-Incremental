@@ -2,6 +2,9 @@ extends Screen
 ## Sixty families in groups; each opens to its eight branches. Buy one, ten or as many as you can afford.
 
 const CATS := [["Fighters", "fighter"], ["Squad", "squad"], ["Structures", "structure"], ["Outpost", "account"], ["Modes", "mode"], ["Renewal", "prestige"]]
+const SIGNS := {"ICE": "portraits/frost_tower", "MED": "portraits/healing_station", "BAN": "portraits/banner_post", "ECO": "portraits/resource_outpost", "RST": "grp_world",
+	"LAN": "pg_lanes", "FOR": "pg_formation", "ELE": "essence", "CRI": "pg_practice", "SPD": "skill_rally", "RNG2": "slot_weapon", "XP1": "nav_fighters", "COL": "grp_army", "PHS": "boss_sigils",
+	"MAT": "pg_mining", "RES": "nav_research", "OFF": "nav_headquarters", "DUR": "pg_account", "CNV": "pg_realms", "EXP": "pg_expeditions", "MIN": "pg_mining"}
 static var cat := "Fighters"
 static var batch := 1
 static var opened := ""
@@ -72,7 +75,7 @@ func _family(id: String) -> void:
 	c.add_child(v)
 	var h := UI.hbox(10)
 	v.add_child(h)
-	h.add_child(UI.icon(f.currency, 32))
+	h.add_child(_picture(f))
 	var t := UI.vbox(0)
 	h.add_child(t)
 	t.add_child(UI.label(f.name, 21, null, true))
@@ -93,6 +96,20 @@ func _family(id: String) -> void:
 	if up.rank(id, 1) > 0: v.add_child(UI.para(f.intent, 18, UI.soft()))
 	for b in range(1, 9):
 		if up.exists(id, b): _branch(v, id, b)
+
+
+## A face, a structure or a sign that says what the training is about.
+static func _picture(f: Dictionary) -> Control:
+	var who := str(f.scope).get_slice(":", 1)
+	if f.category == "fighter":
+		if f.unlock.has("fighter"): return UI.face(f.unlock.fighter, 58)
+		for id: String in Content.fighter_order:
+			if Content.fighters[id].role == who: return UI.face(id, 58)
+	var k: String = str(f.primary).get_slice(":", 1)
+	var ic: String = SIGNS.get(f.id, "portraits/" + k if Content.structures.has(k) else f.currency)
+	var t := UI.icon(ic, 50)
+	t.custom_minimum_size = Vector2(58, 54)
+	return t
 
 
 func _branch(box: VBoxContainer, fam: String, br: int) -> void:
@@ -268,6 +285,10 @@ func _auto_choice(text: String, key: String, feature: String, opts: Array) -> vo
 		v.add_child(UI.label("Unlocked by " + (from if not from.is_empty() else "later progress"), 18, UI.soft()))
 		h.add_child(UI.icon("g_lock", 24, UI.SOFT))
 	else:
+		if opts.size() == 2 and opts[0][1] is bool:
+			h.add_child(UI.toggle(a[key], func(x: bool) -> void: a[key] = x))
+			body.add_child(c)
+			return
 		for o: Array in opts:
 			h.add_child(UI.button(o[0], func() -> void:
 				a[key] = o[1]

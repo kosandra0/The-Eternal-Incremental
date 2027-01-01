@@ -76,20 +76,27 @@ def _(d): d.ellipse([6*S, 5*S, 44*S, 43*S], fill=W); d.ellipse([18*S, 0*S, 50*S,
 def _(d): B(d, 6, 17, 32, 43, 3); d.ellipse([13*S, 8*S, 25*S, 20*S], fill=W); d.ellipse([29*S, 24*S, 41*S, 36*S], fill=W); d.ellipse([1*S, 24*S, 13*S, 36*S], fill=(0, 0, 0, 0))
 @g("pack")
 def _(d): B(d, 8, 21, 40, 43, 3); B(d, 5, 13, 43, 21, 2); d.rectangle([21.5*S, 13*S, 26.5*S, 43*S], fill=(0, 0, 0, 0)); d.ellipse([12*S, 3*S, 25*S, 14*S], outline=W, width=4*S); d.ellipse([23*S, 3*S, 36*S, 14*S], outline=W, width=4*S)
+@g("search")
+def _(d): d.ellipse([7*S, 7*S, 33*S, 33*S], outline=W, width=5*S); L(d, [(30, 30), (41, 41)], 6.5)
+@g("hand")
+def _(d): B(d, 19, 4, 26, 30, 3.5); B(d, 12, 23, 40, 43, 7); B(d, 26, 17, 32, 32, 3); B(d, 32, 19, 38, 32, 3); P(d, [(13, 36), (5, 27), (9, 23), (18, 29)])
+@g("swap")
+def _(d): B(d, 6, 15, 33, 20.5); P(d, [(31, 8), (43, 17.7), (31, 27.5)]); B(d, 15, 30, 42, 35.5); P(d, [(17, 23), (5, 32.7), (17, 42.5)])
+@g("save")
+def _(d): P(d, [(7, 7), (34, 7), (41, 14), (41, 41), (7, 41)]); d.rectangle([14*S, 7*S, 31*S, 18*S], fill=(0, 0, 0, 0)); d.rectangle([13*S, 26*S, 35*S, 41*S], fill=(0, 0, 0, 0)); B(d, 24, 9, 29, 16, 1)
+@g("grid")
+def _(d): [B(d, x, y, x+10, y+10, 2) for x in (6, 19, 32) for y in (6, 19, 32)]
+@g("sound")
+def _(d): P(d, [(5, 18), (13, 18), (23, 9), (23, 39), (13, 30), (5, 30)]); d.arc([20*S, 15*S, 34*S, 33*S], -60, 60, fill=W, width=int(4*S)); d.arc([19*S, 7*S, 43*S, 41*S], -55, 55, fill=W, width=int(4*S))
+@g("mute")
+def _(d): P(d, [(5, 18), (13, 18), (23, 9), (23, 39), (13, 30), (5, 30)]); L(d, [(30, 18), (42, 30)], 4.5); L(d, [(42, 18), (30, 30)], 4.5)
+@g("tray")
+def _(d): B(d, 21, 5, 27, 20, 1.5); P(d, [(13, 17), (35, 17), (24, 29)]); B(d, 5, 27, 11, 42, 2); B(d, 37, 27, 43, 42, 2); B(d, 5, 36, 43, 42, 2)
+@g("chest")
+def _(d): B(d, 5, 12, 43, 41, 5); d.rectangle([5*S, 22.5*S, 43*S, 25.5*S], fill=(0, 0, 0, 0)); B(d, 19.5, 19, 28.5, 31, 2); d.rectangle([22.5*S, 22*S, 25.5*S, 27*S], fill=(0, 0, 0, 0))
 os.makedirs(R + "/icons", exist_ok=True)
 for k, f in G.items():
     im, d = new(); f(d); im.resize((N, N), Image.LANCZOS).save(f"{R}/icons/g_{k}.png", optimize=True)
-raw = R + "/icons/_app_raw.png"
-if os.path.exists(raw):
-    n = 1024; im = Image.new("RGBA", (n, n), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    d.rounded_rectangle([20, 20, n-20, n-20], 220, fill="#5a4030"); d.rounded_rectangle([56, 56, n-56, n-56], 190, fill="#f6ecd6")
-    bg = Image.new("RGBA", (n, n), (0, 0, 0, 0)); b = ImageDraw.Draw(bg)
-    b.ellipse([150, 130, 874, 854], fill="#a9d3dc"); b.pieslice([150, 130, 874, 854], 20, 160, fill="#8fb860"); im.alpha_composite(bg)
-    a = Image.open(raw).convert("RGBA").resize((760, 760), Image.LANCZOS); im.alpha_composite(a, (132, 120))
-    b = ImageDraw.Draw(im); b.polygon([(x*7.2+590, y*7.2+70) for x, y in star(19, 8.2)], fill="#e2ad3c", outline="#5a4030", width=10)
-    out = im.resize((256, 256), Image.LANCZOS); out.save(R + "/icons/app_icon.png")
-    im.resize((256, 256), Image.LANCZOS).save(R + "/icons/app_icon.ico", sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
-    os.remove(raw)
 if len(sys.argv) > 1:
     names = [x for x in sorted(os.listdir(R + "/icons")) if x.endswith(".png")]; c = 14; sh = Image.new("RGBA", (c*100, (len(names)+c-1)//c*100), "#d9c8a4")
     for i, x in enumerate(names):

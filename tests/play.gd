@@ -92,22 +92,30 @@ func act() -> void:
 	match Game.state.tutorial if not Game.state.tutorial_done else 99:
 		1, 3:
 			if g.hud.current != "fighters":
-				await press("Show me")
+				await led()
 			elif not await press("Recruit"):
 				await press("Level +1")
 		4:
 			if g.hud._skills.star[0].disabled == false: await click(g.hud._skills.star[0])
 		5:
-			if g.hud.current != "upgrades": await press("Show me")
+			if g.hud.current != "upgrades": await led()
 			else: await press("Buy")
 		6: await press("Auto")
 		7:
 			if Game.build.plots_open() == 0: await grow()
-			elif g.hud.current != "buildings": await press("Show me")
+			elif g.hud.current != "buildings": await led()
 			else: await press("Build")
 		99, 8: await grow()
 	if Game.can_advance() and not Settings.get_value("game.auto_wave"):
 		await press("Next wave")
+
+
+## Does what the hand points at, like somebody who follows it.
+func led() -> void:
+	var hand: GuideHand = g.hud.guide
+	if not hand.running(): await press("Show me")
+	elif hand.target is BaseButton: await click(hand.target)
+	await wait(0.3)
 
 
 ## Recruits when possible, otherwise levels the weakest deployed fighter the player can see.

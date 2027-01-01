@@ -25,6 +25,8 @@ func _ready() -> void:
 	layer = CanvasLayer.new()
 	add_child(layer)
 	_build_ui()
+	add_child(Tray.new(self))
+	Game.closing = _on_close
 	Events.open_screen.connect(_open)
 	Events.boss_defeated.connect(_on_boss)
 	Events.run_finished.connect(_on_run)
@@ -138,7 +140,7 @@ func _process(delta: float) -> void:
 	WindowSettings.adapt()
 	var own: String = Settings.get_value("general.track")
 	Audio.music("boss" if Game.boss() != null else own if Content.tracks.has(own) else ("meadow" if Content.realm_index(Game.state.wave) % 2 == 0 else "deep"))
-	if not Settings.get_value("performance.background_simulation"):
+	if not Tray.on and not Settings.get_value("performance.background_simulation"):
 		var small := get_window().mode == Window.MODE_MINIMIZED
 		if small and not Game.paused:
 			Game.paused = true
@@ -157,7 +159,7 @@ func _process(delta: float) -> void:
 
 
 func _notification(what: int) -> void:
-	if Game.sim == null:
+	if Game.sim == null or Tray.on:		# in the tray the battle goes on, whatever has the focus
 		return
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and Settings.get_value("general.pause_on_focus_loss") and not Game.paused:
 		Game.paused = true
@@ -167,10 +169,21 @@ func _notification(what: int) -> void:
 		_away_paused = false
 
 
+## The pause key is taken before any button sees it: a focused button would otherwise be pressed by the same key.
+func _input(e: InputEvent) -> void:
+	if not e is InputEventKey or not e.pressed or Settings.action_for(e.keycode) != "pause": return
+	var f := get_viewport().gui_get_focus_owner()
+	if f is LineEdit or f is TextEdit or e.ctrl_pressed or e.alt_pressed: return
+	if ui.get_children().any(func(c: Node) -> bool: return c is Dialog): return
+	get_viewport().set_input_as_handled()
+	if not e.echo: hud.toggle_pause()
+
+
 func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventMouseButton:
 		if e.button_index == MOUSE_BUTTON_WHEEL_UP or e.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			if e.pressed:
+			# a list that is at its end lets the wheel through; over a menu it must never reach the camera
+			if e.pressed and get_viewport().gui_get_hovered_control() == null:
 				var up: bool = e.button_index == MOUSE_BUTTON_WHEEL_UP
 				field.cam.zoom(1.0 if up != Settings.get_value("controls.invert_zoom") else -1.0)
 		elif e.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_MIDDLE, MOUSE_BUTTON_RIGHT]:
@@ -240,23 +253,57 @@ func _menu() -> void:
 	var was := Game.paused
 	Game.paused = true
 	var d := Dialog.open(ui, "Paused", 420)
-	for x: Array in [["Resume", func() -> void: Game.paused = was, "Green"], ["Settings", func() -> void:
-			Game.paused = was
-			hud.open("settings"), ""], ["Update log", func() -> void:
-			Game.paused = was
-			hud.open("updates"), ""], ["Save now", func() -> void:
-			Game.paused = was
-			hud.toast("Progress saved" if Game.save_now("manual") else "Saving failed: " + Game.saves.last_message, "info"), ""],
-			["Save and return to title", func() -> void: get_tree().change_scene_to_file("res://scenes/main_menu.tscn"), ""]]:
+	for x: Array in [["Resume", "g_play", func() -> void: pass, "Green"], ["Guide", "g_search", func() -> void: hud.open("help"), ""], ["Settings", "nav_settings", func() -> void: hud.open("settings"), ""],
+			["Update log", "pg_updates", func() -> void: hud.open("updates"), ""],
+			["Save now", "g_save", func() -> void: hud.toast("Progress saved" if Game.save_now("manual") else "Saving failed: " + Game.saves.last_message, "info"), ""],
+			["Keep playing in the tray", "g_tray", to_tray, ""],
+			["Save and return to title", "g_back", func() -> void: get_tree().change_scene_to_file("res://scenes/main_menu.tscn"), ""]]:
 		var b := UI.button(x[0], func() -> void:
 			d.close()
-			(x[1] as Callable).call(), x[2])
+			if x[0] != "Save and return to title": Game.paused = was
+			(x[2] as Callable).call(), x[3], x[1], 24)
 		b.custom_minimum_size.y = 54
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		d.content.add_child(b)
 	(d.content.get_child(0) as Control).grab_focus.call_deferred()
 
 
+## The window was asked to close. True: the game stays.
+func _on_close() -> bool:
+	if Tray.on or not Tray.possible() or ui == null: return false
+	match Settings.get_value("general.on_close"):
+		"quit": return false
+		"tray":
+			to_tray()
+			return true
+	for c in ui.get_children(): if c.has_meta("closing"): return false		# closed a second time: that is an answer
+	var d := Dialog.open(ui, "Keep the battle going?", 560)
+	d.set_meta("closing", true)
+	var t := UI.para("The game can stay in the system tray, beside the clock. Your fighters keep fighting, and a click on the icon shows the wave and your earnings.", 20)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	d.content.add_child(t)
+	var h := UI.hbox(12)
+	h.alignment = BoxContainer.ALIGNMENT_CENTER
+	var again := UI.toggle(false, func(_x: bool) -> void: pass)
+	h.add_child(again)
+	h.add_child(UI.label("Remember my answer", 19))
+	d.content.add_child(h)
+	d.add_button("Keep playing in the tray", func() -> void:
+		if again.button_pressed: Settings.set_value("general.on_close", "tray")
+		to_tray(), "Green")
+	d.add_button("Close the game", func() -> void:
+		if again.button_pressed: Settings.set_value("general.on_close", "quit")
+		Game.close())
+	d.add_button("Cancel")
+	return true
+
+
+func to_tray() -> void:
+	if Tray.it != null: Tray.it.enter(not Settings.get_value("general.tray_seen"))
+
+
 func _exit_tree() -> void:
+	Game.closing = Callable()
 	Game.leave()
 	Audio.ambience("")
 

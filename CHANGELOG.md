@@ -1,5 +1,29 @@
 # Changelog
 
+## 2.4.0 (2027-01-01)
+
+### Added
+- `BuildService.move/arrange/bonds/save_yard/load_yard/build_missing`, twelve bonds in `data/realms/structures.json`, saved field `yards`, `PlotBoard` with drag and drop. Plots and awake bonds are marked on the field while the page is open.
+- `GuideBook` (written topics in `data/guide/guide.json` plus every page, resource, fighter, structure and setting), a search that forgives spelling mistakes, and `GuideHand`.
+- Simulation events `STRIKE`, `CAST` and `SKILL`; `battle_fx.gd` shows them. Four looks of the gate, the palace, straw figures.
+- `Tray`: the game's own window becomes a card of 380 × 656 above the tray icon, or rests minimised without drawing. The button on the taskbar shows the progress of the wave. Settings `general.on_close`, `general.tray_icon`, `general.tray_sound`.
+- `OnlyOne`: a second start calls the first game forward.
+- `Flora` and `Fauna` in the forge, groves and undergrowth in all ten realms and six expansions, `Critters` with a setting `graphics.animals`.
+- `LiveIcon`: films of nine menu models in `assets/icons/live`, and fitting movements for all other signs. Still under Reduced motion.
+- `Switch`, `UI.toggle`, a question after a change of the display settings, `WindowSettings.top_scale()`.
+- `tools/bake/app_icon.py` makes the program icon from the logo.
+- Suites `yard`, `guide`, `controls`, `blows`, `wild`, `tray`, `live`; ten more tests in the test book.
+### Changed
+- Every page, the bars and the title page are arranged anew. Formation moved to the group Army.
+- Weekly events open at wave 8 instead of 20. The report after an absence appears from 20 seconds on.
+### Fixed
+- An expansion file from an earlier version beside the program no longer hides the new one in the player's folder.
+- The guide sometimes went two steps further after one click and then spoke of a button on another page.
+- The guide pointed at Buy everything affordable when it meant Buy.
+- The pause key no longer presses the button that has the focus.
+- The wheel zooms only while no control is under the pointer.
+- The resolution setting had no effect outside windowed mode.
+
 ## 2.3.1 (2027-01-01)
 
 ### Fixed

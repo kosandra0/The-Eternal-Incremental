@@ -152,9 +152,9 @@ static func build(id: String) -> Forge:
 			for q in [-1, 1]: f.box(Vector3(0.7 * q, -0.45, 0), Vector3(0.34, 0.8, 0.42))
 			f.c("#6fb8d0", 0.4).at(Vector3(0, -0.08, -0.02)).plate([Vector2(-0.54, -0.76), Vector2(0.54, -0.76), Vector2(0.54, 0.1), Vector2(0.36, 0.44), Vector2(0, 0.6), Vector2(-0.36, 0.44), Vector2(-0.54, 0.1)], 0.06).pop().pop()
 		"nav_settings":
-			f.c("#8d8578")
+			f.at(Vector3.ZERO, Vector3(0, 0, -45.0 * CastPages.phase)).c("#8d8578")
 			CastFighters._gear(f, 0.95, 8, 0.3)
-			f.c(PAPER).at(Vector3(0, 0, 0.1), Vector3(90, 0, 0)).lathe([Vector2(0, 0.1), Vector2(0.3, 0.1), Vector2(0.3, 0)], 12, false).pop()
+			f.c(PAPER).at(Vector3(0, 0, 0.1), Vector3(90, 0, 0)).lathe([Vector2(0, 0.1), Vector2(0.3, 0.1), Vector2(0.3, 0)], 12, false).pop().pop()
 		"skill_rally":
 			f.c(WOOD).rod(Vector3(-0.55, -0.95, 0), Vector3(-0.55, 1.0, 0), 0.075).c(GOLD).ball(Vector3(-0.55, 1.02, 0), 0.13, 8, 5)
 			f.at(Vector3(-0.5, 0.3, 0)).c("#c8453a").plate([Vector2(0, 0.55), Vector2(1.2, 0.42), Vector2(0.95, 0.05), Vector2(1.2, -0.36), Vector2(0, -0.45)], 0.12).at(Vector3(0.45, 0.04, 0.1)).c("#ffe9a8").plate(CastFighters.star(0.3, 0.13), 0.06).pop().pop()

@@ -28,7 +28,12 @@ func build() -> void:
 	if list.is_empty():
 		section("Ideas")
 		for t: String in ["On a boss wave: use Rally.", "When the gate falls below 50%: use Mend.", "After 3 defeats without a new best: fall back by 10 waves.", "After 10 minutes without a new best: begin a Rebirth."]:
-			body.add_child(UI.para(t, 19, UI.soft()))
+			var c := UI.card(UI.CARD, UI.LINE, 10)
+			body.add_child(c)
+			var h := UI.hbox(10)
+			c.add_child(h)
+			h.add_child(UI.icon("g_star", 22, UI.GOLD))
+			h.add_child(UI.para(t, 19))
 
 
 func _card(i: int, o: Dictionary) -> void:
@@ -51,9 +56,9 @@ func _card(i: int, o: Dictionary) -> void:
 		rebuild())
 	up.disabled = i == 0
 	h.add_child(up)
-	h.add_child(UI.button("On" if o.on else "Off", func() -> void:
-		o.on = not o.on
-		rebuild(), "On" if o.on else ""))
+	h.add_child(UI.toggle(o.on, func(x: bool) -> void:
+		o.on = x
+		rebuild()))
 	h.add_child(UI.button("Remove", func() -> void:
 		os.remove(i)
 		rebuild()))

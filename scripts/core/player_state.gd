@@ -19,6 +19,7 @@ var fighters: Dictionary = {}		# id -> instance dictionary
 var formation: Array = []			# lane -> Array of 9 fighter ids ("" = empty)
 var presets: Array = []				# {name, lanes}
 var structures: Dictionary = {}		# "lane:plot" -> {type, level}
+var yards: Array = []				# saved layouts of the structures: {name, map: {"lane:plot": type}}
 var gate_level := 1
 var hq: Dictionary = {}				# id -> level
 var upgrades: Dictionary = {}		# node id -> ranks
@@ -73,7 +74,7 @@ var tales: Dictionary = {}			# pack id -> chapters won
 var flags: Dictionary = {}
 var unknown: Dictionary = {}		# preserved fields from newer minor versions
 
-const _PLAIN := ["save_id", "created_at", "playtime", "run_time", "name", "title", "titles", "formation", "presets", "structures",
+const _PLAIN := ["save_id", "created_at", "playtime", "run_time", "name", "title", "titles", "formation", "presets", "structures", "yards",
 	"gate_level", "hq", "upgrades", "research", "research_queue", "perks", "items", "next_item", "relics", "relics_worn", "wave",
 	"best_wave", "best_wave_ever", "rebirths", "ascensions", "transcendences", "rebirths_total", "modes", "expeditions", "mining",
 	"achievements", "codex", "automation", "auto_log", "claimed_snapshots", "tutorial", "tutorial_done", "seen_version",

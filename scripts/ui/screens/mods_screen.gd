@@ -71,7 +71,7 @@ func _card(id: String, place: int, many: int) -> void:
 		var down := UI.button("", func() -> void: ModFiles.move(id, 1), "", "g_down")
 		down.disabled = place == many - 1
 		h.add_child(UI.tip(down, "Apply later"))
-	if m.error == "": h.add_child(UI.button("On" if on else "Off", func() -> void: ModFiles.switch(id, not on), "On" if on else ""))
+	if m.error == "": h.add_child(UI.toggle(on, func(x: bool) -> void: ModFiles.switch(id, x)))
 	h.add_child(UI.tip(UI.button("", func() -> void: Dialog.confirm(get_tree().current_scene.ui, "Remove %s?" % m.name, "The mod file is deleted from the mods folder. Your progress stays.", "Remove", func() -> void: ModFiles.remove(id)), "", "g_close"), "Remove this mod"))
 
 

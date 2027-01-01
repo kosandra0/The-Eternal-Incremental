@@ -12,7 +12,10 @@ const St := SimUnits.St
 enum Phase { IDLE, FIGHT, CLEARED, FAILED }
 ## Presentation events: [kind, ...]
 enum Ev { SHOT, HIT, DEATH, FDOWN, FREVIVE, ABILITY, HEAL, GATE_HIT, SPAWN, AOE, SUMMON, SUMMON_END, TELL, BOSS_PHASE, ZONE, ZONE_END,
-	FHIT, CHAIN, SHIELD, BOSS_IN, MELEE, STATUS, PORTAL, TEXT, SHOT_POS }
+	FHIT, CHAIN, SHIELD, BOSS_IN, MELEE, STATUS, PORTAL, TEXT, SHOT_POS,
+	STRIKE,			# [enemy, fighter or null for the gate]: an ordinary blow of an enemy lands
+	CAST,			# [enemy, type of ability]: the body shows that it does something
+	SKILL }			# [id, place, radius, seconds until it lands]: a skill of the commander
 
 var stats: StatService
 var rng := RandomNumberGenerator.new()
@@ -498,6 +501,11 @@ func _base_enemy(def: Dictionary, lane: int) -> SimUnits.Enemy:
 	return e
 
 
+## Enemies of this wave that have not come yet.
+func waiting_enemies() -> int:
+	return 0 if wave == null or phase != Phase.FIGHT else maxi(0, wave.spawns.size() - _spawn_i)
+
+
 func spawn_enemy(id: String, lane: int, at_s: float = 0.0, parent: SimUnits.Enemy = null) -> SimUnits.Enemy:
 	var def: Dictionary = Content.enemies[id]
 	var e := _base_enemy(def, lane)
@@ -656,9 +664,11 @@ func _tick_enemies() -> void:
 			if _enrage_mult() > 1.0:
 				d = d.mulf(_enrage_mult())
 			if e.at_gate:
+				_emit([Ev.STRIKE, e, null])
 				hit_gate(d, e)
 			else:
 				var f := e.blocker
+				_emit([Ev.STRIKE, e, f])
 				hit_fighter(f, d, e)
 				if e.alive and e.def.has("on_hit") and f.alive:
 					f.weaken_a = maxf(float(e.def.on_hit.weaken), f.weaken_a if f.weaken_t > 0.0 else 0.0)
@@ -712,6 +722,7 @@ func _tick_ability(e: SimUnits.Enemy) -> void:
 	if e.ab_cd > 0.0:
 		return
 	e.ab_cd = float(a.cd)
+	if a.type not in ["lob", "charge", "zone"]: _emit([Ev.CAST, e, a.type])		# those announce themselves
 	match a.type:
 		"heal_pulse":
 			var r2 := float(a.radius) * float(a.radius)
@@ -1146,7 +1157,7 @@ func _damage(e: SimUnits.Enemy, amount: BigNum, f: SimUnits.Fighter, crit: bool,
 		if e.shield.gt(amount):
 			e.shield = e.shield.sub(amount)
 			_record(amount, e, f, dot)
-			_emit([Ev.HIT, e, amount, crit, dot, true])
+			_emit([Ev.HIT, e, amount, crit, dot, true, f])
 			return
 		var rest := amount.sub(e.shield)
 		_record(e.shield, e, f, dot)
@@ -1155,7 +1166,7 @@ func _damage(e: SimUnits.Enemy, amount: BigNum, f: SimUnits.Fighter, crit: bool,
 	_record(BigNum.minb(amount, e.hp) if not e.dummy else amount, e, f, dot)
 	if amount.gt(best_hit) and not e.dummy:
 		best_hit = amount
-	_emit([Ev.HIT, e, amount, crit, dot, false])
+	_emit([Ev.HIT, e, amount, crit, dot, false, f])
 	if e.dummy:
 		return
 	e.hp = e.hp.sub(amount)
@@ -2046,10 +2057,12 @@ func commander_rally(amount: float, dur: float) -> void:
 			f.haste_a = maxf(amount, f.haste_a if f.haste_t > 0.0 else 0.0)
 			f.haste_t = maxf(f.haste_t, dur)
 			_emit([Ev.SHIELD, f])
+	_emit([Ev.SKILL, "rally", Route.gate_pos(), 9.0, 0.0])
 
 
 func commander_star(pos: Vector2, seconds_of_dps: float, radius: float) -> void:
 	_emit([Ev.TELL, pos, radius, 0.7, null, ""])
+	_emit([Ev.SKILL, "star", pos, radius, 0.7])
 	after(0.7, func() -> void:
 		_emit([Ev.AOE, pos, radius, "star"])
 		var d := BigNum.ZERO
@@ -2064,6 +2077,7 @@ func commander_mend(share: float) -> void:
 	for f in fighters:
 		if f.alive:
 			heal_fighter(f, f.max_hp.mulf(share), null)
+	_emit([Ev.SKILL, "mend", Route.gate_pos(), 3.0, 0.0])
 	_emit([Ev.AOE, Route.gate_pos(), 3.0, "heal"])
 
 

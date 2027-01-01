@@ -39,11 +39,13 @@ func _ready() -> void:
 			var t0 := Time.get_ticks_msec()
 			for id: String in (pick if not pick.is_empty() else Content.fighter_order): list.append(CastFighters.build(id, evo))
 			print("built in %d ms" % (Time.get_ticks_msec() - t0))
+		"animals":
+			for id: String in Fauna.ids(): list.append(Fauna.build(id))
 		_:
 			var s: GDScript = load("res://tools/forge/cast_%s.gd" % what)
 			for id: String in (pick if not pick.is_empty() else s.call("ids")): list.append(s.call("build", id))
 	if what == "bosses": cols = 4
-	var gap: float = {"fighters": 1.9, "enemies": 2.1, "bosses": 3.4}.get(what, 4.0)
+	var gap: float = {"fighters": 1.9, "enemies": 2.1, "bosses": 3.4, "animals": 1.5}.get(what, 4.0)
 	var total := 0
 	var t := ""
 	for i in list.size():

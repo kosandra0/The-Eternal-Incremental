@@ -27,9 +27,14 @@ func _ready() -> void:
 	ModFiles.scan()
 	ModFiles.apply()
 	if screens[0] == "menu":
-		get_tree().root.add_child.call_deferred(load("res://scenes/main_menu.tscn").instantiate())
+		var mm: Node = load("res://scenes/main_menu.tscn").instantiate()
+		get_tree().root.add_child.call_deferred(mm)
 		await wait(1.6)
 		await snap(out + "/ui_menu.png")
+		for q in ["help", "settings"]:
+			mm._panel(q)
+			await wait(0.9)
+			await snap(out + "/ui_menu_%s.png" % q)
 		Settings.save_file()
 		get_tree().quit()
 		return
@@ -235,6 +240,20 @@ func _ready() -> void:
 				Game.items.quick_equip(f)
 				Game.state.fighters[f]["mastery"] = 40.0 * 900
 			continue
+		elif id.begins_with("show-"):		# show-movebuild, show-movebuild-1: the hand at a step of a guide topic
+			hud.guide.stop()
+			var st: Array = GuideBook.topic(id.get_slice("-", 1)).steps
+			if id.get_slice_count("-") > 2: st = st.slice(int(id.get_slice("-", 2)))
+			hud.guide.start("Guide", st)
+			await wait(2.6)
+		elif id.begins_with("ask-"): hud.open("help", id.trim_prefix("ask-").replace("_", " "))
+		elif id == "drawer":
+			hud.close()
+			hud.toggle_drawer()
+		elif id == "speeds":
+			hud.close_sheets()
+			hud.toggle_speeds()
+		elif id == "keep": load("res://scripts/ui/screens/settings_screen.gd").keep_display(get_tree(), "graphics.resolution", "1600x900")
 		elif "@" in id: hud.open(id.get_slice("@", 0), id.get_slice("@", 1))
 		elif id == "pause": Events.open_screen.emit("menu", null)
 		else:

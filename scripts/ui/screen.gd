@@ -8,6 +8,7 @@ var arg: Variant = null
 var only := ""						# set by a page that shows one view of a larger screen; hides its own tabs
 var title := ""
 var icon_id := ""
+var about := ""					# one line under the title: what this page is for
 var head: HBoxContainer
 var bar: VBoxContainer			# fixed area below the title, for tabs and filters
 var body: VBoxContainer
@@ -31,12 +32,16 @@ func setup_title(t: String) -> void:
 func _ready() -> void:
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	size_flags_vertical = Control.SIZE_EXPAND_FILL
-	add_theme_constant_override("separation", 8)
+	add_theme_constant_override("separation", 10)
 	head = UI.hbox(10)
-	head.add_child(UI.icon(icon_id, 40, UI.BROWN if icon_id.begins_with("g_") else null))		# glyphs are white shapes
-	_title = UI.head(title, 30)
-	head.add_child(_title)
-	head.add_child(UI.gap())
+	head.add_child(UI.icon(icon_id, 46, UI.BROWN if icon_id.begins_with("g_") else null))		# glyphs are white shapes
+	var names := UI.vbox(-3)
+	head.add_child(names)
+	_title = UI.head(title, 29)
+	names.add_child(_title)
+	if not about.is_empty():
+		var a := UI.para(about, 16, UI.soft())
+		names.add_child(a)
 	add_child(head)
 	extra_head()
 	var x := UI.button("", func() -> void: closed.emit(), "Flat", "g_close")
@@ -53,7 +58,7 @@ func _ready() -> void:
 	var m := MarginContainer.new()
 	m.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	m.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	m.add_theme_constant_override("margin_right", 10)
+	m.add_theme_constant_override("margin_right", 12)
 	m.add_theme_constant_override("margin_bottom", 14)
 	scroll.add_child(m)
 	body = UI.vbox(10)
@@ -98,6 +103,9 @@ func _rebuild() -> void:
 	UI.clear(bar)
 	UI.clear(body)
 	build()
+	for box: Container in [bar, body]:		# a lone button is as wide as its words, not as the page
+		for b in box.get_children():
+			if b is Button and b.size_flags_horizontal == Control.SIZE_FILL: b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	if y > 0:
 		await get_tree().process_frame
 		scroll.scroll_vertical = y
@@ -116,17 +124,18 @@ func to_top() -> void:
 
 
 func tabs(names: Array, current: String, cb: Callable) -> Control:
-	var h := HFlowContainer.new()
-	h.add_theme_constant_override("h_separation", 6)
-	h.add_theme_constant_override("v_separation", 6)
-	for n: String in names:
-		h.add_child(UI.button(n, func() -> void: cb.call(n), "On" if n == current else ""))
-	return h
+	return UI.segments(names, current, cb)
 
 
 func section(text: String) -> void:
-	var l := UI.head(text, 23)
-	body.add_child(l)
+	var h := UI.hbox(12)
+	h.custom_minimum_size.y = UI.fs(23) * 1.9 if body.get_child_count() > 0 else 0.0
+	h.add_child(UI.head(text, 22))
+	var r := HSeparator.new()
+	r.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	r.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	h.add_child(r)
+	body.add_child(h)
 
 
 func note(text: String) -> void:

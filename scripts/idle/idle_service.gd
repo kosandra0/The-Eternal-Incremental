@@ -79,6 +79,9 @@ func calculate(elapsed: float) -> Dictionary:
 
 
 ## Builds the report for the time since the last snapshot, or {} when there is nothing to report.
+## Seconds away that are worth a report.
+const SHORTEST := 20.0
+
 func prepare(now: int = -1) -> Dictionary:
 	if now < 0:
 		now = int(Time.get_unix_time_from_system())
@@ -92,7 +95,7 @@ func prepare(now: int = -1) -> Dictionary:
 			state.bump("clock_anomalies")
 		take_snapshot(now)
 		return {}
-	if elapsed < 60.0:
+	if elapsed < SHORTEST:
 		return {}
 	var r := calculate(elapsed)
 	r["id"] = snap.id

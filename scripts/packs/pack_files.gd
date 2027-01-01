@@ -20,12 +20,16 @@ static func shelf(id: String) -> Dictionary:
 	return Content.packs.get(id, {})
 
 
-## The file of a pack if one is there, whether it is right or not.
-static func find(id: String) -> String:
-	for d: String in folders():
+## The file of a pack if one is there, whether it is right or not. A file of the right size goes before one from an earlier version.
+static func find(id: String, where: PackedStringArray = folders()) -> String:
+	var old := ""
+	for d: String in where:
 		var p := d.path_join(str(shelf(id).get("file", id)))
-		if FileAccess.file_exists(p): return p
-	return ""
+		if not FileAccess.file_exists(p): continue
+		var f := FileAccess.open(p, FileAccess.READ)
+		if f != null and f.get_length() == int(shelf(id).get("size", 0)): return p
+		if old.is_empty(): old = p
+	return old
 
 
 ## "" when the file is exactly the published one.

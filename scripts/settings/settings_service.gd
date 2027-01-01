@@ -15,6 +15,10 @@ const DEFS := {
 	"general.startup_page": ["enum", "battlefield", ["battlefield", "fighters", "upgrades", "research", "headquarters", "profile", "statistics"]],
 	"general.confirm_expensive": ["bool", true],
 	"general.welcome_back": ["bool", true],
+	"general.on_close": ["enum", "ask", ["ask", "tray", "quit"]],
+	"general.tray_icon": ["bool", true],
+	"general.tray_sound": ["bool", false],
+	"general.tray_seen": ["bool", false],
 	"general.compact_hud": ["bool", false],
 	"general.theme": ["name", "hearth"],
 	"general.buttons": ["name", "classic"],
@@ -22,7 +26,7 @@ const DEFS := {
 	"general.track": ["name", "road"],
 	"mods.on": ["dict", {}],
 	"general.theme_light": ["bool", true],
-	"graphics.resolution": ["enum", "native", ["native", "1280x720", "1366x768", "1600x900", "1920x1080", "2560x1440"]],
+	"graphics.resolution": ["enum", "native", ["native", "960x540", "1280x720", "1366x768", "1600x900", "1920x1080", "2560x1440", "3840x2160"]],
 	"graphics.window_mode": ["enum", "borderless", ["windowed", "borderless", "fullscreen"]],
 	"graphics.title_bar": ["bool", true],
 	"graphics.vsync": ["bool", true],
@@ -35,6 +39,7 @@ const DEFS := {
 	"graphics.shadow_distance": ["enum", "near", ["off", "near", "medium", "far"]],
 	"graphics.anti_aliasing": ["enum", "off", ["off", "fxaa", "msaa_2x", "msaa_4x"]],
 	"graphics.foliage_density": ["enum", "low", ["low", "medium", "high"]],
+	"graphics.animals": ["bool", true],
 	"graphics.particle_quality": ["enum", "low", ["off", "low", "medium", "high"]],
 	"graphics.model_detail": ["enum", "medium", ["low", "medium", "high"]],
 	"graphics.animation_detail": ["enum", "medium", ["low", "medium", "high"]],
@@ -87,6 +92,8 @@ const DEFS := {
 	"updates.auto": ["bool", false],
 }
 
+## Kept like settings, but shown in no list.
+const UNSEEN := ["controls.bindings", "general.tray_seen"]
 const PRESET_KEYS := ["graphics.texture_quality", "graphics.shadow_quality", "graphics.shadow_distance", "graphics.anti_aliasing",
 	"graphics.foliage_density", "graphics.particle_quality", "graphics.model_detail", "graphics.animation_detail", "graphics.bloom"]
 const PRESETS := {
@@ -106,7 +113,7 @@ const ACTIONS := {
 	"cam_reset": ["Reset camera", KEY_HOME], "focus_boss": ["Focus boss", KEY_F],
 	"hide_ui": ["Hide or show the interface", KEY_H],
 	"open_fighters": ["Fighters", KEY_F1], "open_formation": ["Formation", KEY_F2], "open_upgrades": ["Upgrades", KEY_F3], "open_buildings": ["Buildings", KEY_F4],
-	"open_research": ["Research", KEY_F5], "open_modes": ["Modes", KEY_F6], "open_settings": ["Settings", KEY_F10],
+	"open_research": ["Research", KEY_F5], "open_modes": ["Modes", KEY_F6], "open_settings": ["Settings", KEY_F10], "open_help": ["Guide", KEY_G],
 }
 
 var values: Dictionary = {}

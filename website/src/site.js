@@ -6,7 +6,7 @@ const less=matchMedia("(prefers-reduced-motion:reduce)").matches;let said=null;t
 const calm=said?said==="off":less;document.documentElement.classList.toggle("calm",calm);
 const choose=v=>{try{localStorage.setItem("movement",v)}catch{}location.reload()};
 $$(".move").forEach(b=>{b.textContent=calm?"Turn animations on":"Turn animations off";b.onclick=()=>choose(calm?"on":"off")});
-if(calm&&!said){const b=document.createElement("button");b.className="btn wake";b.textContent="Turn animations on";b.onclick=()=>choose("on");const row=$(".hero .row"),lead=$(".scene .lead");row?row.append(b):lead?lead.after(b):0}
+if(calm&&!said){const b=document.createElement("button");b.className="btn wake";b.textContent="Turn animations on";b.onclick=()=>choose("on");const row=$(".crest .row"),lead=$(".scene .lead");row?row.append(b):lead?lead.after(b):0}
 
 /* petals over the meadow, sparks in the evening; whatever is out of sight rests */
 const KIND={land:["#fff3e2","#f6bfcb","#ffd9a0","#d6ea9a"],air:["#fff","#f6bfcb","#fbe3a6"],dusk:[""],night:[""],grove:["#d6ea9a","#ffd9a0","#9cc95c"],pack:[""]};
@@ -24,9 +24,8 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("open
 /* silent films play only while they can be seen */
 const see=new IntersectionObserver(l=>l.forEach(x=>{const v=x.target;if(x.isIntersecting&&!calm&&!v.dataset.off)v.play().catch(()=>{});else v.pause()}),{threshold:.15});
 $$("video[data-loop]").forEach(v=>see.observe(v));
-const quiet=$(".quiet");
-if(quiet){const v=$(".hero video"),draw=()=>{const p=v.paused;quiet.innerHTML=p?'<svg viewBox="0 0 10 10"><path d="M2 0l8 5-8 5z"/></svg>':'<svg viewBox="0 0 10 10"><path d="M1 0h3v10H1zM6 0h3v10H6z"/></svg>';quiet.setAttribute("aria-label",p?"Play the background film":"Pause the background film")};
- v.onplay=v.onpause=draw;draw();quiet.onclick=()=>{if(v.paused){delete v.dataset.off;v.play()}else{v.dataset.off=1;v.pause()}}}
+$$(".quiet").forEach(quiet=>{const v=$("video",quiet.parentElement),what=quiet.parentElement.matches(".frame")?"moving logo":"background film",draw=()=>{const p=v.paused;quiet.innerHTML=p?'<svg viewBox="0 0 10 10"><path d="M2 0l8 5-8 5z"/></svg>':'<svg viewBox="0 0 10 10"><path d="M1 0h3v10H1zM6 0h3v10H6z"/></svg>';quiet.setAttribute("aria-label",(p?"Play the ":"Pause the ")+what)};
+ v.onplay=v.onpause=draw;draw();quiet.onclick=()=>{if(v.paused){delete v.dataset.off;v.play()}else{v.dataset.off=1;v.pause()}}});
 
 /* the long film */
 const film=$("#film");

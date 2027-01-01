@@ -5,6 +5,7 @@ extends CanvasLayer
 
 const HEIGHT := 38.0
 const GRIP := 6.0
+const CORNER := 20.0
 
 static var it: TitleBar
 
@@ -17,6 +18,7 @@ var _screens: Array[Control] = []
 var _restore := Rect2i()			# where the window was before it was maximised
 var _zoomed := false
 var _veiled := false
+var _stowed := false				# the window is the small card of the tray
 var _pressed_at := Vector2.INF
 
 
@@ -41,6 +43,13 @@ static func attach(c: Control) -> void:
 	if it.is_inside_tree(): it.paint.call_deferred()
 
 
+## Gone while the game is in the system tray.
+static func stow(on: bool) -> void:
+	if it == null or not is_instance_valid(it): return
+	it._stowed = on
+	if it._root != null: it._root.visible = not on
+
+
 ## Hidden together with the rest of the interface.
 static func veil(on: bool) -> void:
 	if it == null or not is_instance_valid(it): return
@@ -60,8 +69,26 @@ func _ready() -> void:
 			_zoomed = false
 			paint.call_deferred()
 		elif k in ["general.theme", "general.text_size", "general.*", "accessibility.high_contrast", "accessibility.large_text", "accessibility.*"]: paint.call_deferred())
+	get_window().size_changed.connect(round_off)
 	get_window().focus_entered.connect(_dim.bind(false))
 	get_window().focus_exited.connect(_dim.bind(true))
+
+
+## Cuts the corners of the window round. Only a window in the game's own frame has them; a maximised one fills its edges.
+static func round_off() -> void:
+	if DisplayServer.get_name() == "headless": return
+	var w := (Engine.get_main_loop() as SceneTree).root
+	var on := Tray.on or wanted() and w.mode == Window.MODE_WINDOWED and not (is_instance_valid(it) and it._zoomed)
+	var shape := corners(Vector2(w.size), CORNER) if on else PackedVector2Array()
+	DisplayServer.window_set_mouse_passthrough(shape)
+
+
+## The outline of a rectangle with round corners of `r` pixels.
+static func corners(s: Vector2, r: float) -> PackedVector2Array:
+	var out := PackedVector2Array()
+	for c: Array in [[Vector2(r, r), PI], [Vector2(s.x - r, r), PI * 1.5], [Vector2(s.x - r, s.y - r), 0.0], [Vector2(r, s.y - r), PI * 0.5]]:
+		for i in 13: out.append(c[0] + Vector2.from_angle(c[1] + PI * 0.5 * i / 12.0) * r)
+	return out
 
 
 func _show() -> void:
@@ -188,6 +215,7 @@ func toggle() -> void:
 		if r.size == DisplayServer.screen_get_size(w.current_screen): r.size.y -= 1		# a taskbar that hides itself needs a line to come back
 		w.position = r.position
 		w.size = r.size
+	round_off()
 	_max.tooltip_text = "Restore" if _zoomed else "Maximise"
 	_max.queue_redraw()
 	_show()

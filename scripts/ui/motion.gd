@@ -4,8 +4,6 @@ extends RefCounted
 ## Works on the visual offset transform, so neither the layout nor the clickable area moves.
 
 const LIFT := Vector2(0, -1.5)
-const TURN := 0.055			# about three degrees
-const SEQ := [1.0, -0.8, 0.35, 0.0]
 
 
 static func wire(b: BaseButton) -> void:
@@ -38,11 +36,14 @@ static func _rise(b: BaseButton) -> void:
 	var t := _tween(b)
 	t.tween_property(b, "offset_transform_position", LIFT, 0.12)
 	t.tween_property(b, "offset_transform_scale", Vector2.ONE * (1.015 if b.size.x > 160.0 else 1.025), 0.12)
-	_wobble(b)
+	var i := _icon(b as Button)
+	if i != null: i.wake()
 
 
 static func _rest(b: BaseButton) -> void:
 	if not b.is_inside_tree(): return
+	var i := _icon(b as Button)
+	if i != null and not (b.is_hovered() or b.has_focus(true)): i.sleep()		# a click leaves an unseen focus behind
 	if still():
 		b.offset_transform_position = Vector2.ZERO
 		b.offset_transform_scale = Vector2.ONE
@@ -60,17 +61,5 @@ static func _press(b: BaseButton) -> void:
 	t.tween_property(b, "offset_transform_scale", Vector2.ONE * 0.985, 0.05)
 
 
-## One short swing of the icon. The label is drawn by the button itself and stays where it is.
-static func _wobble(b: BaseButton) -> void:
-	var i := _icon(b as Button)
-	if i == null: return
-	var old: Variant = i.get_meta("wb") if i.has_meta("wb") else null
-	if old is Tween and (old as Tween).is_running(): return
-	var t := i.create_tween()
-	i.set_meta("wb", t)
-	for a: float in SEQ:
-		t.tween_property(i, "rotation", TURN * a, 0.07).set_trans(Tween.TRANS_SINE)
-
-
-static func _icon(b: Button) -> TextureRect:
+static func _icon(b: Button) -> LiveIcon:
 	return (b as GameButton).face if b is GameButton else null

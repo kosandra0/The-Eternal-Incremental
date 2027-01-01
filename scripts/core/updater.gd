@@ -278,7 +278,7 @@ func restart() -> void:
 	if Game.running: Game.save_now("update")
 	Settings.save_file()
 	OS.set_restart_on_exit(true, OS.get_cmdline_args() if OS.get_cmdline_user_args().is_empty() else OS.get_cmdline_args() + PackedStringArray(["--"]) + OS.get_cmdline_user_args())
-	get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
+	Game.close()
 
 
 func _say(text: String, to: int = -1) -> void:

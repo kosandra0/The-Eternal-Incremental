@@ -66,6 +66,7 @@ var links: Dictionary = {}			# where the website is, once there is one
 var _added: Array = []				# [dictionary, key] of everything that came with packs
 var people: Dictionary = {}			# visitors along the road
 var achievements: Array = []
+var guide: Array = []				# topics of the guide
 var patch_notes: Array = []
 var load_errors: PackedStringArray = []
 
@@ -165,6 +166,7 @@ func _enter_tree() -> void:
 		relics[f.id] = f
 	relic_bonds = relic_data.get("bonds", [])
 	achievements = _json("res://data/achievements/achievements.json").get("achievements", [])
+	guide = _json("res://data/guide/guide.json").get("topics", [])
 	patch_notes = _json("res://data/patch_notes/patch_notes.json").get("entries", [])
 
 

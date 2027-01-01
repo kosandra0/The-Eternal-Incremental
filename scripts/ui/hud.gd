@@ -3,12 +3,15 @@ extends Control
 ## Everything that is always on screen: resources, wave state, boss bar, squad, controls, goals and messages.
 
 const MATERIALS := ["timber", "stone", "iron", "arcane_dust"]
-const PANEL_W := 640.0
+const PANEL_W := 776.0		# the list of pages (116) and the page itself
+const TOP_H := 58.0
+const RAIL_W := 104.0
 
 var field: Battlefield
 var current := ""
 var panel: PanelContainer
 var stage: Control
+var guide: GuideHand
 
 var _money: Dictionary = {}
 var _rate: Label
@@ -30,7 +33,7 @@ var _squad_views: Array = []
 var _speed: GameButton
 var _speeds: SpeedPanel
 var _drawer: ResourceDrawer
-var _subnav: HFlowContainer
+var _subnav: VBoxContainer
 var _dock: VBoxContainer
 var _last_page: Dictionary = {}		# group -> page last opened there
 var _note_dots: Dictionary = {}		# page -> true when something can be done there
@@ -47,7 +50,9 @@ var _goal_text: Label
 var _goal_row: HBoxContainer
 var _goal_go: Button
 var _goal_skip: Button
+var _goal_steps: HBoxContainer
 var _toasts: VBoxContainer
+var _foot: VBoxContainer			# squad and battle bar; messages stay above it
 var _fps: Label
 var _banner: Label
 var _leave: Button
@@ -72,8 +77,8 @@ func _ready() -> void:
 	_build_rail()
 	stage = Control.new()
 	stage.set_anchors_preset(Control.PRESET_FULL_RECT)
-	stage.offset_left = 96
-	stage.offset_top = 54
+	stage.offset_left = RAIL_W
+	stage.offset_top = TOP_H
 	stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(stage)
 	_build_wave()
@@ -121,8 +126,10 @@ func _ready() -> void:
 	add_child(_speeds)
 	_drawer = ResourceDrawer.new(self)
 	_drawer.visible = false
-	_drawer.position = Vector2(108, 58)
+	_drawer.position = Vector2(RAIL_W + 12, TOP_H + 10)
 	add_child(_drawer)
+	guide = GuideHand.new(self)
+	add_child(guide)
 	_goal_small = Game.state != null and Game.state.flags.get("goal_small", false)
 	_refresh()
 	_refresh_slow()
@@ -130,42 +137,41 @@ func _ready() -> void:
 
 # --- construction ----------------------------------------------------------------------
 
-func _panel_box(bg: Color = UI.PAPER, r: int = 12, mx: int = 10, my: int = 6) -> StyleBoxFlat:
-	var s := UI.box(bg, UI.BROWN, 3, r, mx, my)
-	s.shadow_color = Color(0.1, 0.06, 0.03, 0.28)
-	s.shadow_size = 5
-	s.shadow_offset = Vector2(0, 2)
-	return s
+func _panel_box(bg: Color = UI.PAPER, r: int = 16, mx: int = 10, my: int = 8) -> StyleBoxFlat:
+	return UI.sheet(bg, r, mx, my)
+
+
+## Gives a control a name the guide can point at.
+func mark(c: Control, id: String) -> Control:
+	c.set_meta("guide", id)
+	return c
 
 
 func _build_top() -> void:
 	var p := PanelContainer.new()
-	var s := UI.box(UI.PAPER, UI.BROWN, 0, 0, 14, 4)
-	s.border_width_bottom = 3
+	var s := UI.box(UI.PAPER, Color(UI.BROWN, 0.5), 0, 0, 14, 4)
+	s.border_width_bottom = 1
+	s.shadow_color = Color(0.09, 0.06, 0.03, 0.26)
+	s.shadow_size = 7
 	p.add_theme_stylebox_override("panel", s)
 	p.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	p.custom_minimum_size.y = 50
+	p.custom_minimum_size.y = TOP_H
+	p.z_index = 2
 	add_child(p)
-	var h := UI.hbox(16)
+	var h := UI.hbox(9)
 	_top_row = h
 	p.add_child(h)
-	h.add_child(_currency("coins", 30, 25))
-	_rate = UI.label("", 17, UI.soft())
-	UI.tip(_rate, "Average income of the last waves, before offline efficiency")
-	h.add_child(_rate)
-	_rate.custom_minimum_size.x = 84
-	h.add_child(_currency("fighter_xp", 28, 22))
-	h.add_child(_currency("training_manuals", 28, 22))
-	h.add_child(_currency("gems", 28, 22))
-	var sep := VSeparator.new()
-	h.add_child(sep)
-	_mats = UI.hbox(14)
+	h.add_child(_currency("coins", 34, 25))
+	h.add_child(_currency("fighter_xp", 27, 20))
+	h.add_child(_currency("training_manuals", 27, 20))
+	h.add_child(_currency("gems", 27, 20))
+	_mats = UI.hbox(9)
 	h.add_child(_mats)
 	for m: String in MATERIALS:
-		_mats.add_child(_currency(m, 26, 20))
-	var more := UI.button("All", func() -> void: toggle_drawer(), "Flat", "g_plus")
-	more.tooltip_text = "Every resource: exact amounts, sources and uses"
-	h.add_child(more)
+		_mats.add_child(_currency(m, 27, 20))
+	var more := UI.button("All", func() -> void: toggle_drawer(), "Flat", "g_chest")
+	more.tooltip_text = "Every resource: exact amounts, where it comes from and what it is for"
+	h.add_child(mark(more, "resources"))
 	h.add_child(UI.gap())
 	if not Game.practice.is_empty():
 		var pr := UI.button("Practice", func() -> void: toggle("practice"), "On")
@@ -173,65 +179,90 @@ func _build_top() -> void:
 		h.add_child(pr)
 	_saved = UI.label("", 16, UI.soft())
 	h.add_child(_saved)
-	_fps = UI.label("", 17, UI.soft())
+	_fps = UI.label("", 16, UI.soft())
 	h.add_child(_fps)
+	var ask := UI.button("Guide", func() -> void: toggle("help"), "", "pg_help", 28)
+	ask.tooltip_text = "Search anything. The hand shows you how it is done (%s)" % Settings.key_name("open_help")
+	h.add_child(mark(ask, "guide"))
 	var eye := UI.button("", func() -> void: hide_asked.emit(), "Flat", "g_eye_off")
 	eye.name = "HideButton"
 	eye.tooltip_text = "Hide the interface and watch the village (%s)" % Settings.key_name("hide_ui")
-	h.add_child(eye)
-	var log_b := UI.button("", func() -> void: toggle("updates"), "Flat", "g_bell")
+	h.add_child(mark(eye, "hide"))
+	var log_b := UI.button("", func() -> void: toggle("updates"), "Flat", "pg_updates", 28)
 	log_b.tooltip_text = "Update log"
-	h.add_child(log_b)
+	h.add_child(mark(log_b, "updates"))
 	var set_b := UI.button("", func() -> void: toggle("settings"), "Flat", "nav_settings", 30)
 	set_b.tooltip_text = "Settings (%s)" % Settings.key_name("open_settings")
-	h.add_child(set_b)
-	h.add_child(UI.button("Menu", func() -> void: Events.open_screen.emit("menu", null), "Flat", "g_menu"))
+	h.add_child(mark(set_b, "settings"))
+	h.add_child(mark(UI.button("Menu", func() -> void: Events.open_screen.emit("menu", null), "Flat", "g_menu"), "menu"))
 
 
-func _currency(id: String, px: int, fs: int) -> HBoxContainer:
-	var h := UI.hbox(5)
-	h.mouse_filter = Control.MOUSE_FILTER_STOP
-	h.add_child(UI.icon(id, px))
-	var l := UI.label("0", fs, null, true)
-	l.custom_minimum_size.x = UI.fs(fs) * (3.9 if id == "coins" else 2.9)
-	h.add_child(l)
-	_money[id] = [l, null, h]
-	h.gui_input.connect(func(e: InputEvent) -> void:
+## One resource in the top bar. Coins are larger and carry the income under the amount.
+func _currency(id: String, px: int, fs: int) -> PanelContainer:
+	var p := UI.pill(id, px, "0", fs)
+	p.mouse_filter = Control.MOUSE_FILTER_STOP
+	var l: Label = p.get_meta("label")
+	l.custom_minimum_size.x = UI.fs(fs) * (3.3 if id == "coins" else 2.5)
+	if id == "coins":
+		p.add_theme_stylebox_override("panel", UI.box(UI.PAPER, UI.PAPER, 0, 0, 2, 0))
+		var row := l.get_parent()
+		var v := VBoxContainer.new()
+		v.add_theme_constant_override("separation", -4)
+		v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.remove_child(l)
+		row.add_child(v)
+		v.add_child(l)
+		_rate = UI.label("", 15, UI.GREEN.darkened(0.1), true)
+		UI.tip(_rate, "Average income of the last waves, before offline efficiency")
+		v.add_child(_rate)
+	_money[id] = [l, null, p]
+	mark(p, "res_" + id)
+	p.gui_input.connect(func(e: InputEvent) -> void:
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_RIGHT and Settings.get_value("game.exact_value_copy"):
 			DisplayServer.clipboard_set(NumberFormat.fmt(Game.economy.balance(id), 0, 2))
-			toast("%s copied in full" % Content.currency_name(id), "info"))
-	return h
+			toast("%s copied in full" % Content.currency_name(id), "info")
+		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			_drawer.show_one(id))
+	return p
 
 
 func _build_rail() -> void:
 	var p := PanelContainer.new()
-	var s := UI.box(UI.PAPER, UI.BROWN, 0, 0, 6, 6)
-	s.border_width_right = 3
+	var s := UI.box(UI.PAPER, Color(UI.BROWN, 0.5), 0, 0, 6, 8)
+	s.border_width_right = 1
+	s.shadow_color = Color(0.09, 0.06, 0.03, 0.24)
+	s.shadow_size = 7
 	p.add_theme_stylebox_override("panel", s)
 	p.set_anchors_preset(Control.PRESET_LEFT_WIDE)
-	p.offset_top = 50
-	p.offset_right = 96
+	p.offset_top = TOP_H
+	p.offset_right = RAIL_W
+	p.z_index = 1
 	add_child(p)
 	var sc := ScrollContainer.new()
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	p.add_child(sc)
-	var v := UI.vbox(3)
+	var v := UI.vbox(6)
 	sc.add_child(v)
 	for g: String in Pages.GROUPS:
 		var r: Array = Pages.GROUPS[g]
-		var b := UI.button(r[0], func() -> void: toggle_group(g), "Rail", r[1], 46)
-		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
-		b.custom_minimum_size = Vector2(82, 96)
-		b.add_theme_font_size_override("font_size", mini(UI.fs(18), 20))
-		b.add_theme_constant_override("h_separation", 0)
+		var b := _nav_button(r[0], r[1], 54, 102, func() -> void: toggle_group(g))
 		b.tooltip_text = "%s: %s" % [r[0], ", ".join(r[2].map(func(p: String) -> String: return Pages.ALL[p][0]))]
-		v.add_child(b)
+		v.add_child(mark(b, "group_" + g))
 		_rail[g] = b
 		var dot := _make_dot()
 		b.add_child(dot)
 		_dots[g] = dot
+
+
+## A picture with its name below, for the menu on the left and the list of pages.
+func _nav_button(text: String, ic: String, px: int, h: int, cb: Callable) -> GameButton:
+	var b := UI.button(text, cb, "Nav", ic, px)
+	b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+	b.custom_minimum_size = Vector2(90, h)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return b
 
 
 ## Far along the road the numbers grow wide. What can also be read under "All" makes room, so that the menu never leaves the screen.
@@ -263,154 +294,212 @@ func _make_dot() -> Panel:
 func _build_wave() -> void:
 	var v := VBoxContainer.new()
 	_top = v
-	v.add_theme_constant_override("separation", 6)
+	v.add_theme_constant_override("separation", 8)
 	v.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	v.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	v.offset_top = 8
+	v.offset_top = 12
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stage.add_child(v)
 	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", _panel_box(UI.PAPER, 12, 18, 6))
+	p.add_theme_stylebox_override("panel", _panel_box(UI.PAPER, 18, 22, 8))
 	p.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	p.custom_minimum_size.x = 330
-	v.add_child(p)
-	var b := UI.vbox(2)
+	p.custom_minimum_size.x = 340
+	v.add_child(mark(p, "wave"))
+	var b := UI.vbox(1)
 	p.add_child(b)
-	_wave_title = UI.head("Wave 1", 27)
+	_wave_title = UI.head("Wave 1", 28)
 	_wave_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	b.add_child(_wave_title)
 	_wave_sub = UI.label("", 17, UI.soft())
 	_wave_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	b.add_child(_wave_sub)
-	_wave_bar = UI.bar(UI.GOLD, 10)
+	_wave_bar = UI.bar(UI.GOLD, 9)
 	b.add_child(_wave_bar)
 	_boss_box = PanelContainer.new()
-	_boss_box.add_theme_stylebox_override("panel", _panel_box(Color("#43291f"), 12, 16, 8))
-	_boss_box.custom_minimum_size.x = 560
-	v.add_child(_boss_box)
-	var bb := UI.vbox(4)
+	_boss_box.add_theme_stylebox_override("panel", _panel_box(Color("#3a221a"), 18, 18, 10))
+	_boss_box.custom_minimum_size.x = 540
+	v.add_child(mark(_boss_box, "boss"))
+	var bb := UI.vbox(5)
 	_boss_box.add_child(bb)
 	var h := UI.hbox(8)
 	bb.add_child(h)
-	h.add_child(UI.icon("boss_sigils", 26))
+	h.add_child(UI.icon("boss_sigils", 30))
 	_boss_name = UI.on_dark(UI.head("", 23), 0)
 	h.add_child(_boss_name)
 	h.add_child(UI.gap())
-	_boss_hp = UI.on_dark(UI.label("", 19, null, true), 0)
+	_boss_hp = UI.on_dark(UI.label("", 20, null, true), 0)
 	h.add_child(_boss_hp)
-	_boss_bar = UI.bar(Color("#c8452f"), 18)
+	_boss_bar = UI.bar(Color("#d24c34"), 16)
+	_boss_bar.add_theme_stylebox_override("background", UI.box(Color("#241410"), Color("#6b4536"), 1, 8, 0, 0))
 	bb.add_child(_boss_bar)
 	_boss_text = UI.on_dark(UI.label("", 17), 0)
+	_boss_text.add_theme_color_override("font_color", Color("#ecd9c0"))
 	_boss_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	bb.add_child(_boss_text)
 	_boss_box.visible = false
 
 
+## A group of controls that belong together, on a sheet of its own.
+func _island(sep: int = 6) -> HBoxContainer:
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", _panel_box(UI.PAPER, 18, 10, 8))
+	var h := UI.hbox(sep)
+	p.add_child(h)
+	return h
+
+
+## The battle bar: the gate, the clock, the three commander skills and the way ahead. With a page open it wraps into two rows.
 func _build_bottom() -> void:
 	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 6)
+	v.add_theme_constant_override("separation", 8)
 	v.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	v.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	v.offset_bottom = -8
+	v.offset_bottom = -12
 	v.offset_left = 10
 	v.offset_right = -10
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stage.add_child(v)
 	_squad = HFlowContainer.new()
 	_squad.alignment = FlowContainer.ALIGNMENT_CENTER
-	_squad.add_theme_constant_override("h_separation", 5)
-	_squad.add_theme_constant_override("v_separation", 5)
+	_squad.add_theme_constant_override("h_separation", 6)
+	_squad.add_theme_constant_override("v_separation", 6)
 	_squad.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	v.add_child(_squad)
-	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", _panel_box())
-	p.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	v.add_child(p)
-	var h := UI.hbox(5)
-	p.add_child(h)
+	v.add_child(mark(_squad, "squad"))
+	_foot = v
+	var flow := HFlowContainer.new()
+	flow.alignment = FlowContainer.ALIGNMENT_CENTER
+	flow.last_wrap_alignment = FlowContainer.LAST_WRAP_ALIGNMENT_CENTER
+	flow.add_theme_constant_override("h_separation", 8)
+	flow.add_theme_constant_override("v_separation", 8)
+	flow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(flow)
+	# the gate
+	var h := _island(9)
+	flow.add_child(mark(h.get_parent(), "gate"))
+	h.add_child(UI.icon("pg_gate", 46))
+	var g := UI.vbox(1)
+	g.custom_minimum_size.x = 138
+	g.alignment = BoxContainer.ALIGNMENT_CENTER
+	h.add_child(g)
+	_gate_text = UI.label("Gate", 18, null, true)
+	g.add_child(_gate_text)
+	_gate = UI.bar(UI.GREEN, 12)
+	g.add_child(_gate)
+	_dps = UI.label("", 16, UI.soft())
+	g.add_child(_dps)
+	UI.tip(h.get_parent(), "If the gate falls, you drop back one wave. Nothing else is lost.\nRaise it in Growth, Buildings.")
+	# the clock
+	h = _island()
+	flow.add_child(h.get_parent())
 	_pause = UI.button("", func() -> void: toggle_pause(), "", "g_pause")
-	h.add_child(_pause)
-	_speed = UI.button("1×", func() -> void: toggle_speeds(), "", "g_up")
-	_speed.custom_minimum_size.x = 92
-	h.add_child(_speed)
-	h.add_child(VSeparator.new())
+	_pause.custom_minimum_size = Vector2(54, 62)
+	h.add_child(mark(_pause, "pause"))
+	_speed = UI.button("1×", func() -> void: toggle_speeds(), "", "g_up", 18)
+	_speed.custom_minimum_size = Vector2(88, 62)
+	h.add_child(mark(_speed, "speed"))
+	# the skills
+	h = _island()
+	flow.add_child(mark(h.get_parent(), "skills"))
 	for id: String in Game.SKILLS:
 		var sk: Dictionary = Game.SKILLS[id]
-		var b := UI.button("", func() -> void: use_skill(id), "", "skill_" + id, 40)
-		b.custom_minimum_size = Vector2(56, 54)
-		var cover := ColorRect.new()
-		cover.color = Color(0.2, 0.13, 0.09, 0.62)
+		var key := Settings.key_name({"rally": "skill_1", "star": "skill_2", "mend": "skill_3"}[id])
+		var b := UI.button({"rally": "Rally", "star": "Star", "mend": "Mend"}[id], func() -> void: use_skill(id), "Rail", "skill_" + id, 34)
+		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+		b.add_theme_font_size_override("font_size", mini(UI.fs(15), 18))
+		b.add_theme_constant_override("h_separation", 0)
+		b.add_theme_stylebox_override("normal", UI.box(UI.DEEP.lerp(UI.CARD, 0.4), Color(UI.LINE, 0.8), 1, 12, 4, 4))
+		b.custom_minimum_size = Vector2(90, 62)		# wide enough for the key beside the picture
+		var cover := Panel.new()
+		cover.add_theme_stylebox_override("panel", UI.box(Color(0.16, 0.1, 0.07, 0.66), Color.TRANSPARENT, 0, 11, 0, 0))
 		cover.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		cover.set_anchors_preset(Control.PRESET_FULL_RECT)
 		b.add_child(cover)
-		var l := UI.on_dark(UI.label("", 22, null, true))
+		var l := UI.on_dark(UI.label("", 26, null, true))
 		l.set_anchors_preset(Control.PRESET_FULL_RECT)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(l)
-		b.tooltip_text = "%s (%s)\n%s\nRecharge %d s" % [sk.name, Settings.key_name({"rally": "skill_1", "star": "skill_2", "mend": "skill_3"}[id]), sk.text, int(sk.cd)]
-		h.add_child(b)
+		b.add_child(_key_cap(key))
+		b.tooltip_text = "%s (%s)\n%s\nRecharge %d s" % [sk.name, key, sk.text, int(sk.cd)]
+		h.add_child(mark(b, "skill_" + id))
 		_skills[id] = [b, cover, l]
-	h.add_child(VSeparator.new())
+	# the way ahead
+	h = _island()
+	flow.add_child(h.get_parent())
 	_prev = UI.button("", func() -> void: Game.go_to_wave(Game.state.wave - 1), "", "g_back")
 	_prev.tooltip_text = "Go back one wave to earn safely"
-	h.add_child(_prev)
+	h.add_child(mark(_prev, "prev"))
 	_next = UI.button("Next wave", func() -> void: Game.request_advance(), "Terra", "g_next")
 	_next.tooltip_text = "Advance as soon as this wave is clear (%s)" % Settings.key_name("advance")
-	_next.custom_minimum_size.x = 142
-	h.add_child(_next)
+	_next.custom_minimum_size.x = 156
+	h.add_child(mark(_next, "next"))
 	_auto = UI.button("Auto", func() -> void:
 		Settings.set_value("game.auto_wave", not Settings.get_value("game.auto_wave"))
 		Game.hold = false, "", "g_auto")
 	_auto.tooltip_text = "Advance automatically after each clear (%s). Pauses after a defeat until you press Next wave." % Settings.key_name("auto_wave")
-	h.add_child(_auto)
+	h.add_child(mark(_auto, "auto"))
 	_leave = UI.button("End run", func() -> void:
 		Dialog.confirm(self, "End this run?", "You keep every reward earned so far.", "End run", Game.abandon_run, "Terra", true), "Terra", "g_close")
-	h.add_child(_leave)
-	var g := UI.vbox(1)
-	g.custom_minimum_size.x = 112
-	h.add_child(g)
-	_gate_text = UI.label("Gate", 16)
-	g.add_child(_gate_text)
-	_gate = UI.bar(UI.GREEN, 12)
-	g.add_child(_gate)
-	UI.tip(g, "If the gate falls, you drop back one wave. Nothing else is lost.\nRaise it in Buildings.")
-	_dps = UI.label("", 16, UI.soft())
-	g.add_child(_dps)
-	for c in h.get_children():
-		(c as Control).size_flags_vertical = Control.SIZE_FILL
+	h.add_child(mark(_leave, "leave"))
+	for c: Control in [_prev, _next, _auto, _leave]:
+		c.custom_minimum_size.y = 62
+	for c: Node in flow.get_children():
+		for b: Node in c.get_child(0).get_children(): (b as Control).size_flags_vertical = Control.SIZE_FILL if b is BaseButton else Control.SIZE_SHRINK_CENTER
+
+
+## The key that does the same, as a small cap in the corner of a button.
+func _key_cap(key: String) -> PanelContainer:
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", UI.box(UI.BROWN if not UI.dark else UI.DEEP.darkened(0.3), Color(1, 1, 1, 0.25), 1, 6, 5, 0))
+	var l := UI.on_dark(UI.label(key, 13, null, true), 0)
+	p.add_child(l)
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.position = Vector2(4, 3)
+	return p
 
 
 func _build_goal() -> void:
 	_goal = PanelContainer.new()
-	_goal.add_theme_stylebox_override("panel", _panel_box(UI.CARD, 12, 14, 10))
-	_goal.position = Vector2(10, 8)
-	_goal.custom_minimum_size.x = 286
+	_goal.add_theme_stylebox_override("panel", _panel_box(UI.CARD, 18, 16, 12))
+	_goal.position = Vector2(12, 12)
+	_goal.custom_minimum_size.x = 300
 	_goal.minimum_size_changed.connect(func() -> void: _goal.reset_size.call_deferred())		# the text is measured a frame later; the card shrinks with it
-	stage.add_child(_goal)
-	var v := UI.vbox(5)
+	stage.add_child(mark(_goal, "goal"))
+	var v := UI.vbox(6)
 	_goal.add_child(v)
 	var gh := UI.hbox(6)
 	v.add_child(gh)
 	_goal_title = UI.head("", 22)
+	_goal_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_goal_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	gh.add_child(_goal_title)
 	_goal_min = UI.button("", func() -> void:
 		_goal_small = not _goal_small
 		Game.state.flags["goal_small"] = _goal_small
-		_refresh_slow(), "Flat", "g_minus")
+		_refresh_slow(), "Flat", "g_minus", 16)
 	_goal_min.custom_minimum_size = Vector2(34, 30)
+	_goal_min.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	_goal_min.tooltip_text = "Smaller or larger card"
 	gh.add_child(_goal_min)
 	_goal_text = UI.para("", 18, UI.soft())
 	v.add_child(_goal_text)
+	_goal_steps = UI.hbox(5)
+	v.add_child(_goal_steps)
+	for i in Tutorial.STEPS.size():
+		var d := Panel.new()
+		d.custom_minimum_size = Vector2(0, 6)
+		d.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_goal_steps.add_child(d)
 	var h := UI.hbox(6)
 	_goal_row = h
 	v.add_child(h)
 	_goal_go = UI.button("Show me", func() -> void:
-		var s: String = Tutorial.card().screen
-		if not s.is_empty(): open(s), "Green")
-	h.add_child(_goal_go)
+		var c := Tutorial.card()
+		if c.has("lesson"): guide.lesson(c)
+		elif not (c.screen as String).is_empty(): open(c.screen), "Green", "g_hand")
+	h.add_child(mark(_goal_go, "show_me"))
 	h.add_child(UI.gap())
 	_goal_skip = UI.button("Skip lessons", func() -> void:
 		Tutorial.skip()
@@ -421,23 +510,38 @@ func _build_goal() -> void:
 
 func _build_panel() -> void:
 	panel = PanelContainer.new()
-	var s := UI.box(UI.PAPER, UI.BROWN, 0, 0, 18, 12)
-	s.border_width_left = 4
-	s.shadow_color = Color(0.1, 0.06, 0.03, 0.3)
-	s.shadow_size = 10
+	var s := UI.box(UI.PAPER, Color(UI.BROWN, 0.5), 0, 0, 0, 0)
+	s.border_width_left = 1
+	s.shadow_color = Color(0.09, 0.06, 0.03, 0.34)
+	s.shadow_size = 14
 	panel.add_theme_stylebox_override("panel", s)
 	panel.set_anchors_preset(Control.PRESET_RIGHT_WIDE)
-	panel.offset_top = 50
+	panel.offset_top = TOP_H
 	panel.offset_left = 0
 	panel.offset_right = PANEL_W
 	panel.visible = false
 	add_child(panel)
+	var row := UI.hbox(0)
+	panel.add_child(row)
+	# the pages of this group
+	var side := PanelContainer.new()
+	var ss := UI.box(UI.DEEP.lerp(UI.PAPER, 0.45), Color(UI.LINE, 0.5), 0, 0, 6, 10)
+	ss.border_width_right = 1
+	side.add_theme_stylebox_override("panel", ss)
+	side.custom_minimum_size.x = 116
+	row.add_child(side)
+	var sc := ScrollContainer.new()
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	side.add_child(sc)
+	_subnav = UI.vbox(4)
+	sc.add_child(_subnav)
+	var m := MarginContainer.new()
+	m.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for e: Array in [["left", 20], ["right", 10], ["top", 14], ["bottom", 0]]: m.add_theme_constant_override("margin_" + str(e[0]), e[1])
+	row.add_child(m)
 	_dock = UI.vbox(8)
-	panel.add_child(_dock)
-	_subnav = HFlowContainer.new()
-	_subnav.add_theme_constant_override("h_separation", 5)
-	_subnav.add_theme_constant_override("v_separation", 5)
-	_dock.add_child(_subnav)
+	m.add_child(_dock)
 
 
 # --- panels ------------------------------------------------------------------------------
@@ -452,7 +556,13 @@ func _best_page(g: String) -> String:
 	var list: Array = Pages.GROUPS[g][2]
 	for p: String in list:
 		if _note_dots.get(p, false): return p
-	return {"battle": "formation", "system": "settings", "world": "modes"}.get(g, list[0])
+	return {"system": "settings", "world": "modes"}.get(g, list[0])
+
+
+## Puts away the small sheets, so that the hand can reach everything.
+func close_sheets() -> void:
+	_drawer.hide()
+	_speeds.hide()
 
 
 func toggle_drawer() -> void:
@@ -499,7 +609,9 @@ func open(id: String, arg: Variant = null) -> void:
 		Audio.play("open")
 	current = id
 	_place_top(Tutorial.card())
+	_few(2)
 	field.show_slots = id == "formation"
+	field.show_yard = id == "buildings"
 	field.show_lane = id in ["formation", "lanes"]
 	var g := Pages.group_of(id)
 	_last_page[g] = id
@@ -508,17 +620,17 @@ func open(id: String, arg: Variant = null) -> void:
 		field.selected_plot = Vector2i(-1, -1)
 	_slide(true)
 	for k: String in _rail:
-		UI.look(_rail[k], "On" if k == g else "Rail")
+		UI.look(_rail[k], "NavOn" if k == g else "Nav")
 
 
 func _build_subnav(g: String) -> void:
 	UI.clear(_subnav)
 	for p: String in Pages.GROUPS[g][2]:
-		var b := UI.button(Pages.ALL[p][0], func() -> void: if p != current: open(p), "On" if p == current else "")
-		b.add_theme_font_size_override("font_size", UI.fs(17))
-		b.custom_minimum_size = Vector2(44, 38)
-		if Settings.ACTIONS.has("open_" + p): b.tooltip_text = "%s (%s)" % [Pages.ALL[p][0], Settings.key_name("open_" + p)]
-		_subnav.add_child(b)
+		var b := _nav_button(Pages.ALL[p][0], Pages.INFO[p][0], 38, 78, func() -> void: if p != current: open(p))
+		UI.look(b, "NavOn" if p == current else "Nav")
+		b.add_theme_font_size_override("font_size", mini(UI.fs(15), 17))
+		b.tooltip_text = Pages.INFO[p][1] + ("\nKey: " + Settings.key_name("open_" + p) if Settings.ACTIONS.has("open_" + p) else "")
+		_subnav.add_child(mark(b, "page_" + p))
 		var dot := _make_dot()
 		dot.visible = _note_dots.get(p, false)
 		dot.set_meta("page", p)
@@ -535,20 +647,21 @@ func close() -> void:
 	current = ""
 	_place_top(Tutorial.card())
 	field.show_slots = false
+	field.show_yard = false
 	field.show_lane = false
 	field.selected_plot = Vector2i(-1, -1)
 	Audio.play("close")
 	_slide(false)
 	for k: String in _rail:
-		UI.look(_rail[k], "Rail")
+		UI.look(_rail[k], "Nav")
 
 
 func _slide(on: bool) -> void:
 	if _tween != null:
 		_tween.kill()
 	panel.visible = true
-	var w := minf(PANEL_W * maxf(1.0, UI.size_mult * 0.95), get_viewport_rect().size.x - 420.0)
-	field.cam.shift = 0.118 if on else 0.0
+	var w := minf(PANEL_W * maxf(1.0, UI.size_mult * 0.95), get_viewport_rect().size.x - 440.0)
+	field.cam.shift = 0.118 * w / 640.0 if on else 0.0
 	var l := -w if on else 0.0
 	var r := 0.0 if on else w
 	if Settings.reduced_motion():
@@ -699,6 +812,13 @@ func banner(t: String, k: Color = Color("#fff7e6")) -> void:
 	tw.tween_property(_banner, "modulate:a", 0.0, 0.6)
 
 
+func _few(n: int) -> void:
+	while _toasts.get_child_count() > n:
+		var old := _toasts.get_child(0)
+		_toasts.remove_child(old)
+		old.queue_free()
+
+
 func toast(t: String, kind: String = "info") -> void:
 	for c in _toasts.get_children():
 		if c.get_meta("text", "") == t:
@@ -713,10 +833,7 @@ func toast(t: String, kind: String = "info") -> void:
 	h.add_child(UI.icon({"warn": "g_warn", "unlock": "g_bell", "achievement": "g_star", "lock": "g_lock"}.get(kind, "g_info"), 26, k))
 	h.add_child(UI.para(t, 19))
 	_toasts.add_child(p)
-	while _toasts.get_child_count() > 3:
-		var old := _toasts.get_child(0)
-		_toasts.remove_child(old)
-		old.queue_free()
+	_few(2 if panel.visible else 3)
 	if kind in ["warn", "lock"]: Audio.play("deny")
 	elif kind == "unlock": Audio.play("unlock")
 	elif kind == "achievement": Audio.play("achievement")
@@ -743,6 +860,12 @@ func _process(delta: float) -> void:
 
 
 func _bars() -> void:
+	var up := -160.0
+	for c in _foot.get_children():		# messages never lie on the battle bar or the squad
+		for q: Control in c.get_children():
+			if q.is_visible_in_tree() and q.get_global_rect().end.x > _toasts.global_position.x - 8.0: up = minf(up, q.get_global_rect().position.y - stage.get_global_rect().end.y - 12.0)
+	_toasts.offset_bottom = up
+	_toasts.offset_top = up
 	var b := Game.boss()
 	var sim := Game.sim
 	if _boss_box.visible != (b != null):
@@ -754,7 +877,7 @@ func _bars() -> void:
 		_gate.value = g
 	for id: String in _skills:
 		var cd: float = Game.skill_cd[id]
-		var c: ColorRect = _skills[id][1]
+		var c: Control = _skills[id][1]
 		c.visible = cd > 0.0
 		if cd > 0.0:
 			c.anchor_top = 1.0 - cd / float(Game.SKILLS[id].cd)
@@ -784,7 +907,7 @@ func _refresh() -> void:
 		if m[1] == null or not v.eq(m[1]):
 			m[1] = v
 			UI.set_text(m[0], UI.num(v.floorb() if v.lt(BigNum.of(1000)) else v))
-	UI.set_text(_rate, "+%s/s" % UI.num(Game.idle.coins_per_second()))
+	UI.set_text(_rate, "+%s per s" % UI.num(Game.idle.coins_per_second()))
 	var main := Game.mode == "main"
 	var total := maxi(1, sim.wave.spawns.size() if sim.wave != null else 1)
 	var alive := 0
@@ -844,7 +967,7 @@ func _refresh() -> void:
 		if left_t < 20.0 and left_t > 0.0:
 			_boss_text.text += "\nEnrages in %d s" % ceili(left_t)
 	UI.set_text(_gate_text, "Gate %s" % UI.num(sim.gate_hp))
-	UI.set_text(_dps, "DPS " + UI.num(sim.observed_dps(int({"5s": 5, "15s": 15, "60s": 60, "encounter": 60}[Settings.get_value("game.dps_window")]))))
+	UI.set_text(_dps, "Damage/s " + UI.num(sim.observed_dps(int({"5s": 5, "15s": 15, "60s": 60, "encounter": 60}[Settings.get_value("game.dps_window")]))))
 	var eff := Game.effective_speed()
 	var slow := Game.reached_speed < eff * 0.93 and not Game.paused
 	var st := "%d×" % Game.speed if not slow else "%d× (%.1f)" % [Game.speed, Game.reached_speed]
@@ -886,24 +1009,25 @@ func _build_squad() -> void:
 	for f in _lane_fighters():
 		var b := Button.new()
 		b.theme_type_variation = "RailButton"
-		b.custom_minimum_size = Vector2(56, 62)
+		b.add_theme_stylebox_override("normal", UI.box(UI.DEEP.lerp(UI.CARD, 0.4), Color(UI.BROWN, 0.55), 1, 13, 0, 0))
+		b.custom_minimum_size = Vector2(62, 70)
 		b.tooltip_text = "%s, level %d" % [f.st.def.name, int(Game.state.fighters[f.id].level)]
 		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		Motion.wire(b)
 		b.pressed.connect(func() -> void: open("fighters", f.id))
-		var i := UI.face(f.id, 50)
-		i.position = Vector2(3, 2)
+		var i := UI.face(f.id, 54)
+		i.position = Vector2(4, 3)
 		b.add_child(i)
 		var bar := UI.bar(UI.GREEN, 7)
-		bar.position = Vector2(4, 52)
-		bar.size = Vector2(48, 7)
-		bar.custom_minimum_size = Vector2(48, 7)
+		bar.position = Vector2(6, 58)
+		bar.size = Vector2(50, 7)
+		bar.custom_minimum_size = Vector2(50, 7)
 		b.add_child(bar)
-		var l := UI.on_dark(UI.label("", 24, null, true))
+		var l := UI.on_dark(UI.label("", 26, null, true))
 		l.set_anchors_preset(Control.PRESET_FULL_RECT)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		b.add_child(l)
-		_squad.add_child(b)
+		_squad.add_child(mark(b, "face"))
 		_squad_views.append([f, bar, i, l])
 
 
@@ -926,7 +1050,13 @@ func _refresh_slow() -> void:
 	_goal_go.visible = not (c.screen as String).is_empty()
 	_goal_text.visible = not _goal_small
 	_goal_row.visible = not _goal_small
-	_goal.custom_minimum_size.x = 200 if _goal_small else 286
+	_goal.custom_minimum_size.x = 220 if _goal_small else 300
+	_goal_steps.visible = c.has("lesson") and not _goal_small
+	for i in _goal_steps.get_child_count():
+		var k: Color = UI.GREEN if i < s.tutorial else (UI.GOLD if i == s.tutorial else Color(UI.LINE, 0.45))
+		if _goal_steps.get_child(i).get_meta("k", Color.BLACK) != k:
+			_goal_steps.get_child(i).set_meta("k", k)
+			(_goal_steps.get_child(i) as Panel).add_theme_stylebox_override("panel", UI.box(k, k, 0, 3, 0, 0))
 	_goal_min.change_face(UI.tex("g_plus" if _goal_small else "g_minus"))
 	_goal_skip.visible = c.has("lesson")
 	_place_top(c)
@@ -959,10 +1089,10 @@ func _refresh_slow() -> void:
 func _place_top(c: Dictionary) -> void:
 	var lesson := c.has("lesson")
 	_goal.visible = Game.mode == "main" and (lesson or (current.is_empty() and not Settings.get_value("general.compact_hud")))
-	var x := 148.0 if _goal.visible and not current.is_empty() else 0.0
+	var x := 156.0 if _goal.visible and not current.is_empty() else 0.0
 	_top.offset_left = x
 	_top.offset_right = x
-	_boss_box.custom_minimum_size.x = 500 if x > 0.0 else 560
+	_boss_box.custom_minimum_size.x = 400 if x > 0.0 else 540
 
 
 func _dot(id: String, on: bool) -> void:

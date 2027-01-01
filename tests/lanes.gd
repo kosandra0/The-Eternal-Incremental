@@ -53,13 +53,13 @@ func run(w: int) -> void:
 	for l: int in [1, 2, 0]:
 		var before: int = g.hud.screen().get("lane")
 		var b := tab(l)
-		var toasts := g.hud._toasts.get_child_count()
+		var last: Node = g.hud._toasts.get_child(-1) if g.hud._toasts.get_child_count() > 0 else null
 		var heard := await click(b)
 		await wait(0.3)
 		var now_lane: int = g.hud.screen().get("lane")
 		if l < open:
 			check(heard and now_lane == l, "lane %d tab selects lane %d (was %d, now %d)" % [l + 1, l + 1, before + 1, now_lane + 1])
 		else:
-			check(now_lane == before and g.hud._toasts.get_child_count() > toasts, "locked lane %d explains itself when clicked" % (l + 1))
+			check(now_lane == before and g.hud._toasts.get_child(-1) != last and str(g.hud._toasts.get_child(-1).get_meta("text")).contains("wave"), "locked lane %d explains itself when clicked" % (l + 1))
 			check("wave" in b.text if is_instance_valid(b) else "wave" in tab(l).text, "locked lane %d shows its unlock wave" % (l + 1))
 	await snap("lanes_w%d" % w)

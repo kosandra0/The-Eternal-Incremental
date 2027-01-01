@@ -87,6 +87,20 @@
  {"id": "nova", "name": "Nova", "fx": {"splash": [1.35, 1.7], "atk": [1.1, 1.2]}, "text": "A greater star with a wider fall."}
 ]
 },
+"yards":3,"neighbours":[[0,1],[2,3],[0,2],[1,3],[1,4]],
+"bonds":[
+{"id":"BND-01","name":"Guarded Stores","types":["resource_outpost","archer_tower"],"mods":{"outpost_output":0.1,"sdmg:archer_tower":0.15}},
+{"id":"BND-02","name":"Cold Iron","types":["frost_tower","cannon_tower"],"mods":{"sdmg:cannon_tower":0.2,"sdmg:frost_tower":0.2}},
+{"id":"BND-03","name":"Field Camp","types":["healing_station","banner_post"],"mods":{"station_heal":0.2,"hp:all":0.04}},
+{"id":"BND-04","name":"Iron Rain","types":["trap_workshop","ballista"],"mods":{"sdmg:trap_workshop":0.25,"sdmg:ballista":0.15}},
+{"id":"BND-05","name":"Clockwork","types":["relay_structure","cannon_tower"],"mods":{"sdmg:cannon_tower":0.15,"splash:structure":0.1}},
+{"id":"BND-06","name":"Star Glass","types":["arcane_tower","observatory"],"mods":{"sdmg:arcane_tower":0.25,"crit:all":0.01}},
+{"id":"BND-07","name":"Long Sight","types":["ballista","watchtower"],"mods":{"sdmg:ballista":0.2,"srange:all":0.05}},
+{"id":"BND-08","name":"Drumline","types":["banner_post","scout_post"],"mods":{"dmg:all":0.03,"coin_gain":0.05}},
+{"id":"BND-09","name":"Closed Road","types":["trap_workshop","barricade_gate"],"mods":{"sdmg:trap_workshop":0.3,"guard:all":0.01}},
+{"id":"BND-10","name":"Supply Line","types":["resource_outpost","resource_silo"],"mods":{"outpost_output":0.2,"material_gain":0.05}},
+{"id":"BND-11","name":"Ghost Light","types":["summoning_circle","relic_beacon"],"mods":{"summon_power":0.15,"ability:all":0.05}},
+{"id":"BND-12","name":"Deep Anchor","types":["rift_anchor","star_spire"],"mods":{"sdmg:all":0.12}}],
 "structures": [
   {
    "id": "archer_tower",

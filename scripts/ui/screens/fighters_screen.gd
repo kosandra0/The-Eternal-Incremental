@@ -493,6 +493,9 @@ func _detail() -> void:
 	body.add_child(o)
 	_abilities(d)
 	section("Gear")
+	body.add_child(UI.button("Equip the best free gear", func() -> void:
+		var n := Game.items.quick_equip(id)
+		Events.toast.emit("%d pieces changed" % n if n > 0 else "Already wearing the best free gear", "info"), "Green", "slot_" + str(Content.items.slots[0].id), 30))
 	var eq := UI.grid(3)
 	body.add_child(eq)
 	for s: Dictionary in Content.items.slots:
@@ -506,10 +509,6 @@ func _detail() -> void:
 			b.add_theme_color_override("font_color", UI.readable(Color(Content.items.rarities[it.rarity].color).darkened(0.25)))
 			b.tooltip_text = _item_tip(it)
 		eq.add_child(b)
-	var q := UI.button("Equip the best free gear", func() -> void:
-		var n := Game.items.quick_equip(id)
-		Events.toast.emit("%d pieces changed" % n if n > 0 else "Already wearing the best free gear", "info"))
-	body.add_child(q)
 
 
 ## Mastery path: level, the way to the next one and every perk.

@@ -41,15 +41,29 @@ img,video{display:block;max-width:100%;height:auto}
 .top nav a:not(.btn):hover,.top nav a[aria-current]{border-color:var(--coin)}
 .menu{display:none}
 
-/* first screen */
-.hero{position:relative;height:100svh;min-height:36rem;color:var(--white);display:grid;align-items:end;overflow:hidden;background:var(--pine)}
+/* first screen: the living logo, framed like the signs of the village */
+.unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.crest{background:radial-gradient(70% 60% at 50% 32%,#2f7a55,transparent 75%),var(--pine);color:var(--white);padding:5.4rem var(--side) clamp(2.5rem,6vh,4rem);display:grid;justify-items:center;gap:1.8rem}
+.frame{position:relative;width:min(100%,calc(60svh*16/9));min-width:min(100%,34rem);border-radius:clamp(1.1rem,2.6vw,2.2rem);overflow:hidden;border:6px solid var(--wood);box-shadow:0 0 0 2px #c69a63,0 1.6rem 3.5rem rgba(4,18,12,.5)}
+.frame video{width:100%;aspect-ratio:16/9;object-fit:cover}
+.crest .say{display:grid;justify-items:center;text-align:center;gap:1.2rem}
+.crest .lead{max-width:46ch}.crest .row{justify-content:center}.crest small{font-size:1.05rem}
+.crest .quiet{right:1rem;bottom:1rem;background:rgba(15,38,30,.62)}
+
+/* the game beside the clock */
+.beside{padding:var(--gap) var(--side);display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:2rem 5rem;align-items:center}
+.beside>div{max-width:46rem}.beside .lead{margin:1.1rem 0}.beside ul{margin:0 0 1.2rem;padding-left:1.3rem}.beside li{margin:.45rem 0}
+.beside img{border-radius:1.1rem;box-shadow:0 1.6rem 3.5rem rgba(20,50,70,.35)}
+
+/* the road in motion */
+.hero{position:relative;height:88svh;min-height:32rem;color:var(--white);display:grid;align-items:end;overflow:hidden;background:var(--pine)}
 .hero video,.hero .veil{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero .veil{background:linear-gradient(to top,rgba(15,38,30,.93),rgba(15,38,30,.6) 38%,transparent 72%),linear-gradient(rgba(15,38,30,.88),rgba(15,38,30,.5) 4rem,transparent 9rem)}
 .hero .say{position:relative;padding:0 var(--side) clamp(2.5rem,6vh,5rem);max-width:78rem}
 .hero .lead{margin:1.1rem 0 1.6rem;max-width:44ch}
 .hero small{display:block;margin-top:1rem;font-size:1.05rem}
-.hero h1,.hero .lead,.hero .row,.hero small{animation:up .7s cubic-bezier(.2,.8,.3,1) backwards}
-.hero .lead{animation-delay:.12s}.hero .row{animation-delay:.22s}.hero small{animation-delay:.3s}
+.crest .lead,.crest .row,.crest small{animation:up .7s cubic-bezier(.2,.8,.3,1) backwards}
+.crest .row{animation-delay:.1s}.crest small{animation-delay:.18s}
 @keyframes up{from{opacity:0;transform:translateY(1.6rem)}}
 .quiet{position:absolute;right:var(--side);bottom:2.2rem;background:none;border:2px solid currentColor;color:inherit;border-radius:50%;width:44px;height:44px;cursor:pointer;display:grid;place-items:center}
 .quiet svg{width:18px;height:18px;fill:currentColor}
@@ -229,7 +243,7 @@ dialog form{display:flex;justify-content:space-between;align-items:center;paddin
 .night::before,.grove::before{content:"";position:absolute;z-index:0;inset:-30%;pointer-events:none;animation:glow 34s ease-in-out infinite alternate}
 .night::before{background:radial-gradient(36% 40% at 25% 28%,#1f5a5c,transparent 70%),radial-gradient(34% 40% at 78% 38%,#33315f,transparent 70%),radial-gradient(40% 36% at 50% 85%,#1d4a33,transparent 72%)}
 .grove::before{background:radial-gradient(34% 44% at 22% 35%,#3f7f3a,transparent 70%),radial-gradient(36% 46% at 74% 30%,#1f5548,transparent 72%),radial-gradient(40% 40% at 55% 80%,#4a7a2c,transparent 72%)}
-.hero h1{paint-order:stroke;-webkit-text-stroke:.1em #3c2618;color:#fff6df}
+.hero h2{paint-order:stroke;-webkit-text-stroke:.1em #3c2618;color:#fff6df}
 /* clouds, petals and sparks */
 .cloud{position:absolute!important;z-index:0!important;left:0;width:var(--w,18rem);height:calc(var(--w,18rem)*.3);top:var(--y,10%);opacity:.75;pointer-events:none;background:radial-gradient(closest-side at 28% 62%,#fff 98%,transparent),radial-gradient(closest-side at 52% 45%,#fff 98%,transparent),radial-gradient(closest-side at 76% 66%,#fff 98%,transparent);background-size:52% 76%,56% 90%,46% 68%;background-position:0 100%,46% 60%,100% 100%;background-repeat:no-repeat;animation:sail var(--t,80s) linear infinite;animation-delay:var(--d,0s)}
 @keyframes sail{from{transform:translate3d(-24rem,0,0)}to{transform:translate3d(110vw,0,0)}}
@@ -338,3 +352,6 @@ html.calm .bits{display:none}html.calm .cloud{transform:translateX(var(--x,20vw)
 ::-webkit-scrollbar-thumb:active{background:#b04e2a}
 ::-webkit-scrollbar-corner{background:#4f7d34}
 @supports not selector(::-webkit-scrollbar){*{scrollbar-color:#9a653a #d9b47c}}
+
+@media(max-width:60rem){.beside{grid-template-columns:1fr}.beside img{justify-self:center}}
+@media(max-width:48rem){.crest{padding-top:5rem;gap:1.4rem}.frame{border-width:4px;width:100%}.frame video{display:block;aspect-ratio:65/54}.crest .quiet{right:.5rem;bottom:.5rem;width:2.4rem;height:2.4rem;opacity:.85}.hero{height:70svh;min-height:26rem}}

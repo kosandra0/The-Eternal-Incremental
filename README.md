@@ -9,7 +9,7 @@ when progress slows, begin again stronger. No accounts, no advertising, no purch
 
 The game is downloaded only there. This page holds the source and the news; it has no releases.
 
-Current version: **2.3.1** for 64-bit Windows 10 or later, with a graphics card that knows OpenGL 3.3. An Android version is planned.
+Current version: **2.4.0** for 64-bit Windows 10 or later, with a graphics card that knows OpenGL 3.3. An Android version is planned.
 From version 2.3.0 on, the game tells you about a new version and can update itself.
 
 ## What is in it
@@ -25,6 +25,34 @@ From version 2.3.0 on, the game tells you about a new version and can update its
 ## Versions
 
 <!-- versions -->
+
+### 2.4.0 (2027-01-01)
+
+A tidier interface, buildings you arrange like an army, living forests, and a battle that goes on beside the clock.
+
+- Keep playing in the system tray: close the window and the battle goes on beside the clock. A click on the icon opens a small card with the live battle, the wave, the gate, your Coins and what you earn a minute.
+- Forests grow in every realm, with undergrowth, ferns, thickets and tall grass, and 23 kinds of animals live there. They run from monsters. Settings, Graphics turns them off.
+- Buildings stand on a board like your fighters. Drag a building to another plot or lane, swap two, or press Arrange. Moving is free.
+- Twelve neighbour bonds: two buildings that suit each other help their lane when they stand side by side. Up to three layouts can be saved.
+- Guide: ask a question in your own words, and a hand points at the buttons one after another. Spelling mistakes are forgiven.
+- Enemies and bosses visibly strike, shoot and cast at your fighters and at the gate.
+- The gate cracks, loses its planks and falls to ruins as its health goes down. A palace stands behind it.
+- Hero skills have effects of their own for each kind of ability, and there are many more effects for damage.
+- Figures of straw in the Training Arena, which wobble when they are hit.
+- Ten more things to try in the test book.
+- Icons come alive when you point at them: the gear turns, the bell rings, the globe spins, the swords strike.
+- The whole interface is arranged anew: larger buttons, clearer icons, shorter lines, and everything that belongs together stands together.
+- After a change of resolution or window mode the game asks whether to keep it, and goes back by itself after 15 seconds.
+- The resolution now also works on the full screen.
+- Weekly events open at wave 8, and a closed event says what is missing.
+- The window has rounder corners, and the program has a new icon.
+- The report after an absence appears from 20 seconds on.
+- Starting the game a second time brings the running one forward, so two games never write the same save.
+- The guiding hand is smaller and moves calmly.
+- The worlds of the six expansions have new forests too. Load their files once more under System, Expansions.
+- Goals of a weekly event stayed at 0 when nobody had pressed Take part, and nothing said so.
+- Space paused the game and also pressed the last used button, for example Mend.
+- Turning the wheel at the end of a menu zoomed the battlefield.
 
 ### 2.3.1 (2027-01-01)
 
@@ -43,13 +71,6 @@ Wind: trees, bushes, grass and flags move with the breeze.
 ### 2.2.0 (2027-01-01)
 
 The game can update itself, and practice games with a test book let you try everything without touching your save.
-
-- Updates: Settings has a new page with the button Check for updates. The game also looks by itself and tells you when a new version is here.
-- Update by itself: switch it on, and a new version is loaded while you play and starts with the next start of the game. Every download is checked before it replaces anything, and your save is never touched.
-- Practice: six ready-made games, from the first evening to wave 2,716, on a new page under System and on the title page. Each has a save of its own; your real game rests meanwhile.
-- Test book: thirty things to try, each with steps and with what should happen. Say whether it works, add a note, and copy or save the report.
-- The Expeditions page has a button to the Outpost while the Expedition Gate is missing.
-- Far along the road, wide numbers pushed the menu button off the right edge of the screen.
 
 ### 2.1.0 (2027-01-01)
 

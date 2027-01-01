@@ -20,7 +20,7 @@ static func ids() -> Array:
 	var out := []
 	for s: String in Content.structures:
 		for t in 3: out.append(s if t == 0 else "%s_t%d" % [s, t])
-	return out + ["sprout", "turret", "gate", "plot", "barricade", "craft_a", "craft_a_t1", "craft_b", "craft_b_t1"] + Content.hq.keys().map(func(x: String) -> String: return "hq_" + x)
+	return out + ["sprout", "turret", "gate", "gate_d1", "gate_d2", "gate_d3", "palace", "palace_t1", "palace_t2", "dummy", "plot", "barricade", "craft_a", "craft_a_t1", "craft_b", "craft_b_t1"] + Content.hq.keys().map(func(x: String) -> String: return "hq_" + x)
 
 
 static func stage(level: int) -> int:
@@ -42,6 +42,10 @@ static func build(full: String) -> Forge:
 	f.jitter = 0.015
 	if id.begins_with("hq_"): _hq(f, id.trim_prefix("hq_"))
 	elif id.begins_with("craft_"): _standard(f, id == "craft_a", t)
+	elif id == "palace": _palace(f, t)
+	elif id == "gate_d3": _gate_ruin(f)
+	elif id.begins_with("gate_d"): _gate(f, int(id.right(1)))
+	elif id == "dummy": _dummy(f)
 	elif id in ["gate", "plot", "barricade", "sprout", "turret"]: _small(f, id)
 	else: _tower(f, id, t)
 	return f.soft_shade(0.12).ground_shade(0.6, 0.2)
@@ -413,13 +417,28 @@ static func _small(f: Forge, id: String) -> void:
 
 
 ## The outpost gate: faces +Z, 7 units wide with towers, walls beyond.
-static func _gate(f: Forge) -> void:
+## `hurt` 1 and 2 show what the enemies have done to it.
+static func _gate(f: Forge, hurt: int = 0) -> void:
 	for s: int in [-1, 1]:
+		var cut := hurt >= 2 and s == 1		# this tower has lost its top
 		f.on(P.BODY).at(Vector3(2.5 * s, 0, 0))
 		M.stones(f, 1.02, 0.95, 0.0, 0.45, 2, 13, STONE_D, 0.24)
-		M.stones(f, 0.88, 0.78, 0.45, 2.55, 7, 12, STONE, 0.18)
+		M.stones(f, 0.88, 0.78 if not cut else 0.82, 0.45, 2.55 if not cut else 1.65, 7 if not cut else 4, 12, STONE, 0.18)
+		if cut:
+			for i in 9:		# a jagged edge where the top broke off
+				f.c(M.vary(f, STONE, 0.12)).at(M.ringp(i, 9, 0.78, 1.72 + 0.34 * absf(sin(i * 1.7))), M.yaw(i, 9) + Vector3(f.rng.randf_range(-9, 9), 0, f.rng.randf_range(-12, 12))).box(Vector3.ZERO, Vector3(0.5, 0.34 + 0.4 * absf(sin(i * 1.7)), 0.2), 0.85).pop()
+			for i in 3: f.c("#5a4030").rod(Vector3(-0.3 + 0.3 * i, 1.6, 0.1 * i), Vector3(-0.5 + 0.55 * i, 2.7 - 0.25 * i, 0.3 - 0.2 * i), 0.07, 0.04, 5)
+			_rubble(f, Vector3(0.2, 0, 1.25), 12, 0.75)
+			_rubble(f, Vector3(0.1, 1.75, 0.0), 5, 0.45)
+			f.at(Vector3(0.55, 0.3, 1.5), Vector3(64, 20, 18), 0.6)
+			M.cone(f, 0.0, 1.0, 1.1, ROOF, 4, 12)
+			f.pop()
+			f.pop()
+			_cracks(f, Vector3(2.5 * s, 0, 0), hurt)
+			_gate_wall(f, s, hurt)
+			continue
 		M.stones(f, 0.82, 0.98, 2.55, 2.85, 1, 13, STONE_D, 0.24)
-		M.merlons(f, 2.85, 0.92, 9, STONE, 0.28)
+		M.merlons(f, 2.85, 0.92, 9 if hurt == 0 else 6, STONE, 0.28)
 		for i in 4: f.c(WOOD_D).rod(M.ringp(i, 4, 0.66, 2.8, 0.5), M.ringp(i, 4, 0.66, 3.6, 0.5), 0.065, 0.06, 6)
 		M.cone(f, 3.52, 1.14, 1.35, ROOF, 6, 16)
 		M.window(f, Vector3(0, 1.75, 0.86), 0, 0.26, 0.46, "#5f7f8a", "#f3b7b0")
@@ -428,27 +447,53 @@ static func _gate(f: Forge) -> void:
 		M.ivy(f, Vector3(-0.2 * s, 0.1, 0.92), Vector3(-0.42 * s, 1.3, 0.8), 9, 0.2)
 		f.c("#ffce70", 0.95).ball(Vector3(0, 3.12, 0), Vector3(0.16, 0.2, 0.16), 9, 6)
 		f.pop()
-		# wall beyond the tower
-		for j in 5:
+		if hurt > 0: _cracks(f, Vector3(2.5 * s, 0, 0), hurt)
+		_gate_wall(f, s, hurt)
+	_gate_door(f, hurt)
+
+
+static func _gate_wall(f: Forge, s: int, hurt: int) -> void:
+		if hurt > 0: _rubble(f, Vector3((3.3 + 0.9 * hurt) * s, 0, 0.75), 5 * hurt, 0.5)
+		for j in 5 - (2 if hurt > 1 and s > 0 else 0):
 			for i in 7: f.c(M.vary(f, STONE)).box(Vector3((3.62 + 0.53 * i + 0.26 * (j % 2)) * s, 0.17 + 0.33 * j, -0.1), Vector3(0.51, 0.315, 0.66 - 0.02 * j))
-		f.c(Color(STONE).darkened(0.35)).box(Vector3(5.2 * s, 0.82, -0.1), Vector3(3.7, 1.6, 0.54))
-		for i in 5: f.c(M.vary(f, STONE_D)).box(Vector3((3.75 + 0.76 * i) * s, 1.82, -0.1), Vector3(0.42, 0.32, 0.7), 0.94)
+		var low := hurt > 1 and s > 0
+		f.c(Color(STONE).darkened(0.35)).box(Vector3(5.2 * s, 0.82 if not low else 0.45, -0.1), Vector3(3.7, 1.6 if not low else 0.9, 0.54))
+		if hurt > 1 and s > 0: return
+		for i in 5:
+			if hurt == 0 or i % 3 != 1: f.c(M.vary(f, STONE_D)).box(Vector3((3.75 + 0.76 * i) * s, 1.82, -0.1), Vector3(0.42, 0.32, 0.7), 0.94)
 		M.lamp_post(f, Vector3(1.45 * s, 0, 0.95), 1.25, 0)
 		M.barrel(f, Vector3(3.7 * s, 0, 0.62), 1.15)
 		M.crate(f, Vector3(4.2 * s, 0, 0.6), 0.42, 20)
 		for i in 3: M.blooms(f, Vector3((4.7 + 0.5 * i) * s, 0, 0.5), ["#f3b7b0", "#fff3dc", "#cfa8e0"][i], 4, 0.16)
 		M.pennant(f, Vector3(2.5 * s, 4.85, 0), 0.75, "#b5533c", 0.75)
+
+
+static func _gate_door(f: Forge, hurt: int) -> void:
 	f.on(P.BODY)
 	for i in 9:
+		if hurt > 1 and i < 4: continue
 		var a := PI * i / 8.0
 		f.c(M.vary(f, STONE_D)).at(Vector3(cos(a) * 1.62, 1.72 + sin(a) * 0.72, 0), Vector3(0, 0, rad_to_deg(a) * 0.92 + 7.0)).box(Vector3.ZERO, Vector3(0.5, 0.52, 0.92), 0.94).pop()
-	for i in 7: f.c(M.vary(f, STONE)).box(Vector3((i - 3) * 0.5, 2.78, 0), Vector3(0.485, 0.34, 0.84))
-	for i in 4: f.c(M.vary(f, STONE_D)).box(Vector3((i - 1.5) * 0.86, 3.06, 0.3), Vector3(0.4, 0.24, 0.2))
-	for i in 8: f.c(M.vary(f, WOOD)).box(Vector3((i - 3.5) * 0.385, 1.08, 0), Vector3(0.37, 2.16 + 0.16 * sin(PI * (i + 0.5) / 8.0), 0.2))
+	for i in 7:
+		if hurt > 1 and i > 3: continue
+		f.c(M.vary(f, STONE)).box(Vector3((i - 3) * 0.5, 2.78, 0), Vector3(0.485, 0.34, 0.84))
+	for i in 4 - hurt: f.c(M.vary(f, STONE_D)).box(Vector3((i - 1.5) * 0.86, 3.06, 0.3), Vector3(0.4, 0.24, 0.2))
+	# the leaves of the door: a hurt gate has boards that are split, bent or gone
+	var boards: Array = [[1, 1, 1, 1, 1, 1, 1, 1], [1, 0.55, 1, 1, 0.75, 1, 0.4, 1], [0.8, 0.3, 0.55, 1, 0.35, 0.0, 0.2, 0.6]][hurt]
+	for i in 8:
+		var l := (2.16 + 0.16 * sin(PI * (i + 0.5) / 8.0)) * float(boards[i])
+		if l < 0.1: continue
+		f.c(M.vary(f, WOOD)).at(Vector3((i - 3.5) * 0.385, l * 0.5, 0), Vector3(f.rng.randf_range(-5, 5) * hurt, 0, f.rng.randf_range(-2.5, 2.5) * hurt)).box(Vector3.ZERO, Vector3(0.37, l, 0.2))
+		if l < 2.0: for q in 3: f.c("#d0a673").at(Vector3((q - 1) * 0.11, l * 0.5 + 0.07, 0), Vector3(0, 0, (q - 1) * 9)).lathe([Vector2(0.07, -0.08), Vector2(0, 0.12 + 0.1 * (q % 2))], 4, false).pop()
+		f.pop()
+	if hurt > 0:
+		_rubble(f, Vector3(0, 0, 0.8), 6 * hurt, 0.9)
+		for i in 3 * hurt: f.c(M.vary(f, WOOD)).at(Vector3(f.rng.randf_range(-1.3, 1.3), 0.08, f.rng.randf_range(0.5, 1.7)), Vector3(f.rng.randf_range(-7, 7), f.rng.randf_range(0, 180), 0)).box(Vector3.ZERO, Vector3(0.2, 0.08, f.rng.randf_range(0.5, 1.1))).pop()
 	f.c(IRON)
-	for y: float in [0.45, 1.1, 1.75]:
+	for y: float in [0.45, 1.1, 1.75].slice(0, 3 - hurt):
 		f.box(Vector3(0, y, 0.12), Vector3(3.0, 0.11, 0.05))
 		for i in 8: f.ball(Vector3((i - 3.5) * 0.385, y, 0.155), Vector3(0.035, 0.035, 0.025), 6, 4)
+	if hurt > 1: return		# the arch, the shield and the bell have come down
 	f.c(WOOD_D).box(Vector3(0, 1.05, 0.13), Vector3(0.07, 2.2, 0.05))
 	for s: int in [-1, 1]: f.c(GOLD).at(Vector3(0.24 * s, 1.1, 0.2), Vector3(90, 0, 0)).ring(Vector3.ZERO, 0.095, 0.022, 12, 5).pop()
 	f.c("#b5533c").at(Vector3(0, 2.4, 0.52)).plate([Vector2(-0.34, 0.28), Vector2(-0.34, -0.12), Vector2(0, -0.4), Vector2(0.34, -0.12), Vector2(0.34, 0.28)], 0.06).c(GOLD, 0.1).at(Vector3(0, 0.0, 0.04)).plate(CastFighters.star(0.2, 0.085), 0.04).pop().pop()
@@ -643,3 +688,152 @@ static func _hq(f: Forge, id: String) -> void:
 			f.on(P.BODY).c(GOLD).box(Vector3(0, 0.42, 0.62), Vector3(0.44, 0.24, 0.05)).c("#4a3a30").box(Vector3(0, 0.46, 0.65), Vector3(0.3, 0.02, 0.01)).box(Vector3(0, 0.4, 0.65), Vector3(0.22, 0.02, 0.01))
 		_:
 			M.cottage(f, 1.4, 0.9, 1.0, "#e6dabc", ROOF)
+
+
+static func _rubble(f: Forge, p: Vector3, n: int, wide: float) -> void:
+	for i in n:
+		var z := f.rng.randf_range(0.13, 0.34)
+		f.c(M.vary(f, [STONE, STONE_D][i % 2], 0.14)).at(p + Vector3(f.rng.randf_range(-wide, wide), z * 0.35, f.rng.randf_range(-wide, wide) * 0.7), Vector3(f.rng.randf_range(-40, 40), f.rng.randf_range(0, 180), f.rng.randf_range(-40, 40)))
+		f.box(Vector3.ZERO, Vector3(z * 1.4, z, z * 1.1), 0.88).pop()
+
+
+## Dark splits that run down the front of a tower.
+static func _cracks(f: Forge, at: Vector3, hurt: int) -> void:
+	for c in 1 + hurt:
+		var p := at + Vector3(-0.35 + 0.38 * c, 2.2 - 0.25 * c - (0.6 if hurt > 1 else 0.0), 0.94)
+		for i in 4:
+			var q := p + Vector3(f.rng.randf_range(-0.2, 0.2), -0.28, 0.015)
+			f.c("#3a2f2a").rod(p, q, 0.035, 0.026, 4)
+			if i == 1: f.rod(p, p + Vector3(0.24, -0.13, -0.05), 0.024, 0.008, 4)
+			p = q
+
+
+## What is left when the gate has fallen: stumps, boards and stones, and the bell in the dust.
+static func _gate_ruin(f: Forge) -> void:
+	f.on(P.BODY)
+	for s: int in [-1, 1]:
+		f.at(Vector3(2.5 * s, 0, 0))
+		M.stones(f, 1.02, 0.95, 0.0, 0.45, 2, 13, STONE_D, 0.24)
+		for i in 10:
+			var h := 0.25 + 0.85 * absf(sin(i * 1.3 + s))
+			f.c(M.vary(f, STONE, 0.12)).at(M.ringp(i, 10, 0.8, 0.42 + h * 0.5), M.yaw(i, 10) + Vector3(f.rng.randf_range(-7, 7), 0, f.rng.randf_range(-9, 9))).box(Vector3.ZERO, Vector3(0.5, h, 0.22), 0.84).pop()
+		f.pop()
+		_rubble(f, Vector3(2.5 * s, 0.35, 0.1), 12, 0.6)
+		_rubble(f, Vector3(2.3 * s, 0, 1.1), 14, 1.1)
+		for i in 5 if s < 0 else 3: f.c(M.vary(f, STONE)).box(Vector3((3.7 + 0.55 * i) * s, 0.2, -0.1), Vector3(0.52, 0.4 + 0.3 * (i % 2), 0.6), 0.92)
+		_rubble(f, Vector3(4.9 * s, 0, 0.4), 9, 1.0)
+		f.at(Vector3(1.9 * s, 0.35, 1.4), Vector3(70, 30 * s, 24 * s), 0.55)
+		M.cone(f, 0.0, 1.05, 1.1, ROOF, 4, 12)
+		f.pop()
+		for i in 3: f.c("#5a4030").rod(Vector3((2.1 + 0.3 * i) * s, 0.5, 0), Vector3((1.8 + 0.5 * i) * s, 1.7 - 0.3 * i, 0.3 - 0.3 * i), 0.07, 0.04, 5)
+	_rubble(f, Vector3(0, 0, 0.3), 26, 1.5)
+	for i in 11: f.c(M.vary(f, WOOD)).at(Vector3(f.rng.randf_range(-1.6, 1.6), 0.12 + 0.05 * (i % 3), f.rng.randf_range(-0.8, 1.9)), Vector3(f.rng.randf_range(-12, 12), f.rng.randf_range(0, 180), f.rng.randf_range(-9, 9))).box(Vector3.ZERO, Vector3(0.36, 0.14, f.rng.randf_range(0.7, 1.9))).pop()
+	f.at(Vector3(0.5, 0.3, 1.5), Vector3(0, 25, 104)).c(GOLD).lathe([Vector2(0.34, -0.3), Vector2(0.27, -0.12), Vector2(0.2, 0.14), Vector2(0.07, 0.25), Vector2(0, 0.26)], 12, false).pop()
+
+
+## A straw figure on a post to practise on.
+static func _dummy(f: Forge) -> void:
+	f.on(P.BODY)
+	for i in 2: f.c(WOOD_D).at(Vector3(0, 0.05, 0), Vector3(0, 45 + 90 * i, 0)).box(Vector3.ZERO, Vector3(0.95, 0.1, 0.13)).pop()
+	f.c(WOOD).rod(Vector3(0, 0, 0), Vector3(0, 1.0, 0), 0.06, 0.055, 7)
+	f.c("#d9b566").lathe([Vector2(0.0, 0.42), Vector2(0.2, 0.45), Vector2(0.29, 0.68), Vector2(0.27, 0.95), Vector2(0.15, 1.1), Vector2(0, 1.12)], 11, false)
+	for i in 14: f.c(M.vary(f, "#e2c27a", 0.12)).rod(M.ringp(i, 14, 0.18, 0.5), M.ringp(i, 14, 0.3, 0.3 + 0.05 * (i % 3)), 0.022, 0.008, 4)
+	f.c("#9c6a3c").ring(Vector3(0, 0.6, 0), 0.275, 0.03, 14, 5).ring(Vector3(0, 0.92, 0), 0.275, 0.03, 14, 5)
+	f.c(WOOD).rod(Vector3(-0.68, 0.9, 0), Vector3(0.68, 0.9, 0), 0.05, 0.05, 6)
+	for s: int in [-1, 1]:
+		f.c("#d9b566").rod(Vector3(0.22 * s, 0.9, 0), Vector3(0.56 * s, 0.9, 0), 0.115, 0.095, 8)
+		for i in 7: f.c(M.vary(f, "#e2c27a", 0.12)).rod(Vector3(0.54 * s, 0.9, 0), Vector3(0.74 * s, 0.9 + 0.1 * sin(i * 0.9), 0.1 * cos(i * 0.9)), 0.022, 0.007, 4)
+	f.at(Vector3(0, 0.78, 0.275), Vector3(90, 0, 0))
+	for q: Array in [[0.19, "#fff3dc"], [0.135, "#c9503a"], [0.08, "#fff3dc"], [0.035, "#c9503a"]]: f.c(q[1]).lathe([Vector2(q[0], 0.0), Vector2(q[0], 0.03 - float(q[0]) * 0.1 + 0.02), Vector2(0, 0.03 - float(q[0]) * 0.1 + 0.02)], 14, false)
+	f.pop()
+	f.c("#e6cfa0").ball(Vector3(0, 1.31, 0), Vector3(0.235, 0.24, 0.225), 12, 8).c("#9c6a3c").ring(Vector3(0, 1.12, 0), 0.14, 0.03, 12, 5)
+	for s: int in [-1, 1]:
+		for z: int in [-1, 1]: f.c("#4a3528").rod(Vector3(0.09 * s - 0.04, 1.35 - 0.04 * z, 0.22), Vector3(0.09 * s + 0.04, 1.35 + 0.04 * z, 0.22), 0.014, 0.014, 4)
+	f.c("#4a3528").rod(Vector3(-0.08, 1.23, 0.215), Vector3(0.08, 1.23, 0.215), 0.012, 0.012, 4)
+	f.c("#8f9aa2").lathe([Vector2(0.27, 1.38), Vector2(0.25, 1.5), Vector2(0.14, 1.62), Vector2(0, 1.66)], 12, false).c("#6f7a82").ring(Vector3(0, 1.4, 0), 0.265, 0.025, 14, 5)
+	f.c("#c9503a").rod(Vector3(0, 1.64, 0), Vector3(0, 1.84, -0.1), 0.045, 0.015, 6)
+
+
+## The palace behind the gate: faces +Z. It grows when the road has been held for long (stages 0 to 2).
+static func _palace(f: Forge, t: int) -> void:
+	var wall := "#efe3c8"
+	var trim := "#cdb98f"
+	var roof := ["#4f86a8", "#4a7fb0", "#3f6fb0"][t] as String
+	f.on(P.BODY)
+	# terrace with steps, deep enough for a slope
+	f.c(STONE_D).box(Vector3(0, -0.35, -0.3), Vector3(10.2, 1.3, 6.6), 0.97)
+	for i in 20:
+		for z: float in [3.02, -3.62]: f.c(M.vary(f, STONE)).box(Vector3((i - 9.5) * 0.51, 0.12, z), Vector3(0.49, 0.4, 0.2), 0.94)
+	f.c("#d8cdb2").box(Vector3(0, 0.33, -0.3), Vector3(10.0, 0.08, 6.4))
+	for i in 4: f.c(M.vary(f, "#d8cdb2", 0.04)).box(Vector3(0, 0.28 - 0.08 * i, 3.2 + 0.24 * i), Vector3(3.0 + 0.2 * i, 0.1, 0.3))
+	# the avenue to the gate
+	for j in 7:
+		for i in 4: f.c(M.vary(f, "#cfc0a0", 0.09)).box(Vector3((i - 1.5) * 0.62 + 0.15 * (j % 2), -0.02, 4.25 + 0.5 * j), Vector3(0.58, 0.1, 0.46), 0.93)
+	for s: int in [-1, 1]:
+		for j in 2: M.lamp_post(f, Vector3(1.75 * s, 0, 4.6 + 1.9 * j), 1.35, 0)
+		for j in 3: f.c([GREEN, "#6a9a4a"][j % 2]).ball(Vector3(2.1 * s, 0.25, 4.1 + 1.1 * j), Vector3(0.3, 0.34, 0.3), 9, 6)
+	# the great hall
+	f.c(wall).box(Vector3(0, 1.75, -0.6), Vector3(5.2, 2.8, 3.6))
+	f.c(trim).box(Vector3(0, 0.5, -0.6), Vector3(5.4, 0.26, 3.8)).box(Vector3(0, 3.15, -0.6), Vector3(5.5, 0.2, 3.9)).box(Vector3(0, 1.95, -0.6), Vector3(5.3, 0.09, 3.7))
+	f.at(Vector3(0, 0, -0.6), Vector3(0, 90, 0))
+	M.gable(f, 4.0, 5.5, 3.25, 1.45, roof, wall, 6, 9)
+	f.pop()
+	for i in 4:
+		var x: float = [-2.05, -1.25, 1.25, 2.05][i]
+		M.window(f, Vector3(x, 1.25, 1.22), 0, 0.36, 0.62)
+		M.window(f, Vector3(x, 2.5, 1.22), 0, 0.34, 0.6)
+	# the porch: columns, steps and a gilded front
+	for i in 4:
+		var x := (i - 1.5) * 0.72
+		f.at(Vector3(x, 0, 2.05)).c("#fbf3e0").lathe([Vector2(0.17, 0.37), Vector2(0.17, 0.48), Vector2(0.12, 0.55), Vector2(0.105, 2.25), Vector2(0.17, 2.38), Vector2(0, 2.4)], 10, false).pop()
+	f.c(trim).box(Vector3(0, 2.5, 1.75), Vector3(2.9, 0.24, 1.2))
+	f.c("#fbf3e0").at(Vector3(0, 2.62, 1.75)).plate([Vector2(-1.5, 0), Vector2(1.5, 0), Vector2(0, 0.85)], 1.15).pop()
+	f.c(GOLD, 0.1).at(Vector3(0, 2.95, 2.36)).plate(CastFighters.star(0.27, 0.12), 0.06).pop()
+	for s: int in [-1, 1]: f.c(roof).at(Vector3(0.76 * s, 3.1, 1.75), Vector3(0, 0, -29.5 * s)).box(Vector3.ZERO, Vector3(1.8, 0.09, 1.35)).pop()
+	M.door(f, Vector3(0, 0.37, 1.24), 0, 0.95, 1.35, "#8a5a34")
+	# a round tower at each corner, higher at the back
+	for s: int in [-1, 1]:
+		for b: int in [0, 1]:
+			var h: float = [3.5, 4.7][b] + 0.45 * t
+			f.at(Vector3((3.35 if b == 0 else 2.75) * s, 0.35, 1.25 if b == 0 else -2.35))
+			M.stones(f, 0.86, 0.72, 0.0, h, 8 + 2 * b, 12, wall, 0.14)
+			f.c(trim).lathe([Vector2(0.75, h - 0.1), Vector2(0.98, h + 0.15), Vector2(0.98, h + 0.3), Vector2(0, h + 0.3)], 14, false)
+			M.merlons(f, h + 0.3, 0.9, 9, wall, 0.24)
+			M.cone(f, h + 0.5, 0.95, 1.9 + 0.25 * b, roof, 7, 15)
+			for w in 2: M.window(f, Vector3(0, h * (0.38 + 0.36 * w), 0.8 - 0.04 * w), 0, 0.24, 0.5)
+			M.pennant(f, Vector3(0, h + 2.4 + 0.25 * b, 0), 0.8, ["#c9503a", "#e2b14a"][b], 0.7)
+			f.pop()
+	# wings with their own roofs
+	for s: int in [-1, 1]:
+		f.c(wall).box(Vector3(3.5 * s, 1.35, -0.55), Vector3(1.9, 2.0, 2.3))
+		f.c(trim).box(Vector3(3.5 * s, 2.4, -0.55), Vector3(2.1, 0.16, 2.5))
+		f.at(Vector3(3.5 * s, 0, -0.55))
+		M.gable(f, 2.2, 2.6, 2.45, 0.95, roof, wall, 4, 5)
+		f.pop()
+		M.window(f, Vector3(4.47 * s, 1.4, -0.5), 90.0 * s, 0.4, 0.7)
+		M.ivy(f, Vector3(2.5 * s, 0.4, 1.24), Vector3(2.4 * s, 2.6, 1.24), 12, 0.2)
+		for i in 3: M.blooms(f, Vector3((1.9 + 0.55 * i) * s, 0.37, 2.5), ["#f3b7b0", "#fff3dc", "#cfa8e0"][i], 5, 0.2)
+		f.c("#4f8a4a").at(Vector3(4.4 * s, 0.37, 2.4)).lathe([Vector2(0.3, 0), Vector2(0.34, 0.35), Vector2(0.16, 1.2), Vector2(0, 1.5)], 9, false).pop()
+	# the keep that rises over everything
+	var k := 5.9 + 0.8 * t
+	f.at(Vector3(0, 0, -1.3))
+	f.c(wall).box(Vector3(0, k * 0.5, 0), Vector3(2.1, k, 2.1))
+	for i in 4:
+		f.at(Vector3.ZERO, Vector3(0, 90 * i, 0))
+		for x: float in [-0.52, 0.52]: M.window(f, Vector3(x, k - 0.75, 1.06), 0, 0.3, 0.7)
+		for x: int in [-1, 1]: f.c(trim).box(Vector3(1.0 * x, k * 0.5, 1.0), Vector3(0.22, k, 0.22))
+		f.pop()
+	f.c(trim).box(Vector3(0, k, 0), Vector3(2.55, 0.26, 2.55)).box(Vector3(0, k - 1.35, 0), Vector3(2.25, 0.12, 2.25))
+	M.cone(f, k + 0.15, 1.62, 2.6 + 0.3 * t, roof, 8, 18)
+	f.c(GOLD, 0.15).ball(Vector3(0, k + 2.95 + 0.3 * t, 0), 0.2, 10, 7)
+	M.pennant(f, Vector3(0, k + 3.0 + 0.3 * t, 0), 1.1, "#c9503a", 1.0)
+	f.pop()
+	if t > 0:		# gardens and banners
+		for s: int in [-1, 1]:
+			for i in 3: f.c("#c9503a").at(Vector3((1.65 if i == 0 else 2.45 if i == 1 else 3.5) * s, 2.0 if i < 2 else 1.5, 1.27 if i < 2 else 0.64)).box(Vector3.ZERO, Vector3(0.3, 1.1, 0.03)).c(GOLD, 0.1).ball(Vector3(0, 0.15, 0.02), Vector3(0.09, 0.09, 0.02), 8, 4).pop()
+			f.c(STONE).at(Vector3(4.2 * s, 0, 4.7)).lathe([Vector2(0.9, 0), Vector2(0.9, 0.3), Vector2(0.76, 0.3), Vector2(0.76, 0.18), Vector2(0, 0.18)], 16, false).c("#8fd0e6").lathe([Vector2(0.76, 0.24), Vector2(0, 0.24)], 14, false).c(STONE).rod(Vector3(0, 0.1, 0), Vector3(0, 0.8, 0), 0.1, 0.08, 8).lathe([Vector2(0.1, 0.75), Vector2(0.4, 0.9), Vector2(0, 0.9)], 12, false).c("#bfeaff").ball(Vector3(0, 1.0, 0), Vector3(0.1, 0.24, 0.1), 7, 5).pop()
+	if t > 1:		# golden statues and a crown of lights around the keep
+		for s: int in [-1, 1]:
+			f.at(Vector3(2.3 * s, 0.37, 3.0)).c(STONE).box(Vector3(0, 0.25, 0), Vector3(0.6, 0.5, 0.6)).c(GOLD, 0.05).lathe([Vector2(0.2, 0.5), Vector2(0.15, 0.95), Vector2(0.2, 1.2), Vector2(0, 1.3)], 9, false).ball(Vector3(0, 1.45, 0), 0.15, 9, 6).rod(Vector3(0.18, 1.1, 0), Vector3(0.3, 1.9, 0.1), 0.035, 0.02, 5).pop()
+		f.on(P.BODY)
+		for i in 10: f.c("#ffe59a", 0.9).ball(M.ringp(i, 10, 1.75, k + 0.35) + Vector3(0, 0, -1.3), 0.1, 7, 5)

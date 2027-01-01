@@ -6,9 +6,11 @@ const TEXT := {
 	"general.language": ["Language", "English is the only language in this version."], "general.ui_scale": ["Interface scale", ""], "general.text_size": ["Text size", ""],
 	"general.tooltip_mode": ["Explanations", "Show them when you point, when you click, or both."], "general.tutorial_hints": ["Lessons", "The goal card teaches the basics."],
 	"general.pause_on_focus_loss": ["Pause when another window is active", ""], "general.startup_page": ["Open on start", ""], "general.confirm_expensive": ["Confirm small choices", "Off: dismantling, recalling and salvaging common gear no longer ask. Rebirth always does."],
+	"general.on_close": ["When the window is closed", "In the tray the battle goes on. Its icon beside the clock opens a small card with the wave and your earnings."], "general.tray_icon": ["Icon beside the clock", "Shown while you play. In the tray it is always there."], "general.tray_sound": ["Sound in the tray", ""],
 	"general.welcome_back": ["Welcome back report", "Off: offline rewards are collected silently."], "general.theme": ["Theme", "Earned by progress. Choose one on the Themes page."], "general.theme_light": ["Theme light on the battlefield", "Some themes change the time of day. Off: only the interface changes."], "general.compact_hud": ["Compact HUD", "Hides the squad strip and the goal card."],
-	"graphics.resolution": ["Window size", "Used in windowed mode."], "graphics.window_mode": ["Window mode", ""], "graphics.title_bar": ["Themed title bar", "In windowed mode the window frame wears the colours of your theme. Off: the plain frame of Windows."], "graphics.vsync": ["V-Sync", ""], "graphics.fps_limit": ["Frame limit", ""],
+	"graphics.resolution": ["Resolution", "In a window: the size of the window. On the whole screen: how finely the 3D picture is drawn. Lower is faster and softer."], "graphics.window_mode": ["Window mode", ""], "graphics.title_bar": ["Themed title bar", "In windowed mode the window frame wears the colours of your theme. Off: the plain frame of Windows."], "graphics.vsync": ["V-Sync", ""], "graphics.fps_limit": ["Frame limit", ""],
 	"graphics.render_scale": ["Render scale", "Lower is faster and softer. The interface stays sharp."], "graphics.auto_scale": ["Keep the frame rate", "Softens the 3D picture a little when the graphics card cannot keep up, and sharpens it again when it can."], "graphics.preset": ["Quality", ""], "graphics.texture_quality": ["Texture quality", "Models use painted colours instead of textures, so this has no visible effect in this version."],
+	"graphics.animals": ["Wild animals", "Deer, hares, foxes, birds and others beside the road. They change nothing in the battle."],
 	"graphics.shadow_quality": ["Shadows", "Low: shadows fall on the ground, not on figures and houses. Much faster."], "graphics.shadow_distance": ["Shadow distance", ""], "graphics.anti_aliasing": ["Edge smoothing", ""], "graphics.foliage_density": ["Plants", ""],
 	"graphics.particle_quality": ["Particles", ""], "graphics.model_detail": ["Model detail", ""], "graphics.animation_detail": ["Animation", ""], "graphics.weather_effects": ["Weather", ""], "graphics.bloom": ["Glow", ""],
 	"graphics.camera_shake": ["Camera shake", ""], "graphics.damage_text_density": ["Damage numbers", ""], "graphics.show_fps": ["Show frame rate", ""],
@@ -26,10 +28,11 @@ const TEXT := {
 	"updates.check": ["Look for updates by itself", "When the game starts and every four hours. It reads one small list on the website and sends nothing about you."], "updates.auto": ["Update by itself", "A new version is loaded while you play and starts with the next start of the game."],
 	"updates.notify": ["Mark unread update notes", ""]}
 const NAMES := {"recommended": "Best for each fighter", "off": "Off", "low": "Low", "medium": "Medium", "high": "High", "msaa_2x": "MSAA 2×", "msaa_4x": "MSAA 4×", "fxaa": "FXAA", "none": "Never", "15s": "15 seconds", "5s": "5 seconds", "60s": "60 seconds", "encounter": "This wave",
-	"en": "English", "system": "System", "native": "Fit the screen", "hover": "On pointing", "click": "On click", "hover_and_click": "Both", "1x": "1×", "2x": "2×", "last": "The last one used", "protan": "Red-weak", "deutan": "Green-weak", "tritan": "Blue-weak"}
+	"en": "English", "ask": "Ask me", "tray": "Keep playing in the tray", "quit": "Close the game", "system": "System", "native": "Fit the screen", "hover": "On pointing", "click": "On click", "hover_and_click": "Both", "1x": "1×", "2x": "2×", "last": "The last one used", "protan": "Red-weak", "deutan": "Green-weak", "tritan": "Blue-weak"}
 const NO_EFFECT := ["general.language", "graphics.texture_quality"]
 var cat := "General"
 var _wait := ""
+var _box: VBoxContainer				# the card the next setting goes into
 
 
 func _init() -> void:
@@ -56,7 +59,7 @@ func build() -> void:
 		return
 	var pre := cat.to_lower() + "."
 	for k: String in Settings.DEFS:
-		if k.begins_with(pre) and k != "controls.bindings" and Settings.DEFS[k][0] != "name": _row(k)
+		if k.begins_with(pre) and not k in Settings.UNSEEN and Settings.DEFS[k][0] != "name": _row(k)
 	if cat == "General":
 		body.add_child(UI.button("Updates of the game", func() -> void:
 			cat = "Updates"
@@ -77,8 +80,14 @@ func _row(k: String) -> void:
 	var d: Array = Settings.DEFS[k]
 	var t: Array = TEXT.get(k, [k, ""])
 	var h := UI.hbox(12)
-	h.custom_minimum_size.y = 46
-	body.add_child(h)
+	h.custom_minimum_size.y = 52
+	if _box == null or not is_instance_valid(_box) or _box.get_parent().get_parent() != body or _box.get_parent().get_index() != body.get_child_count() - 1:
+		var c := UI.card(UI.CARD, UI.LINE, 14)
+		body.add_child(c)
+		_box = UI.vbox(3)
+		c.add_child(_box)
+	else: _box.add_child(HSeparator.new())
+	_box.add_child(h)
 	var v := UI.vbox(0)
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
 	h.add_child(v)
@@ -87,14 +96,7 @@ func _row(k: String) -> void:
 	var cur: Variant = Settings.get_value(k)
 	match d[0]:
 		"bool":
-			var b := UI.button("On" if cur else "Off", func() -> void: pass, "On" if cur else "")
-			b.custom_minimum_size.x = 92
-			b.pressed.connect(func() -> void:
-				Settings.set_value(k, not Settings.get_value(k))
-				var on: bool = Settings.get_value(k)
-				b.text = "On" if on else "Off"
-				UI.look(b, "On" if on else ""))
-			h.add_child(b)
+			h.add_child(UI.toggle(bool(cur), func(x: bool) -> void: Settings.set_value(k, x)))
 		"enum":
 			var o := OptionButton.new()
 			o.custom_minimum_size = Vector2(210, 44)
@@ -103,7 +105,9 @@ func _row(k: String) -> void:
 			o.selected = d[2].find(cur)
 			o.item_selected.connect(func(i: int) -> void:
 				Audio.play("click")
-				Settings.set_value(k, d[2][i]))
+				var was: Variant = Settings.get_value(k)
+				Settings.set_value(k, d[2][i])
+				if k in ["graphics.resolution", "graphics.window_mode"] and was != d[2][i]: keep_display(get_tree(), k, was))
 			h.add_child(o)
 		"float", "int":
 			var s := HSlider.new()
@@ -127,6 +131,44 @@ func _row(k: String) -> void:
 				s.value_changed.connect(func(x: float) -> void:
 					show.call(x)
 					Settings.set_value(k, int(x) if d[0] == "int" else x))
+
+
+## Asks whether the new picture can be seen. Without an answer the old one comes back by itself.
+static func keep_display(tree: SceneTree, key: String, was: Variant) -> Dialog:
+	var layer := CanvasLayer.new()
+	layer.layer = 80
+	tree.root.add_child(layer)
+	var hold := Control.new()
+	hold.set_anchors_preset(Control.PRESET_FULL_RECT)
+	hold.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hold.theme = UI.make_theme()
+	layer.add_child(hold)
+	var d := Dialog.open(hold, "Keep these display settings?", 560)
+	var l := UI.para("", 21)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	d.content.add_child(l)
+	var now: String = Settings.get_value("graphics.resolution")
+	var left := [15]
+	var show := func() -> void: l.text = "%s, %s. The old settings come back in %d seconds." % [NAMES.get(now, now.replace("x", " × ")), {"windowed": "in a window", "borderless": "borderless", "fullscreen": "full screen"}[Settings.get_value("graphics.window_mode")], left[0]]
+	show.call()
+	var back := func() -> void:
+		Settings.set_value(key, was)
+		Events.settings_changed.emit("graphics.*")
+	var t := Timer.new()
+	t.wait_time = 1.0
+	t.autostart = true
+	t.ignore_time_scale = true
+	d.add_child(t)
+	t.timeout.connect(func() -> void:
+		left[0] -= 1
+		show.call()
+		if left[0] <= 0:
+			d.close()
+			back.call())
+	d.add_button("Revert changes", back)
+	d.add_button("Keep changes", Callable(), "Green")
+	d.done.connect(layer.queue_free)
+	return d
 
 
 func _keys() -> void:

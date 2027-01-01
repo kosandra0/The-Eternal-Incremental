@@ -1,0 +1,166 @@
+{
+	"assets": [
+		{
+			"id": "ANI-hare",
+			"kind": "animal",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 511
+		},
+		{
+			"id": "ANI-snowhare",
+			"kind": "animal",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 511
+		},
+		{
+			"id": "ANI-starhare",
+			"kind": "animal",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 511
+		},
+		{
+			"id": "ANI-deer",
+			"kind": "animal",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 775
+		},
+		{
+			"id": "ANI-paledeer",
+			"kind": "animal",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 615
+		},
+		{
+			"id": "ANI-reindeer",
+			"kind": "animal",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 615
+		},
+		{
+			"id": "ANI-fox",
+			"kind": "animal",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 561
+		},
+		{
+			"id": "ANI-snowfox",
+			"kind": "animal",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 561
+		},
+		{
+			"id": "ANI-boar",
+			"kind": "animal",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 555
+		},
+		{
+			"id": "ANI-badger",
+			"kind": "animal",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 527
+		},
+		{
+			"id": "ANI-cat",
+			"kind": "animal",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 571
+		},
+		{
+			"id": "ANI-frog",
+			"kind": "animal",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 226
+		},
+		{
+			"id": "ANI-turtle",
+			"kind": "animal",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 346
+		},
+		{
+			"id": "ANI-snail",
+			"kind": "animal",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 222
+		},
+		{
+			"id": "ANI-beetle",
+			"kind": "animal",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 289
+		},
+		{
+			"id": "ANI-sheep",
+			"kind": "animal",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 460
+		},
+		{
+			"id": "ANI-squirrel",
+			"kind": "animal",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 339
+		},
+		{
+			"id": "ANI-hedgehog",
+			"kind": "animal",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 836
+		},
+		{
+			"id": "ANI-crab",
+			"kind": "animal",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 305
+		},
+		{
+			"id": "ANI-bird",
+			"kind": "animal",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 134
+		},
+		{
+			"id": "ANI-gull",
+			"kind": "animal",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 134
+		},
+		{
+			"id": "ANI-butterfly",
+			"kind": "animal",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 24
+		},
+		{
+			"id": "ANI-glowmoth",
+			"kind": "animal",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 24
+		}
+	],
+	"generated_by": "tools/bake/bake.gd"
+}

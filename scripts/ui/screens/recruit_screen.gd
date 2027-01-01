@@ -23,7 +23,16 @@ func build() -> void:
 		if list.size() < 2: continue
 		any = true
 		_pool(p, list)
-	if not any: note("At least two fighters must be waiting before a call makes sense. Reach further waves.")
+	if not any:
+		var c := UI.card(UI.DEEP, UI.LINE, 16)
+		body.add_child(c)
+		var h := UI.hbox(16)
+		c.add_child(h)
+		h.add_child(UI.icon("pg_recruit", 76))
+		var v := UI.vbox(4)
+		h.add_child(v)
+		v.add_child(UI.head("The horn is silent", 23))
+		v.add_child(UI.para("A call makes sense when at least two fighters are waiting. New ones come along the road, so reach further waves.", 19, UI.soft()))
 
 
 func _pool(p: String, list: Array) -> void:

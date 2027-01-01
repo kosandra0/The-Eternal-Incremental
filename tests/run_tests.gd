@@ -1,5 +1,5 @@
 extends Node
-## Automatic tests. --profile=NAME (required) --suite=numbers,content,economy,progress,prestige,save,combat,modes,ui,road,catalogue,recruits,trials,village,paths,profile,tactics,plans,wayside,skies,relics,orders,journeys,bestiary,records,festivals,packs,mods,practice,updates,wind (default: all)
+## Automatic tests. --profile=NAME (required) --suite=numbers,content,economy,progress,prestige,save,combat,modes,ui,road,catalogue,recruits,trials,village,paths,profile,tactics,plans,wayside,skies,relics,orders,journeys,bestiary,records,festivals,packs,mods,practice,updates,wind,yard,guide,controls,blows,wild,tray,live (default: all)
 ## Exit code 0 only when every check passed.
 
 var passed := 0
@@ -12,7 +12,7 @@ func _ready() -> void:
 		print("run_tests needs --profile=NAME")
 		get_tree().quit(2)
 		return
-	var want := PackedStringArray(["numbers", "content", "economy", "progress", "prestige", "save", "combat", "modes", "ui", "road", "catalogue", "recruits", "trials", "village", "paths", "profile", "tactics", "plans", "wayside", "skies", "relics", "orders", "journeys", "bestiary", "records", "festivals", "packs", "mods", "practice", "updates", "wind"])
+	var want := PackedStringArray(["numbers", "content", "economy", "progress", "prestige", "save", "combat", "modes", "ui", "road", "catalogue", "recruits", "trials", "village", "paths", "profile", "tactics", "plans", "wayside", "skies", "relics", "orders", "journeys", "bestiary", "records", "festivals", "packs", "mods", "practice", "updates", "wind", "yard", "guide", "controls", "blows", "wild", "tray", "live"])
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--suite="): want = a.trim_prefix("--suite=").split(",")
 	Settings.safe_mode = true
@@ -576,7 +576,8 @@ func t_save() -> bool:
 	s = fresh(60)
 	Game.idle.record_wave(BigNum.of(1000), BigNum.of(100), 10.0)
 	Game.idle.take_snapshot(1000000)
-	ok(Game.idle.prepare(1000030).is_empty(), "nothing for half a minute")
+	ok(Game.idle.prepare(1000010).is_empty(), "nothing for ten seconds")
+	ok(not Game.idle.prepare(1000030).is_empty(), "half a minute is worth a report")
 	var hour := Game.idle.prepare(1003600)
 	ok(not hour.is_empty() and (hour.rewards.coins as BigNum).signum() > 0, "an hour pays")
 	ok(Game.idle.claim(hour) and not Game.idle.claim(hour), "paid once only")
@@ -721,7 +722,7 @@ func t_ui() -> bool:
 			await get_tree().process_frame
 			ok(g.hud.screen().body.get_child_count() > 0, "%s: %s" % [x[0], v])
 	for k: String in Settings.DEFS:
-		if Settings.DEFS[k][0] in ["bool", "enum", "float", "int"]:
+		if Settings.DEFS[k][0] in ["bool", "enum", "float", "int"] and not k in Settings.UNSEEN:
 			var text: Dictionary = (load("res://scripts/ui/screens/settings_screen.gd") as GDScript).get_script_constant_map().TEXT
 			ok(text.has(k), "setting %s is explained" % k)
 	g.hud.close()
@@ -3252,7 +3253,7 @@ func t_festivals() -> bool:
 	ok(not fs.reminds("bells"), "and can be taken back")
 	# a young save cannot join yet
 	fresh(5)
-	ok(not Game.festivals.open() and not Game.festivals.join() and not Game.festivals.fresh(), "events open at wave 20")
+	ok(not Game.festivals.open() and not Game.festivals.join() and not Game.festivals.fresh(), "events open at wave %d" % int(Content.festival_data.wave))
 	FestivalService.shift_days = keep
 	return true
 
@@ -3280,6 +3281,21 @@ func t_packs() -> bool:
 	var s := fresh(20)
 	eq(Content.packs.size(), 6, "six packs")
 	eq(Content.packs_on.size(), 0, "a new game has none of them")
+	# a file from an earlier version beside the program must not hide the new one
+	var two := PackedStringArray([Settings.path.get_base_dir().path_join("t_old"), Settings.path.get_base_dir().path_join("t_new")])
+	var one: Dictionary = Content.packs.deep
+	var real: int = int(one.size)
+	one.size = 7
+	for i in 2:
+		DirAccess.make_dir_recursive_absolute(two[i])
+		FileAccess.open(two[i].path_join(one.file), FileAccess.WRITE).store_string(["old", "the new"][i])
+	eq(PackFiles.find("deep", two), two[1].path_join(one.file), "the file of the right size goes first")
+	DirAccess.remove_absolute(two[1].path_join(one.file))
+	eq(PackFiles.find("deep", two), two[0].path_join(one.file), "an outdated file is still noticed")
+	DirAccess.remove_absolute(two[0].path_join(one.file))
+	eq(PackFiles.find("deep", two), "", "no file, no answer")
+	for d in two: DirAccess.remove_absolute(d)
+	one.size = real
 	var bare := [Content.fighters.size(), Content.relics.size(), Content.plans.size(), Content.themes.size(), Content.synergies.size(), Content.factions.size(), Content.fighter_order.duplicate(), Content.fighters_at.duplicate(true)]
 	var modes: Array = Content.modes.tale.keys()
 	ok("hidden" in modes, "tales are started from the Expansions page")
@@ -3629,7 +3645,7 @@ func t_practice() -> bool:
 	for g: Dictionary in PracticeGames.games():
 		for f in DirAccess.get_files_at(PracticeGames.folder(g.id)): DirAccess.remove_absolute(PracticeGames.folder(g.id).path_join(f))
 	Settings.set_value("general.theme", "hearth")
-	eq(PracticeGames.tests().size(), 30, "the test book has thirty tests")
+	eq(PracticeGames.tests().size(), 40, "the test book has forty tests")
 	var seen := {}
 	for t: Dictionary in PracticeGames.tests():
 		ok(not seen.has(t.id) and not str(t.name).is_empty() and t.steps.size() > 0 and not str(t.expect).is_empty() and int(t.minutes) > 0, "test is complete: " + t.id)
@@ -3726,17 +3742,17 @@ func t_practice() -> bool:
 	ok(PracticeGames.stage_state("nothing") == null, "an unknown game is refused")
 	# the test book
 	PracticeGames.clear()
-	eq(PracticeGames.count(""), 30, "nothing tried yet")
+	eq(PracticeGames.count(""), 40, "nothing tried yet")
 	PracticeGames.write("boss", "result", "problem")
 	PracticeGames.write("boss", "note", "The circle\nwas late " + "x".repeat(900))
 	PracticeGames.write("camera", "result", "works")
-	eq([PracticeGames.count("problem"), PracticeGames.count("works"), PracticeGames.count("")], [1, 1, 28], "answers are counted")
+	eq([PracticeGames.count("problem"), PracticeGames.count("works"), PracticeGames.count("")], [1, 1, 38], "answers are counted")
 	eq(str(PracticeGames.entry("boss").note).length(), PracticeGames.NOTE_LENGTH, "a note has a limit")
 	var rep := PracticeGames.report()
 	ok(rep.contains("PROBLEM  6. A boss fight") and rep.contains("The circle") and rep.find("PROBLEM") < rep.find("works  ") and rep.contains(BuildInfo.VERSION), "the report names problems first")
 	ok(not rep.contains("Users") and not rep.contains("/"), "and holds no folders")
 	FileAccess.open(PracticeGames._file(), FileAccess.WRITE).store_string("not json")
-	eq(PracticeGames.count(""), 30, "a damaged book is an empty book")
+	eq(PracticeGames.count(""), 40, "a damaged book is an empty book")
 	PracticeGames.clear()
 	return true
 
@@ -3899,4 +3915,530 @@ func t_wind() -> bool:
 	Settings.set_value("graphics.preset", was)
 	get_tree().current_scene = me_scene
 	g.free()
+	return true
+
+
+# --- where the buildings stand -------------------------------------------------------------------------------------------------
+
+func t_yard() -> bool:
+	fresh(130)
+	var b := Game.build
+	rich(30.0)
+	var n := b.plots_open()
+	ok(n >= 4 and Game.fighters.lanes_open() == 3, "wave 130 has four plots in three lanes")
+	eq(b.build(0, 0, "healing_station"), "", "build one")
+	eq(b.build(0, 1, "cannon_tower"), "", "and another")
+	for i in 4: b.upgrade(0, 0)
+	b.structure_at(0, 1)["aim"] = 2
+	var coins := Game.economy.balance("timber")
+	eq(b.move(0, 0, 0, 3), "", "move to an empty plot")
+	eq([b.structure_at(0, 0).is_empty(), b.structure_at(0, 3).type, int(b.structure_at(0, 3).level)], [true, "healing_station", 5], "it stands there with its level")
+	big(Game.economy.balance("timber"), coins, "moving is free")
+	eq(b.move(0, 3, 0, 1), "", "move onto another one")
+	eq([b.structure_at(0, 1).type, b.structure_at(0, 3).type, b.structure_at(0, 3).aim], ["healing_station", "cannon_tower", 2], "the two change places and keep their orders")
+	eq(b.move(0, 3, 2, 0), "", "move to another lane")
+	eq(b.structure_at(2, 0).type, "cannon_tower", "it stands in lane 3")
+	ok(not b.move(0, 0, 0, 1).is_empty() and not b.move(2, 0, 2, 8).is_empty() and not b.move(2, 0, 5, 0).is_empty(), "nothing moves from an empty plot, to a closed plot or a missing lane")
+	eq(Game.state.structures.size(), 2, "no building was lost or doubled")
+	# a limit per lane holds for moves too
+	var one := ""
+	for id: String in Content.structures: if int(Content.structures[id].get("limit", 0)) == 1: one = id
+	if one != "":
+		Game.state.structures = {"0:0": {"type": one, "level": 1, "craft": ""}, "1:0": {"type": one, "level": 3, "craft": ""}, "1:1": {"type": "cannon_tower", "level": 2, "craft": ""}}
+		ok(b.move(0, 0, 1, 1).contains("per lane"), "%s: only one in a lane" % one)
+		eq(b.move(0, 0, 1, 0), "", "but two of them may change places")
+		eq(int(b.structure_at(0, 0).level), 3, "with their levels")
+	# bonds
+	for x: Dictionary in Content.structure_data.bonds:
+		ok(Content.structures.has(x.types[0]) and Content.structures.has(x.types[1]) and x.types[0] != x.types[1] and not x.mods.is_empty(), "bond %s is complete" % x.id)
+		for k: String in x.mods: ok(StatNames.name_of(k) != "" and not StatNames.describe(k, 0.1).contains(":"), "bond %s: %s has a name" % [x.id, k])
+	Game.state.structures = {"0:0": {"type": "frost_tower", "level": 1, "craft": ""}, "0:3": {"type": "cannon_tower", "level": 1, "craft": ""}}
+	Game.stats.dirty = true
+	Game.stats.refresh()
+	eq(b.bonds().size(), 0, "opposite corners are no neighbours")
+	var before := Game.stats.mods.sum("sdmg:cannon_tower")
+	eq(b.move(0, 3, 0, 1), "", "put the cannon beside the frost tower")
+	Game.stats.refresh()
+	eq(b.bonds().size(), 1, "the bond wakes")
+	near(Game.stats.mods.sum("sdmg:cannon_tower") - before, 0.2, "and gives what it promises")
+	Game.state.structures["0:2"] = {"type": "cannon_tower", "level": 1, "craft": ""}
+	eq(b.bonds().size(), 1, "a bond counts once in a lane")
+	for p in 5: ok(not p in BuildService.beside(p) and not BuildService.beside(p).is_empty(), "plot %d has neighbours" % p)
+	# arrange
+	Game.state.structures = {"0:0": {"type": "trap_workshop", "level": 4, "craft": ""}, "0:1": {"type": "healing_station", "level": 2, "craft": ""}, "0:2": {"type": "ballista", "level": 7, "craft": ""}, "0:3": {"type": "banner_post", "level": 1, "craft": ""}}
+	ok(b.arrange(0), "arrange finds something better")
+	eq(b.bonds().size(), 2, "both bonds are awake")
+	var lv := 0
+	for k: String in Game.state.structures: lv += int(Game.state.structures[k].level)
+	eq([Game.state.structures.size(), lv], [4, 14], "and nothing is lost")
+	ok(not b.arrange(0), "a second time there is nothing to do")
+	# the battle follows
+	Game.enter_mode("main")
+	Game.step_tick()
+	var s0: SimUnits.Structure = Game.sim.structures.filter(func(x: SimUnits.Structure) -> bool: return x.def.id == "ballista")[0]
+	var was := s0.pos
+	eq(b.move(0, s0.plot, 1, 0), "", "move the ballista during a battle")
+	Game.stats.refresh()
+	for i in 3: Game.step_tick()
+	var s1: SimUnits.Structure = Game.sim.structures.filter(func(x: SimUnits.Structure) -> bool: return x.def.id == "ballista")[0]
+	ok(s1.lane == 1 and s1.pos != was and Game.sim.structures.size() == 4, "it stands in lane 2 on the field as well")
+	# layouts
+	ok(b.save_yard("A"), "save a layout")
+	var kept := Game.state.structures.duplicate(true)
+	b.move(1, 0, 2, 3)
+	b.move(0, 0, 0, 1)
+	b.load_yard(0)
+	eq(Game.state.structures, kept, "a layout puts everything back")
+	var gone: String = kept.keys()[0]
+	Game.state.structures.erase(gone)
+	eq(b.yard_missing(0).size(), 1, "one building is missing")
+	eq(b.build_missing(0), 1, "and is built again")
+	eq(Game.state.structures[gone].type, kept[gone].type, "on its plot")
+	Game.state.structures["2:2"] = {"type": "cannon_tower", "level": 9, "craft": ""}
+	b.load_yard(0)
+	eq([Game.state.structures.size(), int(Game.state.structures["2:2"].level)], [5, 9], "what a layout does not know stays")
+	for i in 5: b.save_yard("B")
+	eq(Game.state.yards.size(), b.yard_slots(), "three layouts at most")
+	var back := PlayerState.from_dict(JSON.parse_string(JSON.stringify(Game.state.to_dict())))
+	eq(back.yards.size(), 3, "layouts are saved")
+	eq(back.yards[0].map, Game.state.yards[0].map, "as they were")
+	var old := Game.state.to_dict()
+	old.erase("yards")
+	eq(PlayerState.from_dict(old).yards, [], "a save from before has none")
+	return true
+
+
+# --- the guide and its hand ----------------------------------------------------------------------------------------------------
+
+func t_guide() -> bool:
+	(load("res://tests/shot.gd") as GDScript).call("setup", 130)
+	rich(14.0)
+	Game.state.best_wave_ever = 1200
+	Game.state.structures.erase("0:0")
+	Game.stats.dirty = true
+	Game.stats.refresh()
+	var ids := {}
+	for t: Dictionary in Content.guide:
+		ok(not ids.has(t.id) and t.group in GuideBook.GROUPS and not str(t.text).is_empty() and UI.tex(t.icon) != null, "topic %s is complete" % t.id)
+		ids[t.id] = true
+		for st: Dictionary in t.steps:
+			if st.has("page"): ok(Pages.ALL.has(st.page), "topic %s opens a page that exists" % t.id)
+	for q: Array in [["move buildings", "Move buildings"], ["how do i change the formation of my buildings", "Move buildings"], ["coins", "Earn more Coins"], ["how to get more money", "Earn more Coins"], ["boss", "Beat a boss"],
+			["relic delves", "Relic Delves"], ["resolution", "Change the resolution"], ["resolushion", "Change the resolution"], ["fullscreen", "Change the resolution"], ["pause", "Pause"], ["lantern fair", "Take part in a festival"],
+			["event goals stay zero", "Take part in a festival"], ["equip best gear", "Equip gear"], ["hire archer", "Hire"], ["rebirth", "Rebirth"], ["my game is slow", "Make the game run smoother"], ["dark mode", "Change the look"],
+			["volume", "Change the sound"], ["cannon tower", "Cannon Tower"], ["hotkeys", "Change the keys"], ["gate", "Strengthen the gate"], ["expedition", "Send an expedition"], ["neighbour", "Neighbour bonds"],
+			["timber", "Timber"], ["how do i save my game", "Save"], ["dummy", "Practise"], ["second lane", "Open and use more lanes"], ["buld tower", "Build a structure"], ["mend", "Use the commander skills"]]:
+		var got := GuideBook.search(q[0], 3)
+		ok(got.any(func(e: Dictionary) -> bool: return (e.title as String).begins_with(q[1])), "asked “%s”: %s" % [q[0], got.map(func(e: Dictionary) -> String: return e.title)])
+	ok(GuideBook.search("").is_empty() and GuideBook.search("   ?!").is_empty() and GuideBook.search("qxzvkw").is_empty(), "nonsense finds nothing")
+	ok(GuideBook.index().size() > 250, "the guide knows %d things" % GuideBook.index().size())
+	for p: String in Pages.ALL: ok(Pages.INFO.has(p) and not Pages.group_of(p).is_empty() and UI.tex(Pages.INFO[p][0]) != null, "page %s has a group, a picture and a line" % p)
+	# the hand walks through every topic and finds what it points at
+	await get_tree().process_frame
+	var g: GameRoot = load("res://scenes/game.tscn").instantiate()
+	get_tree().root.add_child(g)
+	var me := get_tree().current_scene
+	get_tree().current_scene = g
+	for i in 3: await get_tree().process_frame
+	var hand := g.hud.guide
+	var ends := [0]
+	hand.finished.connect(func(done: bool) -> void: if done: ends[0] += 1)
+	var lists: Array = Content.guide.map(func(t: Dictionary) -> Array: return [t.id, t.steps])
+	for i in 9: lists.append(["lesson %d" % (i + 1), GuideBook.lesson_steps(i, {"screen": "", "text": ""})])
+	var started := 0
+	for l: Array in lists:
+		if l[1].is_empty(): continue
+		g.hud.close()
+		var was: int = ends[0]
+		hand.start(l[0], l[1])
+		started += 1
+		var guard := 0
+		while hand.running() and hand.at >= 0 and guard < 20:
+			guard += 1
+			for i in 2: await get_tree().process_frame
+			hand._find()
+			var st: Dictionary = hand.steps[hand.at]
+			var here := hand.at
+			ok(hand._has or not st.has("at") or st.has("else"), "%s, step %d: nothing to point at for %s" % [l[0], hand.at + 1, st.get("at", "")])
+			if st.has("way") or st.has("on"):
+				if hand.target != null:
+					hand._unwire()
+					(hand.target as BaseButton).pressed.emit()
+				for i in 2: await get_tree().process_frame
+				if st.has("way") and str(st.at).begins_with("page_"): eq(g.hud.current, st.way, "%s: the way leads to the page" % l[0])
+			if hand.at == here: hand._go(here + 1)		# the hand goes on by itself once a page is open
+		eq(ends[0], was + 1, "%s comes to its end" % l[0])
+		hand._bye = 0.0
+		hand.hide()
+	ok(started >= 75, "%d walks" % started)
+	# pressed like a player presses, with the clock running: one press, one step
+	for id: String in ["formation", "build", "upgrades", "level"]:
+		g.hud.close()
+		Game.state.structures.erase("0:0")
+		var e := GuideBook.topic(id)
+		hand.start(e.title, e.steps)
+		for n in 6:
+			hand._find()
+			if not hand.running() or hand._bye > 0.0 or hand._wired == null: break
+			var now := hand.at
+			(hand._wired as BaseButton).pressed.emit()
+			await get_tree().create_timer(0.5).timeout
+			for i in range(now + 1, hand.at): ok(hand._fulfilled(hand.steps[i]), "%s: a press at step %d passed over step %d, which was not done" % [id, now + 1, i + 1])
+			ok(hand._bye > 0.0 or not hand.running() or hand.at > now, "%s: a press at step %d leads on" % [id, now + 1])
+			if hand.at >= 0 and hand.at < hand.steps.size() and hand.steps[hand.at].has("page"): eq(g.hud.current, hand.steps[hand.at].page, "%s: step %d is shown on its page" % [id, hand.at + 1])
+		hand.stop(false)
+		hand._bye = 0.0
+		hand.hide()
+	# it is small and moves calmly
+	ok(GuideHand.SIZE.y <= 90.0, "the hand is small")
+	hand.stop(false)
+	g.hud.close()
+	hand.start("calm", [{"say": "x", "at": "group_army"}])
+	hand._hello = 0.0
+	var fast := 0.0
+	var turn := 0.0
+	for i in 240:
+		var p0 := hand._hand.position
+		var r0 := hand._hand.rotation
+		hand._process(1.0 / 60.0)
+		if i > 0:
+			fast = maxf(fast, hand._hand.position.distance_to(p0) * 60.0)
+			turn = maxf(turn, absf(hand._hand.rotation - r0) * 60.0)
+	ok(fast <= 700.0 and turn < 3.0, "the hand never rushes (%d points and %.1f rad a second)" % [fast, turn])
+	ok(hand._tip.distance_to(hand.target.get_global_rect().get_center()) < 40.0, "and still arrives within four seconds")
+	var stood := hand._tip
+	hand.start("calm", [{"say": "x", "at": "group_army"}])
+	eq(hand._tip, stood, "asking again does not start it again")
+	hand.start("calm", [{"say": "y", "at": "group_world"}])
+	eq(hand.steps[0].at, "group_world", "but another task with the same name does")
+	hand.stop(false)
+	hand.start("x", [{"say": "x", "at": "pause"}])
+	var k := InputEventKey.new()
+	k.keycode = KEY_ESCAPE
+	k.pressed = true
+	g.hud.open("help")
+	get_viewport().push_input(k)
+	await get_tree().process_frame
+	ok(not hand.running() or hand._bye > 0.0, "Escape stops the hand")
+	eq(g.hud.current, "help", "and leaves the page open")
+	g.queue_free()
+	get_tree().current_scene = me
+	await get_tree().process_frame
+	return true
+
+
+# --- keys, wheel, switches, resolution -----------------------------------------------------------------------------------------
+
+func t_controls() -> bool:
+	(load("res://tests/shot.gd") as GDScript).call("setup", 45)
+	await get_tree().process_frame
+	var g: GameRoot = load("res://scenes/game.tscn").instantiate()
+	get_tree().root.add_child(g)
+	var me := get_tree().current_scene
+	get_tree().current_scene = g
+	for i in 4: await get_tree().process_frame
+	# the space bar pauses, whatever button was pressed last
+	var mend: Button = g.hud._skills.mend[0]
+	mend.grab_focus()
+	Game.paused = false
+	for down in [true, false]:
+		var k := InputEventKey.new()
+		k.keycode = KEY_SPACE
+		k.physical_keycode = KEY_SPACE
+		k.pressed = down
+		get_viewport().push_input(k)
+		await get_tree().process_frame
+	ok(Game.paused, "Space pauses")
+	near(Game.skill_cd.mend, 0.0, "and does not press the button that has the focus")
+	Game.paused = false
+	# the key stands beside the picture of a skill, not on it
+	for id: String in g.hud._skills:
+		var sb: Button = g.hud._skills[id][0]
+		var cap: Control = sb.get_child(-1)
+		ok(cap.position.x + cap.size.x <= (sb.size.x - sb.get_theme_constant("icon_max_width")) * 0.5 + 1.0, "%s: key and picture do not overlap (%.0f, %.0f)" % [id, cap.position.x + cap.size.x, (sb.size.x - sb.get_theme_constant("icon_max_width")) * 0.5])
+	# the wheel
+	g.hud.open("settings")
+	for i in 4: await get_tree().process_frame
+	var sc := g.hud.screen().scroll
+	for q: Array in [["a menu", sc.get_global_rect().get_center(), false], ["the page column", Vector2(g.hud.panel.global_position.x + 50, 500), false], ["the menu on the left", Vector2(50, 400), false], ["the field", Vector2(420, 420), true]]:
+		var mo := InputEventMouseMotion.new()
+		mo.position = q[1]
+		mo.global_position = q[1]
+		get_viewport().push_input(mo, true)
+		await get_tree().process_frame
+		for dir: int in [MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_WHEEL_UP]:
+			g.field.cam.want = 30.0
+			for i in 40:
+				var e := InputEventMouseButton.new()
+				e.button_index = dir
+				e.pressed = true
+				e.position = q[1]
+				e.global_position = q[1]
+				get_viewport().push_input(e, true)
+			ok((g.field.cam.want != 30.0) == q[2], "the wheel over %s %s" % [q[0], "zooms" if q[2] else "never zooms"])
+	# a switch
+	var got := []
+	var sw := UI.toggle(false, func(x: bool) -> void: got.append(x))
+	g.hud.add_child(sw)
+	sw.button_pressed = true
+	sw.button_pressed = false
+	eq(got, [true, false], "a switch tells its state")
+	sw.queue_free()
+	# resolution: in a window its size, on the whole screen the sharpness
+	var keep := [Settings.values["graphics.window_mode"], Settings.values["graphics.resolution"], Settings.values["graphics.render_scale"]]
+	Settings.values["graphics.render_scale"] = 1.0
+	Settings.values["graphics.window_mode"] = "windowed"
+	Settings.values["graphics.resolution"] = "1280x720"
+	near(WindowSettings.top_scale(), 1.0, "a window keeps its sharpness")
+	Settings.values["graphics.window_mode"] = "borderless"
+	Settings.values["graphics.resolution"] = "native"
+	near(WindowSettings.top_scale(), 1.0, "the native resolution too")
+	# the question after a change
+	var ss: GDScript = load("res://scripts/ui/screens/settings_screen.gd")
+	Settings.values["graphics.resolution"] = "1280x720"
+	var d: Dialog = ss.keep_display(get_tree(), "graphics.resolution", "native")
+	var names := d.row.get_children().map(func(b: Node) -> String: return b.text)
+	eq(names, ["Revert changes", "Keep changes"], "a new resolution is asked about")
+	(d.row.get_child(0) as Button).pressed.emit()
+	await get_tree().process_frame
+	eq(Settings.get_value("graphics.resolution"), "native", "Revert changes brings the old one back")
+	d = ss.keep_display(get_tree(), "graphics.resolution", "1280x720")
+	(d.row.get_child(1) as Button).pressed.emit()
+	await get_tree().process_frame
+	eq(Settings.get_value("graphics.resolution"), "native", "Keep changes keeps it")
+	Settings.values["graphics.window_mode"] = keep[0]
+	Settings.values["graphics.resolution"] = keep[1]
+	Settings.values["graphics.render_scale"] = keep[2]
+	g.queue_free()
+	get_tree().current_scene = me
+	await get_tree().process_frame
+	return true
+
+
+# --- blows, skills and the gate -----------------------------------------------------------------------------------------------
+
+func t_blows() -> bool:
+	(load("res://tests/shot.gd") as GDScript).call("setup", 45)
+	await get_tree().process_frame
+	var g: GameRoot = load("res://scenes/game.tscn").instantiate()
+	get_tree().root.add_child(g)
+	var me := get_tree().current_scene
+	get_tree().current_scene = g
+	for i in 3: await get_tree().process_frame
+	var sim := Game.sim
+	var seen := {}
+	sim.phase = CombatSim.Phase.FIGHT
+	sim.enemies.clear()
+	sim.events.clear()
+	# an enemy at a fighter strikes, and the blow is told to the picture
+	for i in 20 * 40:
+		if sim.enemies.size() < 3 and i % 20 == 0:
+			sim.spawn_enemy("ENM-001", 0)
+			var e: SimUnits.Enemy = sim.enemies.back()
+			e.hp = e.hp.mulf(1e9)
+			e.max_hp = e.hp
+			e.s = sim.routes[0].length - 14.0
+		sim.tick()
+		for ev: Array in sim.events:
+			if ev[0] == CombatSim.Ev.STRIKE: seen["gate" if ev[2] == null else "fighter"] = true
+		sim.events.clear()
+		if seen.has("fighter"): break
+	ok(seen.has("fighter"), "an enemy strikes a fighter and the picture is told")
+	# a boss is shown striking as well
+	sim._spawn_boss("BOS-001", 0, 0)
+	var b: SimUnits.Enemy = sim.enemies.back()
+	b.hp = b.hp.mulf(1e9)
+	b.max_hp = b.hp
+	b.s = sim.routes[0].length - 14.0
+	var boss := false
+	for i in 20 * 30:
+		sim.tick()
+		for ev: Array in sim.events: if ev[0] in [CombatSim.Ev.STRIKE, CombatSim.Ev.CAST] and ev[1] == b: boss = true
+		sim.events.clear()
+		if boss: break
+	ok(boss, "a boss strikes")
+	# the gate has four looks
+	eq(g.field._gates.size(), 4, "four looks of the gate")
+	sim.phase = CombatSim.Phase.FIGHT
+	for x: Array in [[1.0, 0], [0.5, 1], [0.2, 2], [0.9, 0]]:
+		sim.gate_hp = sim.gate_max.mulf(x[0])
+		g.field._draw_gate(sim, 0.016, 0.016)
+		eq(g.field._gate_state, x[1], "at %d%% health" % int(x[0] * 100))
+		eq(g.field._gates.filter(func(n: Node3D) -> bool: return n.visible).size(), 1, "one look at a time")
+	sim.gate_hp = BigNum.ZERO
+	sim.phase = CombatSim.Phase.FAILED
+	g.field._draw_gate(sim, 0.016, 0.016)
+	eq(g.field._gate_state, 3, "a fallen gate lies in ruins")
+	g.queue_free()
+	get_tree().current_scene = me
+	await get_tree().process_frame
+	# the arena has figures of straw
+	fresh(20)
+	Game.enter_mode("training")
+	for i in 40: Game.step_tick()
+	ok(Game.sim.enemies.any(func(e: SimUnits.Enemy) -> bool: return e.dummy), "the arena has straw figures")
+	Game.enter_mode("main")
+	return true
+
+
+# --- trees and animals --------------------------------------------------------------------------------------------------------
+
+func t_wild() -> bool:
+	for kit: String in Critters.HOMES:
+		for a: String in Critters.HOMES[kit][0]: ok(Critters.WAYS.has(a), "%s of %s can walk" % [a, kit])
+	var far := 0.0
+	for i in 10:
+		var land := ForgeEnv.new(i)
+		var solid: PackedVector3Array = ModelLib.mesh("env_%s_props0" % Content.realms[i].id).get_meta("solid", PackedVector3Array())
+		ok(solid.size() > 20, "realm %d knows its trees and stones (%d)" % [i + 1, solid.size()])
+		var c := Critters.new(land, solid, 12)
+		ok(c.ground.size() >= 8, "realm %d has animals (%d)" % [i + 1, c.ground.size()])
+		var foe := SimUnits.Enemy.new()
+		foe.alive = true
+		var near := 99.0
+		var bad := 0
+		for n in 60 * 20:		# twenty seconds, with a monster that walks through the realm
+			foe.pos = Vector2(18.0 - n * 0.03, sin(n * 0.01) * 9.0)
+			c.update(1.0 / 60.0, [foe])
+			for a in c.ground:
+				near = minf(near, land.road(a.pos))
+				if is_nan(a.pos.x) or is_nan(a.y): bad += 1
+		eq(bad, 0, "realm %d: every animal has a place" % [i + 1])
+		ok(near > 0.0, "realm %d: no animal walks on the road (%.2f)" % [i + 1, near])
+		for a in c.ground: far = maxf(far, a.pos.distance_to(a.home))
+		# a tall tree never hides the road
+		var tall := 0
+		for n in range(0, land.samples.size(), 9): if land.low_if_hiding("round", land.samples[n] + Vector2(0, 1.5)) != "bush": tall += 1
+		eq(tall, 0, "realm %d: no tall tree right before the road" % [i + 1])
+	ok(far > 0.5 and far < 30.0, "they walk about, and stay in the realm (%.1f)" % far)
+	# the picture follows the setting
+	(load("res://tests/shot.gd") as GDScript).call("setup", 45)
+	await get_tree().process_frame
+	var keep: bool = Settings.values["graphics.animals"]
+	var g: GameRoot = load("res://scenes/game.tscn").instantiate()
+	get_tree().root.add_child(g)
+	for x: bool in [false, true]:
+		Settings.values["graphics.animals"] = x
+		g.field.apply_settings()
+		eq(g.field._animals, x and not Settings.get_value("performance.low_end") if Settings.DEFS.has("performance.low_end") else x, "wild animals %s" % x)
+	Settings.values["graphics.animals"] = keep
+	g.queue_free()
+	await get_tree().process_frame
+	return true
+
+
+# --- the system tray ----------------------------------------------------------------------------------------------------------
+
+func t_tray() -> bool:
+	# the card is always fully on the screen, wherever the taskbar is
+	var size := Vector2i(Tray.CARD)
+	for x: Array in [["below", Rect2i(0, 0, 1920, 1040), Vector2i(1710, 1060)], ["above", Rect2i(0, 40, 1920, 1040), Vector2i(1710, 20)], ["left", Rect2i(60, 0, 1860, 1080), Vector2i(30, 1000)],
+			["right", Rect2i(0, 0, 1860, 1080), Vector2i(1890, 1000)], ["hidden", Rect2i(0, 0, 1920, 1080), Vector2i(1710, 1065)], ["second screen", Rect2i(-1280, 0, 1280, 984), Vector2i(-60, 1000)], ["small", Rect2i(0, 0, 1366, 728), Vector2i(1200, 745)]]:
+		var r := Rect2i(Tray.place(size, x[2], x[1]), size)
+		ok((x[1] as Rect2i).encloses(r), "taskbar %s: the card is on the screen, %s" % [x[0], r])
+	# the button on the taskbar
+	eq([Tray.answer(true, false), Tray.answer(true, true), Tray.answer(false, true), Tray.answer(false, false)], ["", "hide", "", "leave"], "the window and the card follow each other")
+	(load("res://tests/shot.gd") as GDScript).call("setup", 45)
+	await get_tree().process_frame
+	var g: GameRoot = load("res://scenes/game.tscn").instantiate()
+	get_tree().root.add_child(g)
+	var me := get_tree().current_scene
+	get_tree().current_scene = g
+	for i in 3: await get_tree().process_frame
+	var t := Tray.it
+	ok(t != null and not Tray.on, "the tray waits")
+	t.enter(true)
+	ok(Tray.on and t.open and t.visible and not g.ui.visible, "the card is there, the interface is put away")
+	for b: String in ["TrayPause", "TraySpeed", "TraySound", "TrayQuit", "TrayOpen", "TrayHide"]:
+		ok(t._card.find_child(b, true, false) is GameButton, "the card has " + b)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	eq(t._ui.wave.text, "Wave %d" % Game.sim.wave.index, "the card names the wave")
+	# earnings are counted from now on
+	eq(t.gained(), {}, "nothing earned yet")
+	Game.economy.grant("coins", BigNum.of(1500.0), "test")
+	Game.economy.grant("gems", BigNum.of(3.0), "test")
+	var got := t.gained()
+	ok(got.has("coins") and absf(got.coins.to_float() - 1500.0) < 1.0 and got.has("gems") and got.size() == 2, "what is earned in the tray is counted: %s" % [got.keys()])
+	t._refresh()
+	eq(t._money.get_child_count(), 2, "and shown")
+	var p := Game.paused
+	(t._ui.pause as Button).pressed.emit()
+	eq(Game.paused, not p, "Pause works from the card")
+	(t._ui.pause as Button).pressed.emit()
+	# the focus of another window does not stop the battle
+	Settings.values["general.pause_on_focus_loss"] = true
+	g._notification(NOTIFICATION_APPLICATION_FOCUS_OUT)
+	ok(not Game.paused, "another window does not stop a battle in the tray")
+	t.note("A test", "warn")
+	eq(t._ui.note.text, "A test", "news are written on the card")
+	t.hide_card()
+	ok(Tray.on and not t.open and g.field.resting, "put away: nothing is drawn")
+	t._on_icon(MOUSE_BUTTON_LEFT, Vector2i(1700, 1060))
+	ok(t.open and not g.field.resting, "a click on the icon shows the card")
+	t.leave()
+	ok(not Tray.on and g.ui.visible and not t.visible, "the big window is back")
+	g._notification(NOTIFICATION_APPLICATION_FOCUS_OUT)
+	ok(Game.paused, "in the big window the setting counts")
+	g._notification(NOTIFICATION_APPLICATION_FOCUS_IN)
+	Settings.values["general.pause_on_focus_loss"] = false
+	# closing
+	Settings.values["general.on_close"] = "quit"
+	ok(not g._on_close(), "Close the game closes it")
+	ok(not "general.tray_seen" in Settings.UNSEEN or Settings.DEFS.has("general.tray_seen"), "what is not shown still exists")
+	Settings.values["general.on_close"] = "ask"
+	# one game at a time
+	OnlyOne.base = ""
+	ok(OnlyOne.folder().is_empty(), "tests may run side by side")
+	g.queue_free()
+	get_tree().current_scene = me
+	await get_tree().process_frame
+	ok(not Tray.on and Tray.it == null, "nothing is left of the tray")
+	return true
+
+
+# --- icons that come alive ----------------------------------------------------------------------------------------------------
+
+func t_live() -> bool:
+	for id: String in LiveIcon.FILMS:
+		var f := LiveIcon.film(id)
+		ok(f != null and f.get_size() == Vector2(96 * LiveIcon.COLS, 96 * LiveIcon.FRAMES / LiveIcon.COLS), "%s has its film" % id)
+		ok(UI.tex(id) != null, "%s has its picture" % id)
+	var i := LiveIcon.new()
+	i.size = Vector2(40, 40)
+	add_child(i)
+	for id: String in LiveIcon.MOVES:
+		i.id = id
+		i._pose(0.0)
+		near(i.offset_transform_rotation, 0.0, id + " begins at rest")
+		var moved := false
+		for n in 21:
+			i._pose(n / 20.0)
+			if absf(i.offset_transform_rotation) > 0.05 or i.offset_transform_position.length() > 1.0 or (i.offset_transform_scale - Vector2.ONE).length() > 0.04: moved = true
+		ok(moved, id + " moves")
+		var end := fposmod(i.offset_transform_rotation + 0.001, PI * 0.5)
+		ok(end < 0.01 and i.offset_transform_position.length() < 0.2 and (i.offset_transform_scale - Vector2.ONE).length() < 0.02, id + " ends at rest")
+	i.queue_free()
+	# on a button: awake while pointed at, and back to its own picture afterwards
+	var b := UI.button("", func() -> void: pass, "Flat", "nav_settings")
+	add_child(b)
+	var still := b.face.texture
+	var reduced: bool = Settings.values["accessibility.reduced_motion"]
+	Settings.values["accessibility.reduced_motion"] = false
+	b.mouse_entered.emit()
+	ok(b.face.hot and b.face.texture is AtlasTexture, "the gear turns while it is pointed at")
+	b.face._process(0.3)
+	var at: Rect2 = (b.face.texture as AtlasTexture).region
+	b.change_face(still)
+	b.face._process(0.3)
+	ok(b.face.texture is AtlasTexture and (b.face.texture as AtlasTexture).region != at, "and goes on when the page is refreshed")
+	b.mouse_exited.emit()
+	ok(not b.face.hot, "left alone")
+	b.face._process(2.0)
+	ok(b.face.texture == still and not b.face.is_processing(), "it rests with its own picture")
+	Settings.values["accessibility.reduced_motion"] = true
+	b.mouse_entered.emit()
+	ok(not b.face.hot, "reduced motion keeps it still")
+	Settings.values["accessibility.reduced_motion"] = reduced
+	b.queue_free()
 	return true

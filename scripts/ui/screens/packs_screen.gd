@@ -50,7 +50,7 @@ func _card(id: String) -> void:
 	t.add_child(UI.head(p.name, 23))
 	t.add_child(UI.para(p.text, 18, UI.soft()))
 	if ps.open(id): t.add_child(UI.label("Unlocked and ready", 18, UI.GREEN, true))
-	elif ps.owned(id): t.add_child(UI.label("Unlocked, the file is missing", 18, UI.TERRA, true))
+	elif ps.owned(id): t.add_child(UI.label("Unlocked, the file is missing" if PackFiles.find(id).is_empty() else "Unlocked, load the new file", 18, UI.TERRA, true))
 	elif not ps.reached(id): t.add_child(UI.label("Opens at wave %d" % int(p.wave), 18, UI.TERRA, true))
 	h.add_child(UI.button("Less" if inside == id else "Look inside", func() -> void:
 		inside = "" if inside == id else id
@@ -110,7 +110,7 @@ func _shop(v: VBoxContainer, id: String) -> void:
 
 func _file(v: VBoxContainer, id: String, p: Dictionary) -> void:
 	var ps := Game.packs
-	v.add_child(UI.para("You own this pack for good. Its file, %s (%s), is not on this computer yet." % [p.file, megabytes(int(p.size))], 18))
+	v.add_child(UI.para(("You own this pack for good. Its file, %s (%s), is not on this computer yet." if PackFiles.find(id).is_empty() else "You own this pack for good. Its file on this computer, %s, is from another version of the game. Load the new one (%s) once.") % [p.file, megabytes(int(p.size))], 18))
 	if ps.loading == id:
 		var b := UI.bar(UI.GREEN, 14)
 		v.add_child(b)

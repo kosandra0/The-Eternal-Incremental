@@ -43,6 +43,7 @@ func _banner() -> void:
 		b.pressed.connect(func() -> void:
 			picking = not picking
 			rebuild())
+		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		h.add_child(b)
 	var v := UI.vbox(4)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL

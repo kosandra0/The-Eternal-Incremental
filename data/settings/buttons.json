@@ -8,13 +8,13 @@
    "text": "Painted wood with a firm lower edge.",
    "unlock": {},
    "radius": [
-    9,
-    9,
-    9,
-    9
+    11,
+    11,
+    11,
+    11
    ],
-   "border": 2,
-   "bottom": 4
+   "border": 1,
+   "bottom": 3
   },
   {
    "id": "soft",

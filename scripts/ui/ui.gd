@@ -111,7 +111,7 @@ static func make_theme() -> Theme:
 	t.default_font_size = fs(20)
 	t.set_color("font_color", "Label", ink())
 	for kind: Array in [["Button", CARD, LINE, ink()], ["GreenButton", GREEN_B, GREEN_B.darkened(0.35), Color.WHITE], ["TerraButton", TERRA_B, TERRA_B.darkened(0.35), Color.WHITE],
-			["FlatButton", Color(1, 1, 1, 0), Color(1, 1, 1, 0), ink()], ["RailButton", DEEP.lerp(CARD, 0.25), LINE, ink()]]:
+			["FlatButton", Color(1, 1, 1, 0), Color(1, 1, 1, 0), ink()], ["RailButton", DEEP.lerp(CARD, 0.35), Color(LINE, 0.85), ink()]]:
 		var n: String = kind[0]
 		if n != "Button":
 			t.set_type_variation(n, "Button")
@@ -142,8 +142,37 @@ static func make_theme() -> Theme:
 		t.set_font("font", n, bold)
 		t.set_font_size("font_size", n, fs(19))
 		t.set_constant("h_separation", n, 7)
+	# the menu on the left and the list of pages: quiet until pointed at, the open one wears a coloured edge
+	for n: String in ["NavButton", "NavOnButton"]:
+		t.set_type_variation(n, "Button")
+		var clear_bg := Color(CARD, 0.0) if n == "NavButton" else CARD
+		var nav := box(clear_bg, Color(LINE, 0.0) if n == "NavButton" else Color(LINE, 0.7), 1, 12, 4, 7)
+		if n == "NavOnButton":
+			nav.border_width_left = 5
+			nav.border_color = TERRA
+			nav.border_width_top = 0
+			nav.border_width_right = 0
+			nav.border_width_bottom = 0
+			nav.shadow_color = Color(0, 0, 0, 0.16)
+			nav.shadow_size = 4
+			nav.shadow_offset = Vector2(0, 2)
+		var nav_h := nav.duplicate() as StyleBoxFlat
+		if n == "NavButton": nav_h.bg_color = Color(CARD, 0.65) if not dark else Color(LINE, 0.22)
+		for p: Array in [["normal", nav], ["hover", nav_h], ["pressed", nav_h], ["hover_pressed", nav_h], ["disabled", nav]]: t.set_stylebox(p[0], n, p[1])
+		t.set_stylebox("focus", n, box(Color(1, 1, 1, 0), BLUE, 3, 12, 4, 7))
+		for c: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+			t.set_color(c, n, ink() if n == "NavOnButton" else soft())
+		t.set_font("font", n, bold)
+		t.set_font_size("font_size", n, mini(fs(17), 20))
+		t.set_constant("h_separation", n, 0)
+	# one choice of several views, side by side in one tray
+	t.set_type_variation("SegButton", "Button")
+	var seg := box(Color(1, 1, 1, 0), Color(1, 1, 1, 0), 0, 9, 13, 7)
+	var seg_h := box(Color(CARD, 0.6) if not dark else Color(LINE, 0.25), Color(1, 1, 1, 0), 0, 9, 13, 7)
+	for p: Array in [["normal", seg], ["hover", seg_h], ["pressed", seg_h], ["hover_pressed", seg_h], ["disabled", seg]]: t.set_stylebox(p[0], "SegButton", p[1])
+	for c: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]: t.set_color(c, "SegButton", soft() if c == "font_color" else ink())
 	t.set_type_variation("LockButton", "Button")
-	var lk := box(DEEP.darkened(0.07), LINE.darkened(0.1), 2, 9, 12, 7)
+	var lk := box(DEEP.darkened(0.04), Color(LINE, 0.8), 1, 10, 12, 7)
 	for st: String in ["normal", "hover", "pressed"]:
 		t.set_stylebox(st, "LockButton", lk)
 	for c: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
@@ -157,36 +186,36 @@ static func make_theme() -> Theme:
 	t.set_stylebox("pressed", "OnButton", on)
 	for c: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		t.set_color(c, "OnButton", Color.WHITE)
-	t.set_stylebox("panel", "PanelContainer", box(CARD, LINE, 2, 10, 12, 10))
-	t.set_stylebox("panel", "TooltipPanel", box(Color("#33241b"), Color("#caa56e"), 2, 8, 12, 8))
+	t.set_stylebox("panel", "PanelContainer", box(CARD, Color(LINE, 0.6), 1, 12, 12, 10))
+	t.set_stylebox("panel", "TooltipPanel", box(Color("#33241b"), Color("#caa56e"), 1, 10, 14, 10))
 	t.set_color("font_color", "TooltipLabel", Color("#fbf1da"))
 	t.set_font_size("font_size", "TooltipLabel", fs(18))
-	var bg_bar := box(DEEP.darkened(0.05), LINE, 1, 6, 0, 0)
+	var bg_bar := box(DEEP.darkened(0.08), Color(LINE, 0.7), 1, 7, 0, 0)
 	t.set_stylebox("background", "ProgressBar", bg_bar)
-	t.set_stylebox("fill", "ProgressBar", box(GREEN, GREEN.darkened(0.2), 0, 5, 0, 0))
+	t.set_stylebox("fill", "ProgressBar", box(GREEN, GREEN.darkened(0.2), 0, 6, 0, 0))
 	t.set_color("font_color", "ProgressBar", ink())
 	t.set_font_size("font_size", "ProgressBar", fs(16))
 	for s: String in ["VScrollBar", "HScrollBar"]:
-		t.set_stylebox("scroll", s, box(DEEP, DEEP, 0, 6, 5, 5))
+		t.set_stylebox("scroll", s, box(Color(DEEP, 0.6), DEEP, 0, 5, 4, 4))
 		for g: String in ["grabber", "grabber_highlight", "grabber_pressed"]:
-			t.set_stylebox(g, s, box(LINE.darkened(0.12) if g == "grabber" else BROWN, BROWN, 0, 6, 5, 5))
+			t.set_stylebox(g, s, box(Color(LINE.darkened(0.08), 0.85) if g == "grabber" else BROWN, BROWN, 0, 5, 4, 4))
 	var sl := box(DEEP.darkened(0.08), LINE, 1, 5, 4, 4)
 	t.set_stylebox("slider", "HSlider", sl)
 	t.set_stylebox("grabber_area", "HSlider", box(GREEN, GREEN, 0, 5, 4, 4))
 	t.set_stylebox("grabber_area_highlight", "HSlider", box(GREEN.lightened(0.1), GREEN, 0, 5, 4, 4))
 	for n: String in ["LineEdit", "OptionButton"]:
-		t.set_stylebox("normal", n, box(CARD, LINE, 2, 8, 12, 6))
-	t.set_stylebox("hover", "OptionButton", box(CARD.lightened(0.3 if not dark else 0.08), BROWN, 2, 8, 12, 6))
-	t.set_stylebox("pressed", "OptionButton", box(DEEP, BROWN, 2, 8, 12, 6))
-	t.set_stylebox("disabled", "OptionButton", box(DEEP, LINE, 2, 8, 12, 6))
-	t.set_stylebox("focus", "LineEdit", box(Color(1, 1, 1, 0), BLUE, 3, 8, 12, 6))
+		t.set_stylebox("normal", n, box(CARD, Color(LINE, 0.9), 1, 10, 14, 7))
+	t.set_stylebox("hover", "OptionButton", box(CARD.lightened(0.3 if not dark else 0.08), BROWN, 1, 10, 14, 7))
+	t.set_stylebox("pressed", "OptionButton", box(DEEP, BROWN, 1, 10, 14, 7))
+	t.set_stylebox("disabled", "OptionButton", box(DEEP, LINE, 1, 10, 14, 7))
+	t.set_stylebox("focus", "LineEdit", box(Color(1, 1, 1, 0), BLUE, 3, 10, 14, 7))
 	for c: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		t.set_color(c, "OptionButton", ink())
 	t.set_constant("modulate_arrow", "OptionButton", 1)
 	t.set_color("font_color", "LineEdit", ink())
 	t.set_color("font_placeholder_color", "LineEdit", Color(soft(), 0.85))
 	t.set_color("caret_color", "LineEdit", ink())
-	t.set_stylebox("panel", "PopupMenu", box(CARD, BROWN, 2, 8, 8, 8))
+	t.set_stylebox("panel", "PopupMenu", box(CARD, Color(BROWN, 0.8), 1, 12, 10, 10))
 	t.set_stylebox("hover", "PopupMenu", box(DEEP, DEEP, 0, 6, 8, 4))
 	t.set_color("font_color", "PopupMenu", ink())
 	t.set_color("font_hover_color", "PopupMenu", ink())
@@ -229,8 +258,8 @@ static func shape(st: Dictionary, bg: Color, bd: Color) -> StyleBoxFlat:
 
 static func _rule() -> StyleBoxLine:
 	var l := StyleBoxLine.new()
-	l.color = LINE
-	l.thickness = 2
+	l.color = Color(LINE, 0.55)
+	l.thickness = 1
 	return l
 
 
@@ -277,6 +306,7 @@ static func button(text: String, cb: Callable, kind: String = "", ic: String = "
 	if not ic.is_empty():
 		if ic.begins_with("g_"): b.tint = BROWN
 		b.set_face(tex(ic), px if px > 0 else fs(22))
+		b.face.id = ic
 	b.custom_minimum_size = Vector2(44, 44)
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	b.pressed.connect(func() -> void:
@@ -369,7 +399,8 @@ static func gap() -> Control:
 
 static func card(bg: Color = CARD, border: Color = LINE, m: int = 12) -> PanelContainer:
 	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", box(bg, border, 2, 10, m, maxi(4, m - 3)))
+	var plain := border == LINE
+	p.add_theme_stylebox_override("panel", box(bg, Color(LINE, 0.55) if plain else border, 1 if plain else 2, 12, m + 2, maxi(6, m - 1)))
 	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	p.mouse_filter = Control.MOUSE_FILTER_PASS
 	return p
@@ -385,17 +416,58 @@ static func bar(k: Color = GREEN, h: int = 14) -> ProgressBar:
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	b.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if k != GREEN:
-		b.add_theme_stylebox_override("fill", box(k, k, 0, 5, 0, 0))
+		b.add_theme_stylebox_override("fill", box(k, k, 0, 6, 0, 0))
 	return b
 
 
 static func chip(text: String, k: Color = BROWN) -> PanelContainer:
 	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", box(Color(k, 0.14), k, 1, 7, 8, 1))
+	p.add_theme_stylebox_override("panel", box(Color(k, 0.13), Color(k, 0.6), 1, 9, 9, 2))
 	p.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	p.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	p.mouse_filter = Control.MOUSE_FILTER_PASS
 	p.add_child(label(text, 16, k.darkened(0.35) if not dark else k.lightened(0.45)))
+	return p
+
+
+## The paper sheet that floats over the battlefield: a hair line, round corners and a soft shadow.
+static func sheet(bg: Color = PAPER, r: int = 16, mx: int = 14, my: int = 10) -> StyleBoxFlat:
+	var s := box(bg, Color(BROWN, 0.45), 1, r, mx, my)
+	s.shadow_color = Color(0.09, 0.06, 0.03, 0.3)
+	s.shadow_size = 9
+	s.shadow_offset = Vector2(0, 3)
+	return s
+
+
+## A number with its picture in a rounded field.
+static func pill(ic: String, px: int = 26, text: String = "", fsize: int = 20) -> PanelContainer:
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", box(Color(DEEP, 0.6), Color(LINE, 0.35), 1, 15, 9, 3))
+	p.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var h := hbox(6)
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.add_child(h)
+	h.add_child(icon(ic, px))
+	var l := label(text, fsize, null, true)
+	h.add_child(l)
+	p.set_meta("label", l)
+	return p
+
+
+## Several views side by side in one tray; `cb` gets the name of the chosen one.
+static func segments(names: Array, current: String, cb: Callable) -> PanelContainer:
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", box(Color(DEEP, 0.75), Color(LINE, 0.3), 1, 13, 4, 4))
+	p.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN if names.size() < 6 else Control.SIZE_EXPAND_FILL
+	var h: Container = hbox(3) if names.size() < 6 else HFlowContainer.new()
+	if names.size() >= 6:
+		h.add_theme_constant_override("h_separation", 3)
+		h.add_theme_constant_override("v_separation", 3)
+	p.add_child(h)
+	for n: String in names:
+		var b := button(n, func() -> void: cb.call(n), "On" if n == current else "Seg")
+		b.custom_minimum_size = Vector2(44, 40)
+		h.add_child(b)
 	return p
 
 
@@ -441,4 +513,15 @@ static func portrait_button(id: String, px: int, kind: String = "Rail") -> Butto
 	i.position = Vector2(4, 4)
 	b.add_child(i)
 	Motion.wire(b)
+	return b
+
+
+## A switch: a small lever that slides, green when on. `cb` gets the new state.
+static func toggle(on: bool, cb: Callable) -> Button:
+	var b := Switch.new()
+	b.toggle_mode = true
+	b.button_pressed = on
+	b.toggled.connect(func(x: bool) -> void:
+		Audio.play("click")
+		cb.call(x))
 	return b

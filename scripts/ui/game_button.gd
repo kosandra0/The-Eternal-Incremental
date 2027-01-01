@@ -5,7 +5,7 @@ extends Button
 
 static var _blank: Dictionary = {}		# px -> invisible texture; its size makes room for the picture
 
-var face: TextureRect
+var face: LiveIcon
 var tint: Variant = null		# colour of one-colour glyphs; null leaves the picture as painted
 
 
@@ -19,18 +19,18 @@ func set_face(t: Texture2D, px: int) -> void:
 	icon = _blank[px]
 	add_theme_constant_override("icon_max_width", px)
 	if face == null:
-		face = TextureRect.new()
+		face = LiveIcon.new()
 		face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		face.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		face.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		add_child(face)
-	face.texture = t
+	face.change(t)
 	queue_redraw()
 
 
 func change_face(t: Texture2D) -> void:
-	if face != null and face.texture != t: face.texture = t
+	if face != null: face.change(t)
 
 
 func _notification(what: int) -> void:

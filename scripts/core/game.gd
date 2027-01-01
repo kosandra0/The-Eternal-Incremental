@@ -74,6 +74,8 @@ var _dirty_stats := false
 var _news: Array = []			# fighters that became available since the last message
 var _last_boss_report: Dictionary = {}
 var updater: Updater
+var closing := Callable()		# asked when the window is closed: true = not now
+var _closing := false
 var _home: SaveService			# the real save while a practice game is open
 var _wanted: Array = []			# practice game to open with the next game page: [id, begin anew]
 
@@ -259,12 +261,20 @@ func save_now(reason: String) -> bool:
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_PREDELETE or what == NOTIFICATION_WM_CLOSE_REQUEST: ModelLib.finish()
+	if what == NOTIFICATION_PREDELETE: ModelLib.finish()
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		if not _closing and closing.is_valid() and closing.call(): return		# the page asks first, or the game goes to the tray
+		ModelLib.finish()
 		if running:
 			save_now("exit")
 		Settings.save_file()
 		get_tree().quit()
+
+
+## Saves and closes without asking.
+func close() -> void:
+	_closing = true
+	get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
 
 
 # --- conditions -------------------------------------------------------------------

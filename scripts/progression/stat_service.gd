@@ -57,6 +57,8 @@ func build(for_mode: String, track: bool) -> ModifierSet:
 	if store > 0.0:
 		ms.add("material_gain", store, "Resource Silo")
 		ms.add("offline_materials", store, "Resource Silo")
+	if game.build != null:
+		for x: Array in game.build.bonds(): ms.apply(x[0].mods, 1.0, 1.0, x[0].name)
 	game.plans.apply(ms)
 	game.wayside.apply(ms)
 	game.trips.apply(ms)

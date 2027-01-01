@@ -22,7 +22,6 @@ func build() -> void:
 		rebuild()))
 	var fs := Game.festivals
 	if fs.running() >= 0: Game.state.festival["seen"] = fs.running()
-	if not fs.open(): note("You can take part from wave %d on." % int(Content.festival_data.wave))
 	match tab:
 		"Now": _now()
 		"Calendar": _calendar()
@@ -64,6 +63,9 @@ func _now() -> void:
 			if fs.join():
 				Audio.play("unlock")
 				rebuild(), "Green"))
+		else:
+			v.add_child(UI.locked_button("Take part from wave %d on" % int(Content.festival_data.wave), _closed_why()))
+		v.add_child(UI.para("The goals below begin to count when you take part. What you did before does not count.", 18, UI.TERRA))
 		v.add_child(UI.para("Taking part is free. The event comes back after %d weeks, with everything you see here." % Content.festivals.size(), 17, UI.soft()))
 	else: v.add_child(UI.label("You are taking part", 19, UI.GREEN, true))
 	section("Goals")
@@ -91,15 +93,21 @@ func _now() -> void:
 	bh.add_child(UI.icon("festival_ribbons", 24))
 	bh.add_child(UI.label(str(ceili(float(b.pay) * Game.modes.trials.scale())), 20, null, true))
 	var go := UI.button("Enter", func() -> void:
+		if not fs.joined():
+			Events.toast.emit("Press Take part first. Then this battle is open to you." if fs.open() else _closed_why(), "lock")
+			return
 		if Game.mode != "main":
 			Events.toast.emit("Finish the current run first.", "warn")
 			return
 		var e := Game.modes.begin("festival", ev.id)
 		if e.is_empty(): closed.emit()
-		else: Events.toast.emit(e, "warn"), "Terra")
-	go.disabled = not fs.joined()
+		else: Events.toast.emit(e, "warn"), "Terra" if fs.joined() else "Lock", "" if fs.joined() else "g_lock", UI.fs(18))
 	bh.add_child(go)
 	_soonest()
+
+
+func _closed_why() -> String:
+	return "Events open at wave %d. Your best wave is %d: clear %d more." % [int(Content.festival_data.wave), Game.state.best_wave_ever, maxi(1, int(Content.festival_data.wave) - 1 - Game.state.best_wave_ever)]
 
 
 func _goal(to: Container, ev: Dictionary, i: int) -> void:
@@ -119,6 +127,9 @@ func _goal(to: Container, ev: Dictionary, i: int) -> void:
 	live(func() -> void:
 		var n := fs.count(i)
 		b.value = n / float(g.n)
+		if not fs.joined():
+			UI.set_text(l, "starts when you take part")
+			return
 		UI.set_text(l, "Done" if fs.is_done(i) else "%s of %s" % [NumberFormat.group(n), NumberFormat.group(int(g.n))]))
 
 

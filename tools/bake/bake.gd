@@ -31,6 +31,9 @@ func _ready() -> void:
 			if only in ["", "units", "creatures"]:
 				for id: String in CastEnemies.ids(): if pick.is_empty() or id in pick: _save(id + suf, CastEnemies.build(id).mesh(), "enemy")
 				for id: String in CastBosses.ids(): if pick.is_empty() or id in pick: _save(id + suf, CastBosses.build(id).mesh(), "boss")
+		if only in ["", "units", "animals"]:
+			Forge.quality = 0.55
+			for id: String in Fauna.ids(): _save("ANI-" + id, Fauna.build(id).mesh(), "animal")
 		Forge.quality = 1.0
 		if only in ["", "units", "structures"]:
 			for id: String in CastStructures.ids(): _save(id, CastStructures.build(id).mesh(), "structure")
@@ -44,8 +47,9 @@ func _ready() -> void:
 			var id: String = Content.realms[i].id
 			_save("env_%s_ground" % id, e.ground(), "terrain")
 			var p := e.props()
-			for k in p.size(): _save("env_%s_props%d" % [id, k], p[k], "scenery")
 			var l := e.life()
+			p[0].set_meta("solid", e.solid())		# animals walk around these
+			for k in p.size(): _save("env_%s_props%d" % [id, k], p[k], "scenery")
 			for k in l.size(): _save("env_%s_life%d" % [id, k], l[k], "scenery")
 			print("baked ", id)
 		if realm < 0: _manifest("env")

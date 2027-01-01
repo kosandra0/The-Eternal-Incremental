@@ -40,8 +40,8 @@
    "plan": "The Tide Table",
    "tale": "The Bell Below",
    "file": "eternal_deep.pcz",
-   "size": 18344495,
-   "sha256": "3bffedbf4e0be0eae4e720e692aa4aa4e8dc3f83dc76c8ae1893270563a404bc"
+   "size": 18022153,
+   "sha256": "fd3a8961462c4de95a399186080a865afea8a8e07df48f79388cf5bbe0e01259"
   },
   {
    "id": "clockwork",
@@ -79,8 +79,8 @@
    "plan": "Overwound",
    "tale": "The Owner of the Fair",
    "file": "eternal_clockwork.pcz",
-   "size": 11863327,
-   "sha256": "2116fa448a780e194263e05a957285a1f3c828f5691221282eb64348a8647855"
+   "size": 16196283,
+   "sha256": "24db298deb722900d8d92f2e39cbf246f97c63208bef4a7353cd65061be5fb07"
   },
   {
    "id": "frostlight",
@@ -118,8 +118,8 @@
    "plan": "First Frost",
    "tale": "The Night Post",
    "file": "eternal_frostlight.pcz",
-   "size": 8982025,
-   "sha256": "6d52f7ca4dc09238e5a04c878a8c5e093506cb229fc3086dd59b25e9b14f131b"
+   "size": 10043717,
+   "sha256": "f3c74656d0f07ccddb59fd86ceaa9218e3c35bea380174e0c0e48df3a438cbf7"
   },
   {
    "id": "ashen",
@@ -157,8 +157,8 @@
    "plan": "The Pyre",
    "tale": "The Empty Throne",
    "file": "eternal_ashen.pcz",
-   "size": 13125976,
-   "sha256": "3125f854e1e6685249ebd2e0f77393e36e9c868526371263e6ebe1774e08e71d"
+   "size": 12730953,
+   "sha256": "020053bbc78a871c2ef6d2606a21b605448c4471462537ad2920fe0361bf16a5"
   },
   {
    "id": "masquerade",
@@ -196,8 +196,8 @@
    "plan": "The Masked Ball",
    "tale": "The Host",
    "file": "eternal_masquerade.pcz",
-   "size": 13716657,
-   "sha256": "53c38a2eb098edd0df8459b8173736e1bd75e95ff7aa519bc7a118716f124a18"
+   "size": 16003315,
+   "sha256": "1d90613ad9d3ff191500fc55d2aef323f3a7c4709e44b81fe112c3411c7f283f"
   },
   {
    "id": "lostsun",
@@ -235,8 +235,8 @@
    "plan": "The Sandglass",
    "tale": "The Door in the Sand",
    "file": "eternal_lostsun.pcz",
-   "size": 10876698,
-   "sha256": "67cd180dd103c39d031b409ca9f908ed6aa94de7351cd6346e8a0cf81d6b2aca"
+   "size": 11757402,
+   "sha256": "9936af713a7378283a1d98d0c43c451c30ccadc62cd422c46994a82f2b14256a"
   }
  ]
 }

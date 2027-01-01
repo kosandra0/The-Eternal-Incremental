@@ -1,0 +1,1421 @@
+{
+ "version": 1,
+ "note": "Topics of the guide. Steps: say, at (what the hand points at, see GuideHand), page, tab, look (point only, do not wait for a press), else (words when there is nothing to point at).",
+ "topics": [
+  {
+   "id": "goal",
+   "title": "What is the goal of the game?",
+   "group": "First steps",
+   "icon": "grp_battle",
+   "keys": "goal win start begin how play objective purpose point",
+   "text": "Enemies walk the road to your gate. Your fighters stop them. Clear waves, earn Coins, grow stronger and go farther. Every tenth wave brings a boss.",
+   "steps": [
+    {
+     "say": "This is your gate. Nothing may pass it.",
+     "at": "world:gate"
+    },
+    {
+     "say": "These are your fighters. They fight without orders.",
+     "at": "world:squad"
+    },
+    {
+     "say": "The wave you are on, and how much of it is beaten.",
+     "at": "wave",
+     "look": true
+    },
+    {
+     "say": "When a wave is beaten, go on to the next one here.",
+     "at": "next",
+     "look": true
+    }
+   ]
+  },
+  {
+   "id": "first",
+   "title": "What should I do first?",
+   "group": "First steps",
+   "icon": "grp_growth",
+   "keys": "first early beginner new start tips order",
+   "text": "Spend your first Coins on fighter levels, then press Next wave. Hire the archer as soon as you can, and buy the first upgrades. Farther waves always pay more.",
+   "steps": [
+    {
+     "say": "Coins are your everyday money. Pressing any resource tells you more about it.",
+     "at": "res_coins",
+     "look": true
+    },
+    {
+     "page": "fighters",
+     "say": "Buy a few levels for your fighters.",
+     "at": "text:Level",
+     "else": "No level can be bought right now. Earn a few more Coins first."
+    },
+    {
+     "say": "Then go on to the next wave.",
+     "at": "next",
+     "look": true
+    }
+   ]
+  },
+  {
+   "id": "lessons",
+   "title": "Show the lessons again",
+   "group": "First steps",
+   "icon": "pg_help",
+   "keys": "tutorial lesson repeat again hints card corner",
+   "text": "The card in the corner leads through the first steps. It can be skipped and called back at any time.",
+   "steps": [
+    {
+     "page": "help",
+     "say": "This button brings the lessons back.",
+     "at": "text:Show the lessons again"
+    }
+   ]
+  },
+  {
+   "id": "lose",
+   "title": "What happens when the gate falls?",
+   "group": "First steps",
+   "icon": "pg_gate",
+   "keys": "lose losing defeat fail failed gate broken dead die falls restart",
+   "text": "You go back one wave and keep everything. Buy levels and upgrades, change the formation, strengthen the gate, then press Next wave.",
+   "steps": [
+    {
+     "say": "The health of your gate. Watch the gate itself too: it cracks, splinters and at last falls.",
+     "at": "gate",
+     "look": true
+    },
+    {
+     "page": "buildings",
+     "say": "Make the gate stronger here.",
+     "at": "text:Gate +1",
+     "else": "Scroll down to The gate."
+    },
+    {
+     "say": "After a defeat the battle holds here until you press this.",
+     "at": "next",
+     "look": true
+    }
+   ]
+  },
+  {
+   "id": "faster",
+   "title": "How do I get stronger faster?",
+   "group": "First steps",
+   "icon": "grp_growth",
+   "keys": "stronger faster strength power stuck wall slow progress weak damage improve",
+   "text": "Work on all fronts: fighter levels, upgrades, research, gear, a full field and bonds between buildings. When progress stays slow from wave 40 on, a Rebirth helps most.",
+   "steps": [
+    {
+     "page": "fighters",
+     "say": "Levels multiply power. Level 10, 25, 50 and 100 double it.",
+     "at": "text:Level",
+     "else": "Earn a few more Coins first."
+    },
+    {
+     "page": "upgrades",
+     "say": "Upgrades count for every fighter of a kind."
+    },
+    {
+     "page": "research",
+     "say": "Studies go on while you are away."
+    },
+    {
+     "page": "formation",
+     "say": "And fill every place on the field.",
+     "at": "text:Arrange"
+    }
+   ]
+  },
+  {
+   "id": "nextwave",
+   "title": "Go to the next wave",
+   "group": "Battle",
+   "icon": "pg_battle",
+   "keys": "next wave advance forward continue go on",
+   "text": "When a wave is beaten the same wave comes again and keeps paying. Next wave takes you forward. Auto does it by itself.",
+   "steps": [
+    {
+     "say": "Press this to go on as soon as the wave is beaten.",
+     "at": "next"
+    }
+   ]
+  },
+  {
+   "id": "prevwave",
+   "title": "Go back a wave",
+   "group": "Battle",
+   "icon": "pg_battle",
+   "keys": "back previous wave return earlier farm farming",
+   "text": "An easier wave is a safe place to earn. Nothing is lost by going back.",
+   "steps": [
+    {
+     "say": "One wave back.",
+     "at": "prev",
+     "look": true
+    },
+    {
+     "page": "battle",
+     "say": "Battlefield lists farther steps back."
+    }
+   ]
+  },
+  {
+   "id": "auto",
+   "title": "Advance by itself",
+   "group": "Battle",
+   "icon": "pg_automation",
+   "keys": "auto automatic advance itself alone",
+   "text": "Auto takes the next wave after every victory. After a defeat it waits until you press Next wave.",
+   "steps": [
+    {
+     "say": "Switch it on or off here.",
+     "at": "auto"
+    }
+   ]
+  },
+  {
+   "id": "pause",
+   "title": "Pause the battle",
+   "group": "Battle",
+   "icon": "pg_battle",
+   "keys": "pause stop wait space break resume",
+   "text": "The Space key does the same.",
+   "steps": [
+    {
+     "say": "Press to pause, press again to go on.",
+     "at": "pause"
+    }
+   ]
+  },
+  {
+   "id": "speed",
+   "title": "Change the battle speed",
+   "group": "Battle",
+   "icon": "pg_battle",
+   "keys": "speed fast faster slow quick 2x 3x 4x accelerate time",
+   "text": "Faster speeds are bought once with Coins and stay yours through every reset. 4× and above also need a best wave.",
+   "steps": [
+    {
+     "say": "Press here and choose a speed.",
+     "at": "speed"
+    }
+   ]
+  },
+  {
+   "id": "skills",
+   "title": "Use the commander skills",
+   "group": "Battle",
+   "icon": "skill_star",
+   "keys": "skill skills ability commander rally star mend falling heal spell q e r cast power",
+   "text": "Rally (Q) makes everyone attack much faster for a while. Falling Star (E) strikes the thickest crowd. Mend (R) heals all fighters. Each needs time to recharge.",
+   "steps": [
+    {
+     "say": "Rally: faster attacks for everyone.",
+     "at": "skill_rally"
+    },
+    {
+     "say": "Falling Star: a strike from the sky.",
+     "at": "skill_star"
+    },
+    {
+     "say": "Mend: healing for the whole squad.",
+     "at": "skill_mend"
+    }
+   ]
+  },
+  {
+   "id": "boss",
+   "title": "Beat a boss",
+   "group": "Battle",
+   "icon": "boss_sigils",
+   "keys": "boss bosses beat kill defeat enrage circle red phase big",
+   "text": "A boss waits on every tenth wave. Red circles show where a heavy blow will land. A boss that stands too long becomes enraged. Save Falling Star and Rally for it, and read what the box at the top says about its weak moments.",
+   "steps": [
+    {
+     "say": "When a boss comes, its name, health and weak point stand under this card.",
+     "at": "wave",
+     "look": true
+    },
+    {
+     "page": "codex",
+     "say": "Who resists what is written in the Codex.",
+     "at": "text:Bosses"
+    },
+    {
+     "page": "battle",
+     "say": "The battle page tells what is coming."
+    }
+   ],
+   "wave": 10
+  },
+  {
+   "id": "mark",
+   "title": "Make fighters attack one enemy",
+   "group": "Battle",
+   "icon": "pg_practice",
+   "keys": "mark target focus aim one enemy click priority policy",
+   "text": "Click an enemy on the field to mark it. Fighters with the target Marked attack it first. Each fighter can have a target rule of their own.",
+   "steps": [
+    {
+     "say": "Click any enemy on the road to mark it.",
+     "at": "world:road"
+    },
+    {
+     "page": "fighters",
+     "say": "Or open a fighter and choose whom they attack first under Target."
+    }
+   ]
+  },
+  {
+   "id": "damage",
+   "title": "What do the numbers and colours mean?",
+   "group": "Battle",
+   "icon": "pg_damage",
+   "keys": "damage numbers colours colors armour armor magic element resist critical yellow fire ice",
+   "text": "Armour reduces physical hits, never by more than 75%. Magic ignores armour, but enemies may resist its element. Golden numbers with a ! are critical hits.",
+   "steps": [
+    {
+     "page": "codex",
+     "say": "The Codex shows who resists what."
+    },
+    {
+     "page": "battle",
+     "say": "The battle page shows who deals how much."
+    }
+   ]
+  },
+  {
+   "id": "lanes",
+   "title": "Open and use more lanes",
+   "group": "Battle",
+   "icon": "pg_lanes",
+   "keys": "lane lanes road second third roads path z x c",
+   "text": "The second road opens at wave 31, the third at wave 71. Fighters guard only the lane they stand in. Z, X and C switch the lane you work on.",
+   "steps": [
+    {
+     "page": "lanes",
+     "say": "Every lane with its strength."
+    },
+    {
+     "page": "formation",
+     "say": "Choose a lane here, then place fighters in it.",
+     "at": "text:Lane",
+     "look": true
+    }
+   ],
+   "wave": 31
+  },
+  {
+   "id": "camera",
+   "title": "Move and zoom the camera",
+   "group": "Battle",
+   "icon": "pg_realms",
+   "keys": "camera move zoom view drag scroll wheel look around wasd home",
+   "text": "Drag the field with the mouse, or use W, A, S and D. The wheel zooms while the pointer is over the field. Home brings the camera back.",
+   "steps": [
+    {
+     "say": "Drag here, or turn the wheel.",
+     "at": "world:road"
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "title": "What do the words beside the wave mean?",
+   "group": "Battle",
+   "icon": "pg_plans",
+   "keys": "tactics rule warded attuned regrowth captain spearhead sky rain fog weather",
+   "text": "From wave 51 some stretches lie under a sky of their own, and from wave 120 some waves follow a rule. Point at the words to read what they do.",
+   "steps": [
+    {
+     "say": "Point at this line for the explanation.",
+     "at": "wave",
+     "look": true
+    },
+    {
+     "page": "battle",
+     "say": "The next waves and skies are listed here."
+    }
+   ],
+   "wave": 51
+  },
+  {
+   "id": "recruit",
+   "title": "Hire a new fighter",
+   "group": "Army",
+   "icon": "nav_fighters",
+   "keys": "hire recruit new fighter unlock get more buy join archer",
+   "text": "New fighters look for work at certain waves. Hire them with Coins on the Fighters page. From wave 60 calls can bring many more.",
+   "steps": [
+    {
+     "page": "fighters",
+     "tab": "Open",
+     "say": "Open shows who can be hired now.",
+     "at": "text:Recruit",
+     "else": "Nobody new is looking for work yet. The corner card tells at which wave the next one comes."
+    }
+   ]
+  },
+  {
+   "id": "level",
+   "title": "Level up a fighter",
+   "group": "Army",
+   "icon": "fighter_xp",
+   "keys": "level up levels fighter stronger train buy coins",
+   "text": "Levels cost Coins and multiply power. Levels 10, 25, 50, 100 and every 50 after that double it.",
+   "steps": [
+    {
+     "page": "fighters",
+     "tab": "Mine",
+     "say": "This buys levels. The number beside the filter says how many at once.",
+     "at": "text:Level",
+     "else": "No level can be bought right now. Earn a few more Coins first."
+    }
+   ]
+  },
+  {
+   "id": "evolve",
+   "title": "Evolve or ascend a fighter",
+   "group": "Army",
+   "icon": "nav_fighters",
+   "keys": "evolve evolution ascend ascension echo echoes star rank form manual",
+   "text": "Evolution changes the look and raises all numbers. It needs a level and Training Manuals. Ascending uses echoes, which bosses and calls bring.",
+   "steps": [
+    {
+     "page": "fighters",
+     "tab": "Mine",
+     "say": "Press a portrait to open the fighter."
+    },
+    {
+     "page": "fighters",
+     "say": "When somebody is ready, this button evolves them all at once.",
+     "at": "text:Evolve",
+     "else": "Nobody is ready yet. A fighter's page says what is missing."
+    }
+   ]
+  },
+  {
+   "id": "formation",
+   "title": "Place fighters on the field",
+   "group": "Army",
+   "icon": "pg_formation",
+   "keys": "formation place position row front back middle deploy arrange army squad field drag",
+   "text": "The front row meets the enemy first and holds it. Middle and back attack over it. Put sturdy fighters in front.",
+   "steps": [
+    {
+     "page": "formation",
+     "say": "Drag a fighter to a place, or click the fighter and then the place. This button does it for you.",
+     "at": "text:Arrange this lane"
+    }
+   ]
+  },
+  {
+   "id": "presets",
+   "title": "Save a formation",
+   "group": "Army",
+   "icon": "g_save",
+   "keys": "save formation preset presets load setup",
+   "text": "You can keep several formations and change between them with one press.",
+   "steps": [
+    {
+     "page": "formation",
+     "say": "Save the present one here.",
+     "at": "text:Save this formation"
+    }
+   ]
+  },
+  {
+   "id": "slots",
+   "title": "Get more places on the field",
+   "group": "Army",
+   "icon": "pg_formation",
+   "keys": "slot slots more places deployment limit fighters field",
+   "text": "Places open with the best wave, and with levels 2, 5 and 9 of the Formation Hall.",
+   "steps": [
+    {
+     "page": "formation",
+     "say": "How many places you have, and when the next one opens."
+    },
+    {
+     "page": "headquarters",
+     "say": "The Formation Hall adds more.",
+     "at": "head:Formation Hall"
+    }
+   ]
+  },
+  {
+   "id": "gear",
+   "title": "Equip gear",
+   "group": "Army",
+   "icon": "nav_items",
+   "keys": "gear equip equipment item items weapon armour helmet ring best auto wear",
+   "text": "Enemies drop gear. One button gives every fighter of the squad the best pieces nobody wears.",
+   "steps": [
+    {
+     "page": "items",
+     "tab": "Gear",
+     "say": "This dresses the whole squad.",
+     "at": "text:Equip the best free gear",
+     "else": "There is no better free piece right now."
+    }
+   ]
+  },
+  {
+   "id": "craft",
+   "title": "Forge and improve gear",
+   "group": "Army",
+   "icon": "slot_weapon",
+   "keys": "craft forge improve smithy workshop salvage iron reroll retune",
+   "text": "The Smithy opens the workshop. Forge new pieces, improve the good ones and salvage the rest for materials.",
+   "steps": [
+    {
+     "page": "items",
+     "tab": "Workshop",
+     "say": "Everything about forging is in the Workshop.",
+     "at": "text:Craft",
+     "else": "Build the Smithy first: Growth, Outpost, from wave 15 on."
+    }
+   ],
+   "wave": 15
+  },
+  {
+   "id": "relics",
+   "title": "Find and wear relics",
+   "group": "Army",
+   "icon": "REL-12",
+   "keys": "relic relics wear slot restore fragment bond archive",
+   "text": "Relics help one way and hurt another. They are restored from fragments. Two relics that know each other wake a bond.",
+   "steps": [
+    {
+     "page": "items",
+     "tab": "Relics",
+     "say": "Your relics, and what can be restored."
+    }
+   ],
+   "wave": 30
+  },
+  {
+   "id": "synergy",
+   "title": "Get formation bonuses",
+   "group": "Army",
+   "icon": "pg_synergies",
+   "keys": "synergy synergies bonus bonuses together combine",
+   "text": "Some bonuses wake when certain fighters stand together, such as two in the front row.",
+   "steps": [
+    {
+     "page": "synergies",
+     "say": "Active ones stand on top, each with what it needs."
+    }
+   ]
+  },
+  {
+   "id": "calls",
+   "title": "Call fighters",
+   "group": "Army",
+   "icon": "pg_recruit",
+   "keys": "call calls summon recruit horn gacha random echoes hall",
+   "text": "A call brings a new fighter or echoes of one you know. It needs the Recruitment Hall.",
+   "steps": [
+    {
+     "page": "recruit",
+     "say": "Blow the horn here.",
+     "at": "text:Call",
+     "else": "Calls open later. The page says what is missing."
+    }
+   ]
+  },
+  {
+   "id": "target",
+   "title": "Choose whom a fighter attacks",
+   "group": "Army",
+   "icon": "pg_practice",
+   "keys": "target policy aim first strongest weakest fighter attack order",
+   "text": "Every fighter and every tower has a target rule. Best for each fighter is a good start.",
+   "steps": [
+    {
+     "page": "fighters",
+     "tab": "Mine",
+     "say": "Press a portrait, then look for Target on the page."
+    }
+   ]
+  },
+  {
+   "id": "mastery",
+   "title": "Mastery paths",
+   "group": "Army",
+   "icon": "pg_achievements",
+   "keys": "mastery path perk perks specialise",
+   "text": "Fighters learn by fighting. Each follows one of six paths with perks at mastery 5, 10, 15 and 20.",
+   "steps": [
+    {
+     "page": "fighters",
+     "tab": "Mine",
+     "say": "The path stands on the page of each fighter."
+    }
+   ]
+  },
+  {
+   "id": "build",
+   "title": "Build a structure",
+   "group": "Buildings",
+   "icon": "nav_buildings",
+   "keys": "build building structure tower plot construct place cannon archer heal",
+   "text": "Structures fight and help beside the road. The first plot opens at wave 7.",
+   "steps": [
+    {
+     "page": "buildings",
+     "say": "An empty plot. Press it, then choose what to build.",
+     "at": "plot_empty",
+     "else": "No plot is free. Plots open at waves 7, 13, 24 and 41."
+    },
+    {
+     "page": "buildings",
+     "say": "Choose one you can pay for.",
+     "at": "text:Build",
+     "else": "There are not enough materials yet."
+    }
+   ],
+   "wave": 7
+  },
+  {
+   "id": "movebuild",
+   "title": "Move buildings and change their formation",
+   "group": "Buildings",
+   "icon": "g_swap",
+   "keys": "move building formation drag swap position arrange layout buildings structures yard place",
+   "text": "Buildings move like fighters: drag them, or click one and then another plot. Two change places when both plots are full. Moving is free, also between lanes.",
+   "steps": [
+    {
+     "page": "buildings",
+     "say": "Click a building to pick it up.",
+     "at": "plot_full",
+     "else": "Build something first."
+    },
+    {
+     "page": "buildings",
+     "say": "Now press the plot it shall go to, empty or not.",
+     "at": "plot_empty",
+     "look": true,
+     "else": "No empty plot is left. Press another building: the two change places."
+    },
+    {
+     "page": "buildings",
+     "say": "Or let the game find the best places.",
+     "at": "text:Arrange every lane"
+    }
+   ],
+   "wave": 7
+  },
+  {
+   "id": "bonds",
+   "title": "Neighbour bonds of buildings",
+   "group": "Buildings",
+   "icon": "pg_synergies",
+   "keys": "bond bonds neighbour neighbor beside building synergy golden line",
+   "text": "Certain buildings strengthen each other when they stand side by side. A golden line on the board shows a bond that is awake.",
+   "steps": [
+    {
+     "page": "buildings",
+     "say": "All bonds you can wake now.",
+     "at": "head:Neighbour bonds",
+     "else": "Bonds appear with the second plot."
+    }
+   ],
+   "wave": 13
+  },
+  {
+   "id": "yards",
+   "title": "Save a layout of buildings",
+   "group": "Buildings",
+   "icon": "g_save",
+   "keys": "save layout building preset yard load rebuild missing",
+   "text": "A layout remembers where everything stands. After a Rebirth it also builds what is missing.",
+   "steps": [
+    {
+     "page": "buildings",
+     "say": "Save the present one here.",
+     "at": "text:Save this layout",
+     "else": "Build something first."
+    }
+   ],
+   "wave": 7
+  },
+  {
+   "id": "upbuild",
+   "title": "Raise a structure",
+   "group": "Buildings",
+   "icon": "nav_upgrades",
+   "keys": "upgrade raise structure building level tower",
+   "text": "Every building on the board has a +1. Its page raises it by more at once and lets it learn a master craft from level 10 on.",
+   "steps": [
+    {
+     "page": "buildings",
+     "say": "One level more.",
+     "at": "text:+1",
+     "else": "Build something first."
+    }
+   ],
+   "wave": 7
+  },
+  {
+   "id": "gate",
+   "title": "Strengthen the gate",
+   "group": "Buildings",
+   "icon": "pg_gate",
+   "keys": "gate wall health strengthen repair door level",
+   "text": "More levels mean more health. Mend heals the fighters, and between waves the gate recovers.",
+   "steps": [
+    {
+     "page": "buildings",
+     "say": "Raise the gate here.",
+     "at": "text:Gate +1"
+    }
+   ]
+  },
+  {
+   "id": "hq",
+   "title": "Build the outpost",
+   "group": "Buildings",
+   "icon": "nav_headquarters",
+   "keys": "outpost headquarters house houses village hall lodge smithy build",
+   "text": "The houses behind the gate open and strengthen parts of the game: research, forging, mining, expeditions.",
+   "steps": [
+    {
+     "page": "headquarters",
+     "say": "Each house says what it does and what it costs.",
+     "at": "text:Build",
+     "else": "Nothing can be paid for yet. Timber and Stone come from waves and mines."
+    }
+   ],
+   "wave": 4
+  },
+  {
+   "id": "palace",
+   "title": "What is the palace behind the gate?",
+   "group": "Buildings",
+   "icon": "grp_progress",
+   "keys": "palace castle behind gate big building",
+   "text": "The heart of the outpost. It grows with your best wave: first a hall, from wave 40 on a castle, from wave 120 on a palace.",
+   "steps": [
+    {
+     "say": "There it stands.",
+     "at": "world:palace"
+    }
+   ]
+  },
+  {
+   "id": "upgrades",
+   "title": "Buy upgrades",
+   "group": "Growth",
+   "icon": "nav_upgrades",
+   "keys": "upgrade upgrades training buy permanent improve",
+   "text": "Upgrades are bought with Coins and count for every fighter of a kind, now and later.",
+   "steps": [
+    {
+     "page": "upgrades",
+     "say": "Each Buy is one rank.",
+     "at": "text:Buy",
+     "else": "Nothing can be paid for yet."
+    },
+    {
+     "page": "upgrades",
+     "say": "Or buy everything you can afford at once.",
+     "at": "text:Buy everything affordable",
+     "look": true
+    }
+   ]
+  },
+  {
+   "id": "research",
+   "title": "Start a study",
+   "group": "Growth",
+   "icon": "nav_research",
+   "keys": "research study science lodge start learn node",
+   "text": "The Research Lodge opens research. Studies go on while you fight and while you are away.",
+   "steps": [
+    {
+     "page": "research",
+     "say": "Choose a study and start it.",
+     "at": "text:Start",
+     "else": "Build the Research Lodge first: Growth, Outpost, from wave 10 on."
+    }
+   ],
+   "wave": 10
+  },
+  {
+   "id": "automation",
+   "title": "Let the game do the routine",
+   "group": "Growth",
+   "icon": "pg_automation",
+   "keys": "automation automatic auto buy helper helpers level build forge",
+   "text": "Research opens helpers that buy, build, evolve, forge and study for you. Each has a switch and a reserve it never touches.",
+   "steps": [
+    {
+     "page": "automation",
+     "say": "All helpers with their switches."
+    }
+   ]
+  },
+  {
+   "id": "offline",
+   "title": "What happens while I am away?",
+   "group": "Growth",
+   "icon": "pg_account",
+   "keys": "offline away idle closed sleep absent afk earn coins",
+   "text": "The outpost earns Coins at part of your average rate, up to a limit. Research, mining and expeditions continue in full. A report waits when you come back after at least 20 seconds.",
+   "steps": [
+    {
+     "page": "headquarters",
+     "say": "The Resource Garden makes time away pay more.",
+     "at": "head:Resource Garden"
+    },
+    {
+     "page": "upgrades",
+     "tab": "Outpost",
+     "say": "Upgrades for the time away are under Outpost."
+    }
+   ]
+  },
+  {
+   "id": "rebirth",
+   "title": "Rebirth: begin again stronger",
+   "group": "Growth",
+   "icon": "nav_prestige",
+   "keys": "rebirth prestige renewal reset ascension transcendence seeds again restart",
+   "text": "From wave 40 you can begin again with Renewal Seeds, which make everyone stronger for good. It is worth it as soon as progress slows. The page shows what you keep before you decide.",
+   "steps": [
+    {
+     "page": "prestige",
+     "say": "What you gain and what you keep."
+    }
+   ],
+   "wave": 40
+  },
+  {
+   "id": "coins",
+   "title": "Earn more Coins",
+   "group": "Growth",
+   "icon": "coins",
+   "keys": "coins money gold earn more income rich poor",
+   "text": "Farther waves pay more. Scout Posts, the Resource Garden and the coin upgrades add to it. Right-click an amount to copy the exact number.",
+   "steps": [
+    {
+     "say": "Your income per second stands under the amount.",
+     "at": "res_coins",
+     "look": true
+    },
+    {
+     "page": "headquarters",
+     "say": "The Resource Garden adds Coins.",
+     "at": "head:Resource Garden"
+    }
+   ]
+  },
+  {
+   "id": "materials",
+   "title": "Get Timber, Stone and Iron",
+   "group": "Growth",
+   "icon": "timber",
+   "keys": "timber stone iron arcane dust wood material materials get need more mine",
+   "text": "Waves, mines, Resource Outposts and expeditions bring materials. Each realm gives its own.",
+   "steps": [
+    {
+     "say": "The sheet of resources says where each one comes from.",
+     "at": "resources"
+    },
+    {
+     "page": "mining",
+     "say": "Mines work by the hour, also while you are away."
+    },
+    {
+     "page": "buildings",
+     "say": "A Resource Outpost beside the road produces all the time.",
+     "at": "plot_empty",
+     "look": true,
+     "else": "No plot is free right now."
+    }
+   ]
+  },
+  {
+   "id": "gems",
+   "title": "Get Gems",
+   "group": "Growth",
+   "icon": "gems",
+   "keys": "gems gem diamond premium buy real money",
+   "text": "Gems come from achievements, bosses and turning points. They cannot be bought: there is nothing to buy with real money.",
+   "steps": [
+    {
+     "page": "achievements",
+     "say": "Achievements show their prizes."
+    }
+   ]
+  },
+  {
+   "id": "resources",
+   "title": "See every resource",
+   "group": "Growth",
+   "icon": "g_chest",
+   "keys": "resource resources currency currencies all amount inventory list",
+   "text": "The sheet sorts everything you own. Press one to see where it comes from and what it is for.",
+   "steps": [
+    {
+     "say": "Open the sheet here.",
+     "at": "resources"
+    }
+   ]
+  },
+  {
+   "id": "events",
+   "title": "Take part in a festival",
+   "group": "World",
+   "icon": "pg_events",
+   "keys": "event events festival lantern fair take part goal goals zero ribbon enter battle",
+   "text": "The goals of a festival start to count when you take part. Before that they stay at 0. Taking part is free and opens at wave 8. The prizes are Festival Ribbons for the stall.",
+   "steps": [
+    {
+     "page": "events",
+     "tab": "Now",
+     "say": "Press this first. From then on everything you do counts.",
+     "at": "text:Take part",
+     "else": "You already take part, or no festival is open. The Calendar shows the next one."
+    },
+    {
+     "page": "events",
+     "tab": "Now",
+     "say": "Then the event battle opens.",
+     "at": "text:Enter",
+     "look": true,
+     "else": "The event battle opens when you take part."
+    }
+   ],
+   "wave": 8
+  },
+  {
+   "id": "modes",
+   "title": "Play other battles",
+   "group": "World",
+   "icon": "nav_modes",
+   "keys": "modes mode endless survival boss rush challenge battle other delve delves relic rift hunt citadel crucible gauntlet",
+   "text": "Endless, Boss Rush, Survival, Challenges and more, each with a prize of its own. Battles far along the road, such as the Relic Delves from wave 1,000, stand under Long road with the wave that opens them.",
+   "steps": [
+    {
+     "page": "modes",
+     "tab": "Battles",
+     "say": "Battles you can enter.",
+     "at": "text:Enter",
+     "else": "The first of them opens at wave 25."
+    },
+    {
+     "page": "modes",
+     "tab": "Long road",
+     "say": "Those that wait farther along the road."
+    }
+   ],
+   "wave": 25
+  },
+  {
+   "id": "delves",
+   "title": "Where are the Relic Delves?",
+   "group": "World",
+   "icon": "relic_fragments",
+   "keys": "relic delves delve doors room rooms where find locked",
+   "text": "The Relic Delves open at wave 1,000. Until then they stand on the Long road list with a lock. Three doors, eight rooms, and the choice is yours.",
+   "steps": [
+    {
+     "page": "modes",
+     "tab": "Long road",
+     "say": "They wait on this list.",
+     "at": "head:Relic Delves"
+    }
+   ],
+   "wave": 1001
+  },
+  {
+   "id": "training",
+   "title": "Practise in the Training Arena",
+   "group": "World",
+   "icon": "pg_practice",
+   "keys": "training arena dummy dummies practice test damage straw",
+   "text": "Straw figures that hold still: see what your squad can do without any danger.",
+   "steps": [
+    {
+     "page": "modes",
+     "tab": "Battles",
+     "say": "Enter the arena from here.",
+     "at": "head:Training Arena"
+    }
+   ],
+   "wave": 5
+  },
+  {
+   "id": "expeditions",
+   "title": "Send an expedition",
+   "group": "World",
+   "icon": "pg_expeditions",
+   "keys": "expedition expeditions journey travel send team reserve region",
+   "text": "Fighters without a place on the field can travel. Choose a region, a team and a pace. On the way they may ask you what to do.",
+   "steps": [
+    {
+     "page": "expeditions",
+     "say": "Choose a region and a team.",
+     "at": "text:Choose team",
+     "else": "Build the Expedition Gate first: Growth, Outpost, from wave 22 on."
+    }
+   ],
+   "wave": 22
+  },
+  {
+   "id": "mining",
+   "title": "Use the mines",
+   "group": "World",
+   "icon": "pg_mining",
+   "keys": "mining mine mines claim worker workers collect ore",
+   "text": "The Mining Workshop opens the mines. Workers bring materials day and night until the store is full.",
+   "steps": [
+    {
+     "page": "mining",
+     "say": "Collect what waits.",
+     "at": "text:Collect all",
+     "else": "Build the Mining Workshop first: Growth, Outpost, from wave 7 on."
+    }
+   ],
+   "wave": 7
+  },
+  {
+   "id": "visitors",
+   "title": "Visitors at the gate",
+   "group": "World",
+   "icon": "pg_wayside",
+   "keys": "visitor visitors guest traveller stranger offer wayside",
+   "text": "From wave 25 people stop at the gate with an offer. The battle does not wait, and they stay until the next one comes.",
+   "steps": [
+    {
+     "page": "wayside",
+     "say": "Who is here, and what they offer."
+    }
+   ],
+   "wave": 25
+  },
+  {
+   "id": "realms",
+   "title": "See the realms",
+   "group": "World",
+   "icon": "pg_realms",
+   "keys": "realm realms world land map region next",
+   "text": "The road leads through ten realms, and then they return changed.",
+   "steps": [
+    {
+     "page": "realms",
+     "say": "Where you are and what comes next."
+    }
+   ]
+  },
+  {
+   "id": "plans",
+   "title": "Fight by a battle plan",
+   "group": "Battle",
+   "icon": "pg_plans",
+   "keys": "plan plans battle strategy",
+   "text": "From wave 40 you can fight by a plan. It always gives something and takes something. Changing is free and counts from the next wave.",
+   "steps": [
+    {
+     "page": "plans",
+     "say": "Choose a plan here."
+    }
+   ],
+   "wave": 40
+  },
+  {
+   "id": "orders",
+   "title": "Give standing orders",
+   "group": "Battle",
+   "icon": "pg_orders",
+   "keys": "order orders standing automatic condition rule if then",
+   "text": "From wave 45 you can write orders: a condition and an action, such as Falling Star when a boss comes.",
+   "steps": [
+    {
+     "page": "orders",
+     "say": "Write the first order here.",
+     "at": "text:Add an order",
+     "else": "Orders open at wave 45."
+    }
+   ],
+   "wave": 45
+  },
+  {
+   "id": "restoration",
+   "title": "Restore the world",
+   "group": "World",
+   "icon": "pg_restoration",
+   "keys": "restore restoration world rebuild bridge project",
+   "text": "From wave 4,000 you rebuild bridges, mills and more. It stays through every reset.",
+   "steps": [
+    {
+     "page": "restoration",
+     "say": "All projects."
+    }
+   ],
+   "wave": 4000
+  },
+  {
+   "id": "achievements",
+   "title": "See achievements",
+   "group": "Progress",
+   "icon": "pg_achievements",
+   "keys": "achievement achievements goals trophies medals prize titles",
+   "text": "Each achievement has a prize, and some give a title.",
+   "steps": [
+    {
+     "page": "achievements",
+     "say": "The nearest ones stand on top."
+    }
+   ]
+  },
+  {
+   "id": "stats",
+   "title": "See statistics",
+   "group": "Progress",
+   "icon": "pg_statistics",
+   "keys": "statistics stats chart charts numbers dps record records",
+   "text": "Live rates, growth, records and where every Coin came from. All of it stays on this computer.",
+   "steps": [
+    {
+     "page": "statistics",
+     "say": "Choose a view at the top."
+    }
+   ]
+  },
+  {
+   "id": "journal",
+   "title": "The road ahead",
+   "group": "Progress",
+   "icon": "nav_journal",
+   "keys": "journal milestone milestones turning points story unlock next wave",
+   "text": "Turning points along the road open new parts of the game and give a prize.",
+   "steps": [
+    {
+     "page": "journal",
+     "say": "What was reached, and what comes next."
+    }
+   ]
+  },
+  {
+   "id": "codex",
+   "title": "Look up an enemy",
+   "group": "Progress",
+   "icon": "pg_codex",
+   "keys": "codex enemy enemies weakness weak resist bestiary notes",
+   "text": "Every enemy you met, with what it resists and how to answer it. Every defeat teaches a little.",
+   "steps": [
+    {
+     "page": "codex",
+     "say": "Choose enemies or bosses.",
+     "at": "text:Enemies"
+    }
+   ]
+  },
+  {
+   "id": "profile",
+   "title": "Change name and banner",
+   "group": "Progress",
+   "icon": "pg_profile",
+   "keys": "profile name rename title banner rank commander",
+   "text": "Your rank grows with your best wave.",
+   "steps": [
+    {
+     "page": "profile",
+     "say": "Name, title and banner are here."
+    }
+   ]
+  },
+  {
+   "id": "settings",
+   "title": "Change the settings",
+   "group": "Comfort",
+   "icon": "nav_settings",
+   "keys": "settings options configure preferences",
+   "text": "Everything about picture, sound, controls and comfort.",
+   "steps": [
+    {
+     "say": "Open the settings here.",
+     "at": "settings"
+    }
+   ]
+  },
+  {
+   "id": "resolution",
+   "title": "Change the resolution",
+   "group": "Comfort",
+   "icon": "nav_settings",
+   "keys": "resolution window fullscreen borderless windowed size display screen quality blurry",
+   "text": "The resolution sets the size of the window, or the sharpness of the picture when the game fills the screen. The game asks whether to keep a change and takes it back by itself after 15 seconds.",
+   "steps": [
+    {
+     "page": "settings",
+     "tab": "Graphics",
+     "say": "Choose the resolution here.",
+     "at": "head:Resolution"
+    }
+   ]
+  },
+  {
+   "id": "graphics",
+   "title": "Make the game run smoother",
+   "group": "Comfort",
+   "icon": "nav_settings",
+   "keys": "lag slow fps performance smooth graphics low stutter quality frames",
+   "text": "Choose a lower quality, or the low-end mode under Performance.",
+   "steps": [
+    {
+     "page": "settings",
+     "tab": "Graphics",
+     "say": "The overall quality.",
+     "at": "head:Quality",
+     "else": "Look for the quality at the top of this list."
+    },
+    {
+     "page": "settings",
+     "tab": "Performance",
+     "say": "The strongest help for a slow computer.",
+     "at": "head:Low-end mode"
+    }
+   ]
+  },
+  {
+   "id": "sound",
+   "title": "Change the sound",
+   "group": "Comfort",
+   "icon": "pg_recruit",
+   "keys": "sound audio music volume loud quiet mute silence",
+   "text": "Music, effects and voices have a slider each.",
+   "steps": [
+    {
+     "page": "settings",
+     "tab": "Audio",
+     "say": "All sliders are here."
+    }
+   ]
+  },
+  {
+   "id": "keys",
+   "title": "Change the keys",
+   "group": "Comfort",
+   "icon": "nav_settings",
+   "keys": "key keys keyboard controls shortcut shortcuts rebind hotkey mouse",
+   "text": "Every key can be changed.",
+   "steps": [
+    {
+     "page": "settings",
+     "tab": "Controls",
+     "say": "Press a field, then the new key.",
+     "at": "head:Keys"
+    }
+   ]
+  },
+  {
+   "id": "text",
+   "title": "Make the text larger",
+   "group": "Comfort",
+   "icon": "nav_settings",
+   "keys": "text size large bigger small read font letters",
+   "text": "Four sizes, and a large text switch under Accessibility.",
+   "steps": [
+    {
+     "page": "settings",
+     "tab": "General",
+     "say": "Choose the size here.",
+     "at": "head:Text size",
+     "else": "Look for the text size in this list."
+    }
+   ]
+  },
+  {
+   "id": "themes",
+   "title": "Change the look of the interface",
+   "group": "Comfort",
+   "icon": "pg_themes",
+   "keys": "theme themes colour color dark mode button buttons style scenery look night",
+   "text": "Turning points on the road earn new colours, button styles, scenery and music.",
+   "steps": [
+    {
+     "page": "themes",
+     "tab": "Themes",
+     "say": "Choose a theme.",
+     "at": "text:Use",
+     "else": "More themes open along the road."
+    }
+   ]
+  },
+  {
+   "id": "hide",
+   "title": "Hide the interface",
+   "group": "Comfort",
+   "icon": "g_eye_off",
+   "keys": "hide interface ui clean view screenshot watch eye h",
+   "text": "The H key does the same. The small eye, or H again, brings it back.",
+   "steps": [
+    {
+     "say": "This hides everything but the village.",
+     "at": "hide",
+     "look": true
+    }
+   ]
+  },
+  {
+   "id": "save",
+   "title": "Save, back up and move your game",
+   "group": "Comfort",
+   "icon": "pg_account",
+   "keys": "save saving backup export import load file cloud move computer transfer",
+   "text": "The game saves by itself. Export writes a file you can keep or take to another computer.",
+   "steps": [
+    {
+     "page": "account",
+     "say": "Write a copy of your save.",
+     "at": "text:Export"
+    },
+    {
+     "page": "account",
+     "say": "Older copies are listed here.",
+     "at": "head:Backups"
+    }
+   ]
+  },
+  {
+   "id": "update",
+   "title": "Update the game",
+   "group": "Comfort",
+   "icon": "pg_updates",
+   "keys": "update updates version new download latest",
+   "text": "The game looks for new versions by itself and starts the new one with the next start.",
+   "steps": [
+    {
+     "page": "updates",
+     "say": "What changed in every version."
+    },
+    {
+     "page": "settings",
+     "tab": "Updates",
+     "say": "Look for a new version now.",
+     "at": "text:Check for updates",
+     "else": "This copy does not update itself."
+    }
+   ]
+  },
+  {
+   "id": "packs",
+   "title": "Get free expansions",
+   "group": "Comfort",
+   "icon": "pg_packs",
+   "keys": "expansion expansions pack packs download dlc free content",
+   "text": "Expansions bring new fighters, relics, themes and tales. All are free.",
+   "steps": [
+    {
+     "page": "packs",
+     "say": "Choose a pack."
+    }
+   ]
+  },
+  {
+   "id": "mods",
+   "title": "Use mods",
+   "group": "Comfort",
+   "icon": "pg_mods",
+   "keys": "mod mods modding custom",
+   "text": "Small changes made by players. They can be switched off again.",
+   "steps": [
+    {
+     "page": "mods",
+     "say": "Your mods."
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "title": "Try things without risk",
+   "group": "Comfort",
+   "icon": "pg_practice",
+   "keys": "practice test sandbox try far wave",
+   "text": "A practice game starts at a wave you choose and never touches your real save.",
+   "steps": [
+    {
+     "page": "practice",
+     "tab": "Games",
+     "say": "Choose a game."
+    }
+   ]
+  },
+  {
+   "id": "quit",
+   "title": "Leave the game",
+   "group": "Comfort",
+   "icon": "g_menu",
+   "keys": "quit exit leave close title menu",
+   "text": "The game saves when you leave.",
+   "steps": [
+    {
+     "say": "The menu holds Save and return to title.",
+     "at": "menu",
+     "look": true
+    }
+   ]
+  },
+  {
+   "id": "tray",
+   "title": "Keep playing in the background",
+   "group": "Comfort",
+   "icon": "g_tray",
+   "keys": "tray background clock minimise minimize close window run taskbar small card icon idle hidden",
+   "text": "The battle goes on while the game rests beside the clock. Its icon opens a small card with the live battle, the wave and what you earn. The button on the taskbar shows the progress of the wave and opens the game.",
+   "steps": [
+    {
+     "say": "Open the menu and choose Keep playing in the tray. Closing the window asks for it too.",
+     "at": "menu"
+    }
+   ]
+  },
+  {
+   "id": "animals",
+   "title": "What are the animals beside the road?",
+   "group": "Comfort",
+   "icon": "g_eye",
+   "keys": "animals animal deer hare fox sheep birds butterflies wildlife nature trees forest",
+   "text": "Deer, hares, foxes, birds and others live in every realm and run from monsters. They change nothing in the battle. Wild animals in the graphics settings turns them off.",
+   "steps": [
+    {
+     "page": "settings",
+     "tab": "Graphics",
+     "say": "Here they can be switched off.",
+     "at": "head:Wild animals",
+     "look": true
+    }
+   ]
+  },
+  {
+   "id": "notation",
+   "title": "Read very large numbers",
+   "group": "Comfort",
+   "icon": "pg_statistics",
+   "keys": "number numbers notation scientific k m b t qa letters big large",
+   "text": "K, M, B and T are thousand to trillion, then Qa, Qi, Sx, Sp, Oc, No and Dc. Other notations are in the settings.",
+   "steps": [
+    {
+     "page": "settings",
+     "tab": "General",
+     "say": "Choose the notation here.",
+     "at": "head:Number",
+     "else": "Look for the numbers in this list."
+    }
+   ]
+  },
+  {
+   "id": "fair",
+   "title": "Is there anything to buy?",
+   "group": "Comfort",
+   "icon": "pg_help",
+   "keys": "buy pay money real price shop premium ads advertising account",
+   "text": "No. There is nothing to buy with real money, no advertising and no account. Your save stays on this computer.",
+   "steps": []
+  }
+ ]
+}

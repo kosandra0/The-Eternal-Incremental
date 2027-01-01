@@ -3,6 +3,28 @@
  "url": "https://kosandra0.github.io/The-Eternal-Incremental/",
  "versions": [
   {
+   "version": "2.4.0",
+   "file": "TheEternalIncremental-2.4.0-windows.zip",
+   "size": 182217677,
+   "sha256": "79dca48911b6126922d660befa15f3846a31dfa6372569b9653fa31a5313abbc",
+   "exe_size": 257778640,
+   "exe_sha256": "53ad8ada270594904e01649f5274992508a4cc8bb9cc7f00e65cf4ebf80b2f30",
+   "parts": [
+    {
+     "url": "downloads/2.4.0/TheEternalIncremental-2.4.0-windows.part1.zip",
+     "size": 90000000
+    },
+    {
+     "url": "downloads/2.4.0/TheEternalIncremental-2.4.0-windows.part2.zip",
+     "size": 90000000
+    },
+    {
+     "url": "downloads/2.4.0/TheEternalIncremental-2.4.0-windows.part3.zip",
+     "size": 2217677
+    }
+   ]
+  },
+  {
    "version": "2.3.1",
    "file": "TheEternalIncremental-2.3.1-windows.zip",
    "size": 150481952,
@@ -44,17 +66,7 @@
    "size": 150355922,
    "sha256": "0148bc50c2489efdd77bd4dd365e60a9e43c2e4ae4f5199a7c6547d140cf1509",
    "exe_size": 225251104,
-   "exe_sha256": "f0f00c22a062934189a56da52af6c21b728d82e58682184254f4632d60103ebf",
-   "parts": [
-    {
-     "url": "downloads/2.2.0/TheEternalIncremental-2.2.0-windows.part1.zip",
-     "size": 90000000
-    },
-    {
-     "url": "downloads/2.2.0/TheEternalIncremental-2.2.0-windows.part2.zip",
-     "size": 60355922
-    }
-   ]
+   "exe_sha256": "f0f00c22a062934189a56da52af6c21b728d82e58682184254f4632d60103ebf"
   },
   {
    "version": "2.1.0",

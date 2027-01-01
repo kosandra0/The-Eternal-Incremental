@@ -421,6 +421,55 @@
 			"triangles": 17341
 		},
 		{
+			"id": "gate_d1",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 17445
+		},
+		{
+			"id": "gate_d2",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 10919
+		},
+		{
+			"id": "gate_d3",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 3574
+		},
+		{
+			"id": "palace",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 26234
+		},
+		{
+			"id": "palace_t1",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 27156
+		},
+		{
+			"id": "palace_t2",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 28138
+		},
+		{
+			"id": "dummy",
+			"kind": "structure",
+			"licence": "original work",
+			"source": "tools/forge",
+			"triangles": 1728
+		},
+		{
 			"id": "plot",
 			"kind": "structure",
 			"licence": "original work",
